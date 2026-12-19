@@ -229,6 +229,8 @@ Windows geschrieben; unter Linux hilft dir die Tabelle bei den Symbolen und beim
 - **Die Gäste** können ebenfalls Fotos mit ihrem eigenen Handy aufnehmen. Diese warten auf die Freigabe durch das
   Haupthandy, bevor sie angezeigt werden.
 - **Jeder entscheidet selbst**: Vor dem Senden wird eine Vorschau angezeigt, und `Retirer` löscht das Foto wirklich.
+- **Das Plakat des Abends**: zum Schluss alle Fotos vom Bildschirm auf einem großen Bild zum Ausdrucken, abgelegt bei
+  den Fotos. `Retirer` bei einem Foto löscht auch das Plakat.
 
 Gäste, Freigabe sowie der kurze Gruß und das Logo auf den Fotos lassen sich auf dem PC mit Taste R einstellen. Die vollständige
 Bedienungsanleitung öffnest du mit Taste A.

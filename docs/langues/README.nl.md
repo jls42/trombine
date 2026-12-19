@@ -229,6 +229,8 @@ Windows; gebruik onder Linux de tabel voor de pictogrammen en de projector: de r
 - **De gasten** kunnen ook foto's maken met hun eigen telefoon. Die wachten op goedkeuring vanaf de
   hoofdtelefoon voordat ze verschijnen.
 - **Iedereen beslist zelf**: het voorbeeld verschijnt vóór het verzenden, en `Retirer` wist de foto echt.
+- **De poster van de avond**: aan het eind alle foto's van het scherm op één grote afbeelding om af te drukken,
+  opgeslagen bij de foto's. `Retirer` op een foto wist ook de poster.
 
 De gasten, de goedkeuring, de korte tekst en het logo op de foto's stel je in op de PC met toets R. De volledige
 handleiding open je met toets A.

@@ -1,7 +1,7 @@
 // Parler au programme, qui tourne sur ce même PC.
 
 const DELAI = 5000;
-const ENTETE = { 'X-Trombine': 'ecran' }; // prouve qu'une action vient bien de cette page
+export const ENTETE = { 'X-Trombine': 'ecran' }; // prouve qu'une action vient bien de cette page
 
 /** Une demande au programme, et sa réponse : vers('liste')({ cache: 'no-store' }). */
 const vers = (chemin) => async (options) => (await fetch(`/api/ecran/${chemin}`, options)).json();

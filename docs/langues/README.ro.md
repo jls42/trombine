@@ -229,6 +229,8 @@ Windows; pe Linux, folosește tabelul pentru pictograme și proiector: restul es
 - **Invitații** pot și ei să facă fotografii cu propriul telefon. Acestea așteaptă aprobarea
   telefonului principal înainte de a fi afișate.
 - **Fiecare decide**: previzualizarea apare înainte de trimitere, iar `Retirer` șterge cu adevărat fotografia.
+- **Afișul serii**: la final, toate fotografiile de pe ecran într-o imagine mare de tipărit, salvată lângă ele.
+  `Retirer` pe o fotografie îl șterge și pe el.
 
 Invitații, aprobarea, scurtul mesaj și logoul aplicate pe fotografii se configurează pe PC, cu tasta R. Instrucțiunile
 complete de utilizare se deschid cu tasta A.

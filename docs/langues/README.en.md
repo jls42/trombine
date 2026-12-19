@@ -229,6 +229,8 @@ Windows; on Linux, use the table for the icons and projector: everything else is
 - **Guests** can also take photos with their own phones. They wait for approval from the
   main phone before appearing.
 - **Everyone decides**: a preview appears before sending, and `Retirer` really deletes the photo.
+- **The party poster**: at the end, every photo from the screen on one large image to print, saved alongside them.
+  `Retirer` on a photo deletes it too.
 
 Guests, approval, the short message and the logo placed on photos are configured on the PC with the R key. The full
 user guide opens with the A key.

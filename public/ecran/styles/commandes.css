@@ -133,6 +133,13 @@
   padding: 0.8em 1em;
 }
 
+/* L'affiche de la soirée, en petit, dès qu'elle est faite. */
+.apercu-affiche {
+  width: 100%;
+  border-radius: 0.6rem;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.5);
+}
+
 .souci {
   color: var(--or);
 }

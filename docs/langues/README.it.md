@@ -229,6 +229,8 @@ Windows; su Linux, usa la tabella per le icone e il proiettore: il resto è ugua
 - **Anche gli invitati** possono scattare foto con il proprio telefono. Aspettano l'approvazione del
   telefono principale prima di essere mostrate.
 - **Ognuno decide**: l'anteprima viene mostrata prima dell'invio, e `Retirer` elimina davvero la foto.
+- **Il poster della serata**: alla fine, tutte le foto dello schermo in una grande immagine da stampare, salvata insieme
+  a loro. `Retirer` su una foto cancella anche il poster.
 
 Gli invitati, l'approvazione, il breve messaggio e il logo applicati alle foto si configurano sul PC, con il tasto R. Le
 istruzioni complete si aprono con il tasto A.

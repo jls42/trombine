@@ -229,6 +229,8 @@ Windows; no Linux, usa a tabela para os ícones e o projetor: o resto é igual.
 - **Os convidados** também podem tirar fotografias com o seu próprio telemóvel. Estas aguardam a aprovação do
   telemóvel principal antes de serem mostradas.
 - **Cada um decide**: a pré-visualização aparece antes do envio, e `Retirer` apaga mesmo a fotografia.
+- **O cartaz da festa**: no fim, todas as fotos do ecrã numa grande imagem para imprimir, guardada junto delas.
+  `Retirer` numa foto também o apaga.
 
 Os convidados, a aprovação, a pequena mensagem e o logótipo colocados nas fotografias configuram-se no PC, com a tecla R. O manual
 de utilização completo abre-se com a tecla A.
