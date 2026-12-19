@@ -4,6 +4,7 @@
 import { $ } from '../../commun/dom.mjs';
 
 import { dessinerAffiche } from '../affiche/dessiner.mjs';
+import { PHOTOS_PAR_AFFICHE } from '../affiche/disposition.mjs';
 import { textesDeLAffiche } from '../affiche/mots.mjs';
 import { etat } from '../etat.mjs';
 import { ENTETE } from '../pc.mjs';
@@ -27,19 +28,18 @@ function montrer(image) {
 }
 
 export async function faireAffiche() {
-  const ids = [...etat.photos.keys()];
+  const photos = [...etat.photos.values()].slice(-PHOTOS_PAR_AFFICHE);
+  const ids = photos.map(({ id }) => id);
   $('fin-affiche').disabled = true;
   dire('L’affiche se prépare…');
   try {
-    const textes = textesDeLAffiche([...etat.photos.values()], etat.reglages);
+    const textes = textesDeLAffiche(photos, etat.reglages);
     const image = await dessinerAffiche(ids, textes, (faites) =>
       dire(`L’affiche se prépare : ${faites} photos sur ${ids.length}.`),
     );
     if (!(await envoyer(image, ids))) throw new Error('refusée');
     montrer(image);
-    dire(
-      'Elle est rangée avec les photos, dans « Affiches ». Retirer une photo l’efface : il suffit de la refaire.',
-    );
+    dire('Elle est dans le dossier des photos, « Affiches ».');
   } catch {
     dire('L’affiche n’a pas pu se faire : une photo vient peut-être d’être retirée. Réessaie.');
   } finally {

@@ -135,7 +135,9 @@
 
 /* L'affiche de la soirée, en petit, dès qu'elle est faite. */
 .apercu-affiche {
-  width: 100%;
+  justify-self: center;
+  max-width: 100%;
+  max-height: 20vh; /* « Quitter » reste visible, même sur un écran de 720 lignes */
   border-radius: 0.6rem;
   box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.5);
 }

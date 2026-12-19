@@ -131,7 +131,7 @@ test('tout effacer emporte aussi les affiches, sans laisser de dossier derrière
 });
 
 test('les titres, puis les photos, centrés ensemble sur la feuille', () => {
-  const feuille = { largeur: 4961, hauteur: 3508, marge: 230, titres: 620, ecart: 84 };
+  const feuille = { largeur: 4961, hauteur: 3508, marge: 230, titres: 620 };
   for (const nombre of [1, 9, 80]) {
     const { titres, places } = composer(Array(nombre).fill(1.333), feuille);
     const haut = Math.min(...places.map(({ y }) => y));
@@ -178,4 +178,23 @@ test('une affiche tenue n’arrête pas « tout effacer », qui dit ce qui reste
   await tenir(false);
   await soiree.liste();
   assert.deepEqual(await lesAffiches(), []);
+});
+
+test('une affiche montre au plus trois cents photos : au-delà, le PC la refuse', async () => {
+  const trop = Array.from({ length: 301 }, (_, i) => i.toString(16).padStart(16, '0'));
+  assert.equal((await deposer(trop)).status, 400);
+});
+
+test('nombreuses, les photos se serrent : l’écart et le liseré suivent leur taille', () => {
+  const feuille = { largeur: 4961, hauteur: 3508, marge: 230, titres: 620 };
+  const ecartDe = (nombre) => {
+    const { places, bord } = composer(Array(nombre).fill(1.333), feuille);
+    const [a, b] = places;
+    return { ecart: b.x - (a.x + a.largeur), bord, largeur: a.largeur };
+  };
+  const peu = ecartDe(9);
+  const beaucoup = ecartDe(200);
+  assert.ok(beaucoup.ecart < peu.ecart && beaucoup.bord < peu.bord);
+  assert.ok(beaucoup.ecart < beaucoup.largeur / 8, 'les photos restent bien plus larges que leurs écarts');
+  assert.ok(beaucoup.ecart > 2 * beaucoup.bord, 'deux liserés ne se touchent jamais');
 });

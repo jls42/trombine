@@ -5,8 +5,7 @@
 import { ouvrirPhoto } from '../photo.mjs';
 import { composer } from './disposition.mjs';
 
-const FEUILLE = { largeur: 4961, hauteur: 3508, marge: 230, titres: 620, ecart: 84 }; // A3 couché, 300 points par pouce
-const BORD = 12; // le liseré blanc des photos, comme à l'écran
+const FEUILLE = { largeur: 4961, hauteur: 3508, marge: 230, titres: 620 }; // A3 couché, 300 points par pouce
 const FILET = 90; // le filet rouge du cadre, depuis le bord
 const COULEURS = { papier: '#fbf4e6', nuit: '#0b1f2a', baie: '#c01f2e' };
 const POLICE = "'Carter One', 'Trebuchet MS', sans-serif";
@@ -36,8 +35,8 @@ function peindre(ctx, { titre, sousTitre }, haut) {
   ctx.fillText(sousTitre, largeur / 2, haut + 410, largeur - 2 * marge);
 }
 
-/** Une photo à sa place, dans son liseré blanc, avec une ombre douce. */
-async function poser(ctx, id, { x, y, largeur, hauteur }) {
+/** Une photo à sa place, dans son liseré blanc, comme à l'écran, avec une ombre douce. */
+async function poser(ctx, id, { x, y, largeur, hauteur }, bord) {
   const taille = {
     resizeWidth: Math.round(largeur),
     resizeHeight: Math.round(hauteur),
@@ -51,7 +50,7 @@ async function poser(ctx, id, { x, y, largeur, hauteur }) {
     shadowOffsetY: 14,
     fillStyle: '#fff',
   });
-  ctx.fillRect(x - BORD, y - BORD, largeur + 2 * BORD, hauteur + 2 * BORD);
+  ctx.fillRect(x - bord, y - bord, largeur + 2 * bord, hauteur + 2 * bord);
   ctx.restore();
   ctx.drawImage(photo, x, y, largeur, hauteur);
   photo.close();
@@ -67,10 +66,10 @@ export async function dessinerAffiche(ids, textes, avancer) {
   await document.fonts.load(`270px ${POLICE}`);
   const toile = new OffscreenCanvas(FEUILLE.largeur, FEUILLE.hauteur);
   const ctx = toile.getContext('2d');
-  const { titres, places } = composer(await mesurer(ids), FEUILLE);
+  const { titres, bord, places } = composer(await mesurer(ids), FEUILLE);
   peindre(ctx, textes, titres);
   for (const [rang, place] of places.entries()) {
-    await poser(ctx, ids.at(rang), place);
+    await poser(ctx, ids.at(rang), place, bord);
     avancer?.(rang + 1);
   }
   return toile.convertToBlob({ type: 'image/jpeg', quality: 0.9 });

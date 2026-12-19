@@ -1,7 +1,7 @@
 // La fin de soirée : le bilan, puis l'affiche de toutes les photos de l'écran, rangée avec elles et effacée dès qu'on en
 // retire une.
 //
-//   node tests/essai-affiche.mjs <dossier de photos> <dossier de sortie>
+//   node tests/essai-affiche.mjs <dossier de photos> <dossier de sortie> [nombre de photos]
 
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -10,10 +10,10 @@ import path from 'node:path';
 import { dimensionsDuJpeg } from '../lib/photos/dimensions.mjs';
 import { Parcours } from './parcours.mjs';
 
-const [source, sortie] = process.argv.slice(2);
+const [source, sortie, nombre = '9'] = process.argv.slice(2);
 const parcours = await Parcours.ouvrir({ sortie });
 const { soiree } = parcours;
-const NOMBRE = 9;
+const NOMBRE = Number(nombre);
 
 const photos = path.join(soiree.dossier, 'photos');
 const affiches = path.join(photos, 'Affiches');
@@ -31,13 +31,18 @@ async function remplir() {
 async function faireLAffiche(page) {
   await page.keyboard.press('e');
   await page.waitForSelector('#fin[open]');
-  assert.match(await page.textContent('#fin-bilan'), /^9 photos à l'écran, (à|de) \d{1,2} h \d\d/);
+  assert.match(
+    await page.textContent('#fin-bilan'),
+    new RegExp(`^${NOMBRE} photos à l'écran, (à|de) \\d{1,2} h \\d\\d`),
+  );
   assert.equal(await page.isVisible('#fin-apercu'), false);
   await page.click('#fin-affiche');
   await page.waitForSelector('#fin-apercu:not([hidden])', { timeout: 120_000 });
-  assert.match(await page.textContent('#fin-affiche-etat'), /rangée avec les photos, dans « Affiches »/);
+  assert.match(await page.textContent('#fin-affiche-etat'), /dans le dossier des photos, « Affiches »/);
   await page.waitForTimeout(500);
   await parcours.capturer(page, '1-fin-de-soiree');
+  const quitter = await page.locator('#fin-quitter').boundingBox();
+  assert.ok(quitter && quitter.y + quitter.height <= 720, '« Quitter » reste visible, aperçu compris');
   const [nom] = await lesAffiches();
   const image = await fs.readFile(path.join(affiches, nom));
   assert.deepEqual(

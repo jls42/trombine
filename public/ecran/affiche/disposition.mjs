@@ -1,6 +1,9 @@
 // La disposition de l'affiche : des rangées de photos entières, de même hauteur dans une rangée, qui remplissent la
 // largeur. Aucune n'est recadrée : personne ne disparaît du bord d'une photo.
 
+/** Au-delà, chaque photo y ferait moins d'un centimètre et demi de côté : l'affiche prend les plus récentes. */
+export const PHOTOS_PAR_AFFICHE = 300;
+
 /** Répartit les proportions, dans l'ordre, en `n` rangées de longueurs voisines. Une photo va où tombe son milieu. */
 function repartir(rapports, n) {
   const total = rapports.reduce((cumul, rapport) => cumul + rapport, 0);
@@ -64,23 +67,21 @@ export function disposer(rapports, zone) {
 }
 
 /**
- * L'affiche entière : les titres, puis les photos, centrés ensemble sur la feuille.
- * @param {{largeur: number, hauteur: number, marge: number, titres: number, ecart: number}} feuille `titres` est la
- *   hauteur qu'ils prennent, l'espace qui les suit compris
- * @returns {{titres: number, places: {x: number, y: number, largeur: number, hauteur: number}[]}} où commencent les
- *   titres, et la place de chaque photo
+ * L'affiche entière : les titres, puis les photos, centrés ensemble sur la feuille. L'écart entre les photos et leur
+ * liseré suivent leur taille : fixes, ils mangeraient la place quand elles sont nombreuses.
+ * @param {{largeur: number, hauteur: number, marge: number, titres: number}} feuille `titres` est la hauteur qu'ils
+ *   prennent, l'espace qui les suit compris
+ * @returns {{titres: number, bord: number, places: {x: number, y: number, largeur: number, hauteur: number}[]}} où
+ *   commencent les titres, l'épaisseur du liseré, et la place de chaque photo
  */
-export function composer(rapports, { largeur, hauteur, marge, titres, ecart }) {
-  const espace = {
-    x: marge,
-    y: 0,
-    largeur: largeur - 2 * marge,
-    hauteur: hauteur - 2 * marge - titres,
-    ecart,
-  };
-  const places = disposer(rapports, espace);
+export function composer(rapports, { largeur, hauteur, marge, titres }) {
+  const espace = { x: marge, y: 0, largeur: largeur - 2 * marge, hauteur: hauteur - 2 * marge - titres };
+  const cote = Math.sqrt((espace.largeur * espace.hauteur) / Math.max(1, rapports.length)); // celui d'une photo, à peu près
+  const bord = Math.min(12, Math.max(4, cote * 0.012));
+  const places = disposer(rapports, { ...espace, ecart: Math.min(84, Math.max(4 * bord, cote * 0.06)) });
   const haut = places.reduce((plusHaut, { y }) => Math.min(plusHaut, y), Infinity);
   const bas = places.reduce((plusBas, { y, hauteur: h }) => Math.max(plusBas, y + h), -Infinity);
   const debut = (hauteur - titres - (places.length > 0 ? bas - haut : 0)) / 2;
-  return { titres: debut, places: places.map((place) => ({ ...place, y: place.y - haut + debut + titres })) };
+  const posees = places.map((place) => ({ ...place, y: place.y - haut + debut + titres }));
+  return { titres: debut, bord, places: posees };
 }

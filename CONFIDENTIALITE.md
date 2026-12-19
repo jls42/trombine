@@ -81,7 +81,8 @@ autant s'organiser un peu avant.
    lui-même quand il le peut, avec l'aide de son tuteur ou de son curateur si besoin.
 3. **Montre l'aperçu avant d'envoyer** : « On l'affiche à l'écran ? »
 4. **Après la fête, garde ou efface**, selon ce que tu as dit : touche E, « Ouvrir le dossier des photos ». Si tu effaces, vide aussi la
-   corbeille. Celles qui restent dans ce dossier repasseront à l'écran la fois suivante.
+   corbeille. Celles qui restent dans ce dossier repasseront à l'écran la fois suivante. L'affiche, si tu l'as faite, est dans son
+   sous-dossier « Affiches » : efface-la avec elles.
 5. **Pour les publier ensuite**, sur Facebook ou dans un journal, redemande : c'est un autre accord.
 
 **Quelqu'un change d'avis ?** « Retirer cette photo » sur le téléphone, ou la touche `Suppr` sur le PC.
