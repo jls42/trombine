@@ -54,6 +54,15 @@ async function enPause() {
   assert.ok(Number(await page.textContent('#minuit-chiffre')) <= 60);
   await page.waitForTimeout(2000); // le temps du fondu
   await parcours.capturer(page, '2-decompte');
+  for (const touche of ['ArrowRight', 'm', 's', 'b']) await page.keyboard.press(touche);
+  await page.waitForTimeout(1600);
+  assert.ok(await page.isVisible('#scene-minuit.visible'), 'les touches ne chassent pas le compte à rebours');
+  assert.equal(
+    await page.isVisible(
+      '#scene-une.visible, #scene-mur.visible, #scene-sapin.visible, #scene-globe.visible',
+    ),
+    false,
+  );
   await page.clock.fastForward(45 * SECONDE);
   await page.waitForSelector('#minuit-chiffre.final');
   await parcours.capturer(page, '3-dernieres-secondes');
@@ -96,7 +105,9 @@ try {
   for (const i of [1, 2, 3]) await fs.copyFile(photo, path.join(dossier, `photo${i}.jpg`));
   while ((await soiree.liste()).photos.length < 3) await new Promise((ok) => setTimeout(ok, 200));
   await soiree.regler('affichage', 'une');
+  await soiree.regler('invites', true); // leur coin, à droite, laisse sa place à l'annonce et au décompte
   await enPause();
+  await soiree.regler('invites', false);
   await apresMinuit();
   await pasCeSoir();
   console.log('bon : minuit prend l’écran, souhaite la bonne année, puis rend la main comme il l’a trouvée');

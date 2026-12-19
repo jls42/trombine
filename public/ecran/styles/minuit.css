@@ -71,11 +71,11 @@ html.minuit-en-cours :is(#invites, #pause) {
   visibility: hidden;
 }
 
-/* Dans les dix minutes d'avant : un mot discret, en haut à droite. */
+/* Dans les dix minutes d'avant : un mot discret, en haut à droite, à gauche du coin des invités s'il est là. */
 .bientot {
   position: fixed;
   z-index: 2;
-  inset: 2vh 2vw auto auto;
+  inset: 2vh calc(var(--place-invites, 0px) + 2vw) auto auto;
   margin: 0;
   padding: 0.4em 0.9em;
   border-radius: 0.6em;
