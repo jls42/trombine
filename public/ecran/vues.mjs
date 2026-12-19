@@ -7,6 +7,7 @@ import { ecouter, etat, prevenir } from './etat.mjs';
 const VUES = ['relier', 'attente', 'scenes'];
 
 function choisir() {
+  if (etat.minuit) return 'scenes'; // le compte à rebours passe avant tout, QR code compris
   if (etat.qrDemande) return 'relier';
   return etat.photos.size === 0 ? 'attente' : 'scenes';
 }
@@ -30,7 +31,7 @@ export function direAdieu() {
 }
 
 export function brancherVues() {
-  ecouter('liste', actualiser);
+  for (const evenement of ['liste', 'minuit']) ecouter(evenement, actualiser);
   // Le QR code quitte l'écran dès qu'un téléphone s'en est servi, et laisse passer les photos.
   ecouter('signe-de-vie', () => demanderQR(false));
 }

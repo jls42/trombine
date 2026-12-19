@@ -211,6 +211,8 @@ Windows; gebruik onder Linux de tabel voor de pictogrammen en de projector: de r
   zich eraan aan. Voor nieuwjaar zijn er acht werelden en bijna zestig locaties: Parijs, Rio, de rug van een walvis, een discofeest, de roerige
   jaren twintig of een zonnig strand. Met ananasbrillen, een roltong, een panda-DJ, champagne en losse
   biertjes. Met één selectievakje verwijder je alle alcohol.
+- **Het aftellen naar middernacht** met oud en nieuw: de laatste minuut in grote cijfers, dan een nieuwjaarswens en het
+  nieuwe jaar. Een knop in de instellingen laat het vooraf zien.
 - **Van locatie wisselen**: de werkplaats van de elfen, het noorderlicht, een cadeaumuur, een slee voor de maan… De telefoon maakt de
   mensen los van de muur van de zaal, inclusief de stoel, en brengt ze erheen. **Of zonder achtergrond**: de foto blijft heel, met de mutsen erop, als de
   zaal al versierd is. Dit kun je zowel vóór als na de foto kiezen.

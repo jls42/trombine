@@ -3,11 +3,12 @@
 import { $ } from '../../commun/dom.mjs';
 
 import * as globe from './globe.mjs';
+import * as minuit from './minuit.mjs';
 import * as mur from './mur.mjs';
 import * as sapin from './sapin.mjs';
 import * as une from './une.mjs';
 
-const SCENES = new Map(Object.entries({ une, mur, sapin, globe }));
+const SCENES = new Map(Object.entries({ une, mur, sapin, globe, minuit }));
 const FIN_DU_FONDU = 1500;
 
 let visible = null;

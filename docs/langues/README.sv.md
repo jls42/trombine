@@ -211,6 +211,8 @@ Windows; på Linux använder du tabellen för ikonerna och projektorn: resten ä
   följer med. Till nyår finns åtta världar och nästan sextio platser: Paris, Rio, ryggen på en val, en diskokväll, det glada
   tjugotalet eller en solig strand. Med ananasglasögon, en partytuta, en panda som DJ, champagne och enstaka
   öl. En kryssruta tar bort all alkohol.
+- **Nedräkningen till midnatt** på nyårsafton: den sista minuten i stora siffror, sedan en nyårshälsning och det nya
+  året. En knapp i inställningarna visar den i förväg.
 - **Byt plats**: tomtarnas verkstad, norrsken, en vägg av julklappar, en släde framför månen… Telefonen skiljer
   personerna från lokalens vägg, inklusive fåtöljen, och tar med dem dit. **Eller utan bakgrund**: hela fotot behålls, med mössorna, när
   lokalen redan är dekorerad. Det kan väljas både före och efter fotograferingen.

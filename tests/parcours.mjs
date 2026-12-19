@@ -63,10 +63,11 @@ export class Parcours {
     return page;
   }
 
-  /** Edge sous Windows, là où l'écran servira : quelques consignes lui sont propres. */
-  async ecran(viewport = { width: 1280, height: 720 }) {
+  /** Edge sous Windows, là où l'écran servira : quelques consignes lui sont propres. `avant` prépare la page vierge. */
+  async ecran(viewport = { width: 1280, height: 720 }, avant = () => {}) {
     const { userAgent } = devices['Desktop Edge'];
     const page = await this.#page('écran', { viewport, userAgent });
+    await avant(page);
     await page.goto(`http://localhost:${this.soiree.port}/ecran`);
     return page;
   }

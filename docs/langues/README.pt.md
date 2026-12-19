@@ -211,6 +211,8 @@ Windows; no Linux, usa a tabela para os ícones e o projetor: o resto é igual.
   acompanham a escolha. Para o Ano Novo, oito universos e quase sessenta lugares: Paris, Rio, as costas de uma baleia, uma festa disco, os
   loucos anos vinte ou uma praia ao sol. Com óculos em forma de ananás, uma língua de sogra, um panda DJ, champanhe e cervejas à
   unidade. Uma caixa de seleção remove todo o álcool.
+- **A contagem decrescente da meia-noite** no Ano Novo: o último minuto em grande, depois votos de bom ano e o ano que
+  começa. Um botão nas definições mostra-a com antecedência.
 - **Mudar de lugar**: oficina dos duendes, aurora boreal, parede de presentes, trenó diante da lua… O telemóvel separa as
   pessoas da parede da sala, incluindo a poltrona, e leva-as para lá. **Ou sem fundo**: a fotografia fica inteira, com os seus gorros, quando a
   sala já está decorada. Pode escolher-se antes ou depois da fotografia.

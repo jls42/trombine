@@ -211,6 +211,8 @@ Windows geschrieben; unter Linux hilft dir die Tabelle bei den Symbolen und beim
   passen sich daran an. Für den Jahreswechsel gibt es acht Themenwelten und fast sechzig Orte: Paris, Rio, den Rücken eines Wals, eine Disco-Party, die goldenen
   Zwanziger oder einen sonnigen Strand. Mit Ananasbrillen, Luftrüsseln, einem Panda-DJ, Champagner und einzelnen
   Bieren. Ein Kontrollkästchen entfernt sämtlichen Alkohol.
+- **Der Countdown um Mitternacht** zum Jahreswechsel: die letzte Minute in großen Ziffern, dann ein Neujahrsgruß und das
+  neue Jahr. Ein Knopf in den Einstellungen zeigt ihn vorab.
 - **Den Ort wechseln**: Wichtelwerkstatt, Polarlichter, Geschenkwand, Schlitten vor dem Mond … Das Handy löst die
   Leute von der Saalwand, mitsamt Sessel, und versetzt sie dorthin. **Oder ohne Hintergrund**: Das Foto bleibt vollständig, mit den Mützen, wenn der
   Saal bereits geschmückt ist. Das lässt sich sowohl vor als auch nach dem Fotografieren auswählen.

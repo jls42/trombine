@@ -1,0 +1,86 @@
+/* Minuit : la dernière minute en grand, puis « Bonne année ». Des fondus lents, et un chiffre qui change sans clignoter. */
+html.minuit-en-cours .scenes {
+  right: 0;
+}
+html.minuit-en-cours :is(#invites, #pause) {
+  visibility: hidden;
+}
+
+.minuit {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(circle at 50% 50%, rgb(240 189 91 / 0.12), transparent 62%);
+}
+.minuit > * {
+  grid-area: 1 / 1;
+}
+.minuit > [aria-hidden] {
+  position: absolute;
+  inset: 0;
+}
+.minuit canvas {
+  width: 100%;
+  height: 100%;
+}
+.minuit p {
+  margin: 0;
+  font: var(--titre);
+  text-shadow: 0 1vh 4vh rgb(0 0 0 / 0.45);
+}
+
+.decompte,
+.souhait {
+  transition: opacity var(--fondu);
+}
+.minuit .decompte p:first-child {
+  font-size: 7vh;
+  color: var(--creme);
+}
+.minuit .chiffre {
+  font-size: 36vh;
+  line-height: 1;
+  color: var(--or);
+  font-variant-numeric: tabular-nums;
+  transition: font-size 0.8s ease-in-out;
+}
+.minuit .chiffre.final {
+  font-size: 54vh;
+}
+
+.souhait {
+  opacity: 0;
+}
+.minuit .souhait p:first-child {
+  font-size: 15vh;
+  color: var(--creme);
+}
+.minuit .annee {
+  font-size: 32vh;
+  line-height: 1;
+  color: var(--or);
+}
+.minuit.voeux .decompte {
+  opacity: 0;
+}
+.minuit.voeux .souhait {
+  opacity: 1;
+}
+/* Les paillettes n'attendent que la bonne année. */
+.minuit:not(.voeux) > [aria-hidden] {
+  visibility: hidden;
+}
+
+/* Dans les dix minutes d'avant : un mot discret, en haut à droite. */
+.bientot {
+  position: fixed;
+  z-index: 2;
+  inset: 2vh 2vw auto auto;
+  margin: 0;
+  padding: 0.4em 0.9em;
+  border-radius: 0.6em;
+  background: rgb(11 31 42 / 0.75);
+  color: var(--or);
+  font: var(--titre);
+  font-size: 3.4vh;
+}

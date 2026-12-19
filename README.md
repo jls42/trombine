@@ -210,6 +210,8 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
   suivent. Pour le Nouvel An, huit univers et près de soixante lieux : Paris, Rio, le dos d'une baleine, une soirée disco, les années
   folles ou une plage au soleil. Avec des lunettes ananas, une langue de belle-mère, un panda DJ, du champagne et des bières à
   l'unité. Une case enlève tout alcool.
+- **Le compte à rebours de minuit**, au jour de l'an : la dernière minute en grand, puis « Bonne année » et l'année qui
+  commence. Un bouton des réglages le montre d'avance.
 - **Changer de lieu** : atelier des lutins, aurore boréale, mur de cadeaux, traîneau devant la lune… Le téléphone détache les
   gens du mur de la salle, fauteuil compris, et les y emmène. **Ou sans fond** : la photo reste entière, avec ses bonnets, quand la
   salle est déjà décorée. Cela se choisit avant la photo comme après.

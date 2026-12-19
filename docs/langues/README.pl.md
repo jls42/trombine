@@ -211,6 +211,8 @@ Windows; w Linux skorzystaj z tabeli, aby znaleźć ikony i ustawić projektor: 
   napis. Na Nowy Rok jest osiem światów i blisko sześćdziesiąt miejsc: Paryż, Rio, grzbiet wieloryba, impreza disco, szalone lata
   dwudzieste lub słoneczna plaża. Do tego ananasowe okulary, imprezowa trąbka, panda DJ, szampan i pojedyncze
   piwa. Jedno pole wyboru usuwa cały alkohol.
+- **Odliczanie do północy** w sylwestra: ostatnia minuta wielkimi cyframi, potem życzenia noworoczne i rok, który się
+  zaczyna. Przycisk w ustawieniach pokazuje je zawczasu.
 - **Zmień miejsce**: warsztat elfów, zorza polarna, ściana prezentów, sanie na tle księżyca… Telefon wycina
   ludzi z tła sali, razem z fotelem, i przenosi ich w wybrane miejsce. **Albo bez tła**: zdjęcie pozostaje w całości, z dodanymi czapkami, gdy
   sala jest już udekorowana. Możesz to wybrać zarówno przed zrobieniem zdjęcia, jak i po nim.
