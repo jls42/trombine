@@ -144,21 +144,29 @@ test('les titres, puis les photos, centrés ensemble sur la feuille', () => {
 
 /** Un autre programme tient l'affiche : on ne peut plus rien effacer dans son dossier. */
 const tenir = (tenue) => fs.chmod(affiches(), tenue ? 0o555 : 0o755);
+// Windows laisse vider un dossier en lecture seule : la simulation n'y tient pas, la logique est la même partout.
+const SIMULABLE = {
+  skip: process.platform === 'win32' && 'un dossier en lecture seule ne protège rien sous Windows',
+};
 
-test('une affiche tenue par un autre programme s’efface au passage suivant, sans bloquer le retrait', async () => {
-  const { ids } = await deuxPhotos();
-  await deposer(ids);
-  await tenir(true);
-  const reponse = await soiree.pc(`/api/ecran/photos/${ids[0]}`, { method: 'DELETE', headers: ECRAN });
-  assert.equal(reponse.status, 200);
-  assert.equal((await soiree.liste()).photos.length, 1, 'la photo est retirée');
-  assert.equal((await lesAffiches()).length, 1, 'l’affiche, tenue, attend');
-  await tenir(false);
-  await soiree.liste(); // l'écran relit la liste chaque seconde
-  assert.deepEqual(await lesAffiches(), []);
-});
+test(
+  'une affiche tenue par un autre programme s’efface au passage suivant, sans bloquer le retrait',
+  SIMULABLE,
+  async () => {
+    const { ids } = await deuxPhotos();
+    await deposer(ids);
+    await tenir(true);
+    const reponse = await soiree.pc(`/api/ecran/photos/${ids[0]}`, { method: 'DELETE', headers: ECRAN });
+    assert.equal(reponse.status, 200);
+    assert.equal((await soiree.liste()).photos.length, 1, 'la photo est retirée');
+    assert.equal((await lesAffiches()).length, 1, 'l’affiche, tenue, attend');
+    await tenir(false);
+    await soiree.liste(); // l'écran relit la liste chaque seconde
+    assert.deepEqual(await lesAffiches(), []);
+  },
+);
 
-test('une affiche tenue n’arrête pas « tout effacer », qui dit ce qui reste', async () => {
+test('une affiche tenue n’arrête pas « tout effacer », qui dit ce qui reste', SIMULABLE, async () => {
   const { ids } = await deuxPhotos();
   await deposer(ids);
   await tenir(true);
