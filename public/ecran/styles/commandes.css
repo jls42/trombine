@@ -125,7 +125,7 @@
 .panneau::backdrop {
   background: rgb(4 12 16 / 0.7);
 }
-.panneau > p {
+.panneau > :is(p, output) {
   margin: 0 0 0.5rem;
   color: var(--creme-doux);
 }

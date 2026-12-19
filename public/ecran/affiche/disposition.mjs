@@ -1,31 +1,31 @@
 // La disposition de l'affiche : des rangées de photos entières, de même hauteur dans une rangée, qui remplissent la
 // largeur. Aucune n'est recadrée : personne ne disparaît du bord d'une photo.
 
-/** Répartit les photos, dans l'ordre, en `n` rangées de longueurs voisines. Une photo va où tombe son milieu. */
+/** Répartit les proportions, dans l'ordre, en `n` rangées de longueurs voisines. Une photo va où tombe son milieu. */
 function repartir(rapports, n) {
   const total = rapports.reduce((cumul, rapport) => cumul + rapport, 0);
   const rangees = [[]];
   let cumul = 0;
-  for (const [i, rapport] of rapports.entries()) {
+  for (const rapport of rapports) {
     const fin = (total * rangees.length) / n;
     if (cumul + rapport / 2 > fin && rangees.at(-1).length > 0 && rangees.length < n) rangees.push([]);
-    rangees.at(-1).push(i);
+    rangees.at(-1).push(rapport);
     cumul += rapport;
   }
   return rangees;
 }
 
-/** Chaque rangée prend toute la largeur. @returns la place de chaque photo, et la hauteur de l'ensemble */
-function empiler(rapports, rangees, { largeur, ecart }) {
+/** Chaque rangée prend toute la largeur. @returns la place de chaque photo, dans l'ordre, et la hauteur de l'ensemble */
+function empiler(rangees, { largeur, ecart }) {
   const cadres = [];
   let y = 0;
   for (const rangee of rangees) {
-    const longueur = rangee.reduce((total, i) => total + rapports[i], 0);
+    const longueur = rangee.reduce((total, rapport) => total + rapport, 0);
     const hauteur = (largeur - ecart * (rangee.length - 1)) / longueur;
     let x = 0;
-    for (const i of rangee) {
-      cadres[i] = { x, y, largeur: hauteur * rapports[i], hauteur };
-      x += hauteur * rapports[i] + ecart;
+    for (const rapport of rangee) {
+      cadres.push({ x, y, largeur: hauteur * rapport, hauteur });
+      x += hauteur * rapport + ecart;
     }
     y += hauteur + ecart;
   }
@@ -36,7 +36,7 @@ function empiler(rapports, rangees, { largeur, ecart }) {
 function meilleure(rapports, zone) {
   let choisie = null;
   for (let n = 1; n <= rapports.length; n++) {
-    const essai = empiler(rapports, repartir(rapports, n), zone);
+    const essai = empiler(repartir(rapports, n), zone);
     if (essai.cadres.some(({ hauteur }) => hauteur <= 0)) continue; // trop de photos par rangée pour leurs écarts
     const echelle = Math.min(1, zone.hauteur / essai.hauteur);
     const place = echelle ** 2 * essai.cadres.reduce((total, c) => total + c.largeur * c.hauteur, 0);

@@ -2,6 +2,7 @@
 // ce PC, avec les photos qu'il montre déjà, une à la fois : même deux cents photos tiennent en mémoire. Un fond de papier
 // crème : une imprimante de maison s'en sort mieux qu'avec la nuit de l'écran.
 
+import { ouvrirPhoto } from '../photo.mjs';
 import { composer } from './disposition.mjs';
 
 const FEUILLE = { largeur: 4961, hauteur: 3508, marge: 230, titres: 620, ecart: 84 }; // A3 couché, 300 points par pouce
@@ -9,19 +10,13 @@ const BORD = 12; // le liseré blanc des photos, comme à l'écran
 const FILET = 90; // le filet rouge du cadre, depuis le bord
 const COULEURS = { papier: '#fbf4e6', nuit: '#0b1f2a', baie: '#c01f2e' };
 const POLICE = "'Carter One', 'Trebuchet MS', sans-serif";
-
-/** Une photo de l'écran, décodée à la taille demandée. Retirée entre-temps, elle manque : l'affiche est à refaire. */
-async function ouvrir(id, taille = { resizeWidth: 256 }) {
-  const reponse = await fetch(`/photos/${id}`, { cache: 'no-store' });
-  if (!reponse.ok) throw new Error('Une photo a été retirée entre-temps.');
-  return createImageBitmap(await reponse.blob(), { resizeQuality: 'high', ...taille });
-}
+const VIGNETTE = { resizeWidth: 256, resizeQuality: 'high' }; // assez pour lire les proportions
 
 /** Les proportions de chaque photo, lues en tout petit : rien n'est gardé en mémoire. */
 async function mesurer(ids) {
   const rapports = [];
   for (const id of ids) {
-    const vignette = await ouvrir(id);
+    const vignette = await ouvrirPhoto(id, VIGNETTE);
     rapports.push(vignette.width / vignette.height);
     vignette.close();
   }
@@ -43,7 +38,12 @@ function peindre(ctx, { titre, sousTitre }, haut) {
 
 /** Une photo à sa place, dans son liseré blanc, avec une ombre douce. */
 async function poser(ctx, id, { x, y, largeur, hauteur }) {
-  const photo = await ouvrir(id, { resizeWidth: Math.round(largeur), resizeHeight: Math.round(hauteur) });
+  const taille = {
+    resizeWidth: Math.round(largeur),
+    resizeHeight: Math.round(hauteur),
+    resizeQuality: 'high',
+  };
+  const photo = await ouvrirPhoto(id, taille); // retirée entre-temps, elle manque : l'affiche est à refaire
   ctx.save();
   Object.assign(ctx, {
     shadowColor: 'rgb(11 31 42 / 0.28)',
@@ -60,18 +60,18 @@ async function poser(ctx, id, { x, y, largeur, hauteur }) {
 /**
  * @param {string[]} ids les photos de l'écran, dans l'ordre où elles sont arrivées
  * @param {{titre: string, sousTitre: string}} textes
- * @param {(faites: number) => void} avancer pour dire où on en est
+ * @param {(faites: number) => void} [avancer] pour dire où on en est
  * @returns {Promise<Blob>} un JPEG
  */
-export async function dessinerAffiche(ids, textes, avancer = () => {}) {
+export async function dessinerAffiche(ids, textes, avancer) {
   await document.fonts.load(`270px ${POLICE}`);
   const toile = new OffscreenCanvas(FEUILLE.largeur, FEUILLE.hauteur);
   const ctx = toile.getContext('2d');
   const { titres, places } = composer(await mesurer(ids), FEUILLE);
   peindre(ctx, textes, titres);
-  for (const [rang, id] of ids.entries()) {
-    await poser(ctx, id, places[rang]);
-    avancer(rang + 1);
+  for (const [rang, place] of places.entries()) {
+    await poser(ctx, ids.at(rang), place);
+    avancer?.(rang + 1);
   }
   return toile.convertToBlob({ type: 'image/jpeg', quality: 0.9 });
 }
