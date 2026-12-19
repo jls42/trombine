@@ -10,7 +10,7 @@ import { regler, retenir } from '../regler.mjs';
 import { champLogo } from './champ-logo.mjs';
 import { champVitrine } from './champ-vitrine.mjs';
 import { creerChamp } from './champs.mjs';
-import { completerMinuit } from './essai-minuit.mjs';
+import { completerMinuit } from './repetition-minuit.mjs';
 import { brancherVitrine } from './vitrine.mjs';
 
 /** Ceux qui s'enregistrent eux-mêmes. */
