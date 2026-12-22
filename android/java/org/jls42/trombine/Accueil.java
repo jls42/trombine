@@ -26,6 +26,7 @@ public final class Accueil extends Activity {
     private final Handler fil = new Handler(Looper.getMainLooper());
     private Appareil appareil;
     private Cadre cadre;
+    private Tele tele;
     private WebView photos;
     private WebView diaporama;
 
@@ -37,7 +38,8 @@ public final class Accueil extends Activity {
         Moteur.quitte = false; // Android garde parfois l'appli en mémoire après « Quitter »
         startForegroundService(new Intent(this, Moteur.class));
         appareil = new Appareil(this);
-        cadre = new Cadre(this, this::montrerPhotos, this::montrerDiaporama, () -> new Tele(this, this::montrerDiaporama).proposer());
+        tele = new Tele(this, this::montrerDiaporama);
+        cadre = new Cadre(this, this::montrerPhotos, this::montrerDiaporama, tele::proposer);
         setContentView(cadre.racine);
         ouvrirPhotos();
         surveiller();
@@ -49,6 +51,7 @@ public final class Accueil extends Activity {
             return;
         }
         if (Moteur.souci != null) cadre.dire(Moteur.souci);
+        tele.surveiller();
         fil.postDelayed(this::surveiller, SURVEILLANCE);
     }
 
@@ -57,7 +60,7 @@ public final class Accueil extends Activity {
         photos = Page.creer(this, this::refaire);
         photos.setWebChromeClient(appareil);
         photos.setDownloadListener((adresse, agent, disposition, type, taille) ->
-                Toast.makeText(this, "Une fois envoyée, ta photo est dans la galerie du téléphone, album « Trombine ».", Toast.LENGTH_LONG).show());
+                Toast.makeText(this, "Envoyée, ta photo va dans la galerie, album « Trombine ».", Toast.LENGTH_LONG).show());
         cadre.poser(photos);
         WebView page = photos;
         new Thread(() -> {

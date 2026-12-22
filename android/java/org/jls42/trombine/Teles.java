@@ -3,13 +3,18 @@ package org.jls42.trombine;
 import android.content.Context;
 import android.net.nsd.NsdManager;
 import android.net.nsd.NsdServiceInfo;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import java.net.Inet4Address;
+import java.net.InetAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Deque;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Consumer;
@@ -17,6 +22,7 @@ import java.util.function.Consumer;
 /** Les télés « Google Cast » du Wi-Fi : elles s'annoncent toutes seules, il suffit d'écouter. */
 final class Teles implements AutoCloseable, NsdManager.DiscoveryListener {
     private static final String ANNONCE = "_googlecast._tcp";
+    private static final int A_UN_ECRAN = 1; // premier bit des capacités : les enceintes et leurs groupes ne l'ont pas
 
     record Tele(String nom, String adresse, int port) {}
 
@@ -63,10 +69,30 @@ final class Teles implements AutoCloseable, NsdManager.DiscoveryListener {
     private void noter(NsdServiceInfo annonce) {
         byte[] nom = annonce.getAttributes().get("fn"); // le nom choisi par la maison : « Salon »
         String lisible = nom == null ? annonce.getServiceName() : new String(nom, StandardCharsets.UTF_8);
-        if (annonce.getHost() != null)
-            trouvees.put(annonce.getServiceName(), new Tele(lisible, annonce.getHost().getHostAddress(), annonce.getPort()));
+        String adresse = adresse(annonce);
+        if (adresse != null && montreDesImages(annonce.getAttributes().get("ca")))
+            trouvees.put(annonce.getServiceName(), new Tele(lisible, adresse, annonce.getPort()));
         if (!ferme) suite.accept(trouvees.values());
         suivante();
+    }
+
+    /** Dans le doute, on la propose : une ligne de trop gêne moins qu'une télé introuvable. */
+    private static boolean montreDesImages(byte[] capacites) {
+        if (capacites == null) return true;
+        try {
+            return (Long.parseLong(new String(capacites, StandardCharsets.US_ASCII)) & A_UN_ECRAN) != 0;
+        } catch (NumberFormatException inconnues) {
+            return true;
+        }
+    }
+
+    /** La télé viendra chercher les images ici par le même chemin : une adresse IPv4, simple à écrire dans un lien. */
+    @SuppressWarnings("deprecation") // la remplaçante de getHost n'existe que depuis Android 14
+    private static String adresse(NsdServiceInfo annonce) {
+        List<InetAddress> toutes = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+                ? annonce.getHostAddresses() : Collections.singletonList(annonce.getHost());
+        for (InetAddress une : toutes) if (une instanceof Inet4Address) return une.getHostAddress();
+        return null;
     }
 
     private void suivante() {

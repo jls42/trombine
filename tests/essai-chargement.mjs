@@ -20,8 +20,9 @@ async function ouvrir(chemin, preparer, appareil = devices['Pixel 7']) {
 }
 
 const telephone = () => `/t/${soiree.application.reglages.code}/`;
+// Ouverte par « localhost », comme dans l'appli Android, elle dit « Prêt » : il n'y a pas de PC à rejoindre.
 const reliee = (page) =>
-  page.waitForFunction(() => document.querySelector('#liaison').textContent === 'Relié au PC', null, {
+  page.waitForFunction(() => document.querySelector('#liaison').textContent === 'Prêt', null, {
     timeout: 20_000,
   });
 

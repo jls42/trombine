@@ -18,6 +18,7 @@ final class Tele {
     private final Activity activite;
     private final Runnable diaporama;
     private final List<Teles.Tele> offertes = new ArrayList<>();
+    private Diffusion signalee;
 
     Tele(Activity activite, Runnable diaporama) {
         this.activite = activite;
@@ -30,11 +31,19 @@ final class Tele {
             arreter(encours);
             return;
         }
-        if (encours != null) dire("« " + encours.tele.nom() + " » ne répond plus, ou montre autre chose.");
         Moteur.diffuser(null);
         choisir();
     }
 
+    /** À appeler souvent : dit une fois que la télé ne montre plus les photos, sans attendre qu'on touche « Télé ». */
+    void surveiller() {
+        Diffusion encours = Moteur.diffusion();
+        if (encours == null || encours == signalee || encours.etat != Diffusion.Etat.PERDUE) return;
+        signalee = encours;
+        dire("« " + encours.tele.nom() + " » ne montre plus les photos.");
+    }
+
+    /** Deux lignes au plus, soit 70 lettres environ : Android coupe le reste. */
     private void dire(String mots) {
         Toast.makeText(activite, mots, Toast.LENGTH_LONG).show();
     }
@@ -93,7 +102,7 @@ final class Tele {
         try {
             activite.startActivity(new Intent(REGLAGE_DIFFUSER));
         } catch (ActivityNotFoundException absent) {
-            dire("Dans les réglages rapides du téléphone, touche « Caster » ou « Diffuser l'écran ».");
+            dire("Réglages rapides du téléphone : touche « Caster ».");
         }
     }
 }
