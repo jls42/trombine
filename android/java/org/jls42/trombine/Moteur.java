@@ -47,8 +47,6 @@ public final class Moteur extends Service {
     /** Dit par notre programme lui-même : une autre appli qui aurait pris son port ne peut pas se faire passer pour lui. */
     static volatile boolean pret;
 
-    /** Toute appli de ce téléphone peut joindre « localhost » : l'écran et les photos ne s'ouvrent qu'à qui présente cette clé. */
-    private static final String CLE = new BigInteger(160, new SecureRandom()).toString(32);
 
     private static Moteur actuel;
 
@@ -70,7 +68,6 @@ public final class Moteur extends Service {
         quitte = false;
         souci = null;
         pret = false;
-        CookieManager.getInstance().setCookie(ADRESSE, "cle=" + CLE + "; Path=/; HttpOnly; SameSite=Strict");
         startForeground(1, annonce(), ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE);
         resterEveille();
         galerie = new Galerie(this, new File(soiree(this), "photos"));
@@ -106,6 +103,7 @@ public final class Moteur extends Service {
             try {
                 int code = lancer();
                 pret = false;
+                presenter("", "; Max-Age=0"); // le port est libre : une autre appli pourrait le prendre, et lire la clé
                 refus = code == PRIS ? refus + 1 : 0;
                 if (refus > INSISTANCE) throw new IOException("port pris");
                 Log.i(JOURNAL, "programme arrêté : " + code);
@@ -140,7 +138,10 @@ public final class Moteur extends Service {
         milieu.put("LD_LIBRARY_PATH", new File(charge, "node").getPath());
         milieu.put("TROMBINE_DOSSIER", soiree.getPath());
         milieu.put("TROMBINE_PORT", String.valueOf(PORT));
-        milieu.put("TROMBINE_CLE", CLE);
+        // Toute appli de ce téléphone peut joindre « localhost » : l'écran et les photos ne s'ouvrent qu'à qui présente cette
+        // clé. Une neuve à chaque lancement : l'ancienne, même surprise, ne vaut plus rien.
+        String cle = new BigInteger(160, new SecureRandom()).toString(32);
+        milieu.put("TROMBINE_CLE", cle);
         milieu.put("HOME", getFilesDir().getPath());
         milieu.put("TMPDIR", getCacheDir().getPath());
         synchronized (this) {
@@ -150,10 +151,16 @@ public final class Moteur extends Service {
         try (BufferedReader lignes = new BufferedReader(new InputStreamReader(programme.getInputStream()))) {
             for (String ligne = lignes.readLine(); ligne != null; ligne = lignes.readLine()) {
                 Log.i(JOURNAL, ligne);
-                if (ligne.contains(PRET)) pret = true;
+                if (pret || !ligne.contains(PRET)) continue;
+                presenter(cle, "");
+                pret = true;
             }
         }
         return programme.waitFor();
+    }
+
+    private static void presenter(String cle, String duree) {
+        CookieManager.getInstance().setCookie(ADRESSE, "cle=" + cle + "; Path=/; HttpOnly; SameSite=Strict" + duree);
     }
 
     private void resterEveille() {

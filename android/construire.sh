@@ -12,6 +12,7 @@ OUTILS="$SDK/build-tools/36.1.0"; PLATEFORME="$SDK/platforms/android-36/android.
 T=$(mktemp -d); trap 'rm -r "$T"' EXIT
 VERSION=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' package.json)
 NUMERO=${NUMERO:-1}
+ESSAI=${ESSAI:+--debug-mode} # une variante qu'on peut malmener par « adb run-as », jamais livrée
 
 mkdir -p "$T/charge/programme" "$T/assets" "$T/classes" "$T/apk/lib/$ABI" "$T/gen"
 cp -r serveur.mjs package.json lib public themes LICENSE "$T/charge/programme/"
@@ -21,7 +22,7 @@ sha256sum "$T/assets/charge.zip" | cut -c1-16 | tr -d '\n' > "$T/assets/version.
 cp "$NODE/libnode.so" "$T/apk/lib/$ABI/"
 
 "$OUTILS/aapt2" compile --dir android/res -o "$T/res.zip"
-"$OUTILS/aapt2" link -o "$T/base.apk" -I "$PLATEFORME" --manifest android/AndroidManifest.xml --java "$T/gen" \
+"$OUTILS/aapt2" link $ESSAI -o "$T/base.apk" -I "$PLATEFORME" --manifest android/AndroidManifest.xml --java "$T/gen" \
   --min-sdk-version 30 --target-sdk-version 34 --version-code "$NUMERO" --version-name "$VERSION" -A "$T/assets" -0 zip "$T/res.zip"
 find android/java "$T/gen" -name '*.java' > "$T/sources"
 javac -Xlint:all,-options,-deprecation -Werror --release 17 -encoding UTF-8 -cp "$PLATEFORME" -d "$T/classes" @"$T/sources"
