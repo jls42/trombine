@@ -1,16 +1,20 @@
 // La page ouverte par l'appli Android, reconnue à son « #photos ». Le téléphone qui anime est celui-ci : pas de QR code au départ.
 
+import { $ } from '../commun/dom.mjs';
+
 import { ecouter } from './etat.mjs';
+import { dansLAppli } from './ici.mjs';
 import { demanderQR } from './vues.mjs';
 
-const MARQUE = '#photos';
+const CODE = 'Ce code donne les mêmes droits que ce téléphone. Pour les autres : « Photos des invités ».';
 
 /** Une télé « Google Cast » ne reçoit que des images : l'appli en prend une à chaque changement. Voir Diffusion.java. */
 const prevenirLAppli = () => globalThis.appliTrombine?.changement();
 
 export function reconnaitreLAppli() {
-  if (location.hash !== MARQUE) return;
+  if (!dansLAppli) return;
   document.documentElement.classList.add('appli');
+  $('reserve-code').textContent = CODE;
   demanderQR(false);
   for (const evenement of ['plan', 'vue']) ecouter(evenement, prevenirLAppli);
   prevenirLAppli();

@@ -35,6 +35,7 @@ const ESSAIS = [
   ['essai-tailles', groupe, dans('tailles')],
   ['essai-direct', await fausseCamera(), dans('direct')],
   ['essai-invites', groupe, dans('invites')],
+  ['essai-wifi-lent', groupe, dans('wifi-lent')],
   ['essai-ecran', photos, dans('ecran')],
   ['essai-tele', groupe, dans('tele')],
   ['essai-memoire', photos, dans('memoire')],

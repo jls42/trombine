@@ -31,7 +31,10 @@ async function decoller() {
   await imagePeinte();
   if (source !== etat.source) return; // refaite entre-temps
   const debut = performance.now();
-  const silhouettes = await decouper(source, poses);
+  const silhouettes = await decouper(source, poses, (part) => {
+    if (part < 1 && source === etat.source)
+      $('attente').textContent = `La magie arrive… ${Math.round(part * 100)} %`;
+  });
   if (source !== etat.source) return; // une autre photo a pris sa place
   signaler(`lieu ${silhouettes ? 'posé' : 'refusé'} en ${Math.round(performance.now() - debut)} ms`);
   $('attente').hidden = true;

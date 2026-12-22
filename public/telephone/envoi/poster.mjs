@@ -2,24 +2,25 @@
 
 import { pause } from '../../commun/dom.mjs';
 
-import { demander, parInternet } from '../pc.mjs';
+import { prevenir } from '../etat.mjs';
+import { passerDevant } from './priorite.mjs';
+import { transmettre } from './transmettre.mjs';
 
 const ESSAIS = [0, 1000, 2000, 4000]; // ms d'attente avant chaque essai
-const DELAI = parInternet ? 60_000 : 15_000; // un réseau mobile faible met du temps, mais finit par y arriver
-const MUET = 'Le PC ne répond pas. La photo partira toute seule dès son retour.';
+const MUET = 'Pas de réponse pour l’instant. La photo partira toute seule dès que ça revient.';
 
 /** Refus du PC : recommencer ne servirait à rien (code périmé, image illisible…). */
 export class Refus extends Error {}
 
-async function essayer({ image, cle, cadre }) {
-  const reponse = await demander('/photos', {
-    method: 'POST',
-    body: image,
-    delai: DELAI,
-    // La même clé à chaque essai : le PC ne gardera qu'une photo, même s'il en reçoit deux.
-    headers: { 'Content-Type': 'image/jpeg', 'X-Envoi': cle, ...(cadre && { 'X-Cadre': cadre }) },
-  });
-  return { statut: reponse.status, corps: await reponse.json() };
+function essayer({ image, cle, cadre }) {
+  // La même clé à chaque essai : le PC ne gardera qu'une photo, même s'il en reçoit deux.
+  const entetes = new Map([
+    ['Content-Type', 'image/jpeg'],
+    ['X-Envoi', cle],
+  ]);
+  if (cadre) entetes.set('X-Cadre', cadre);
+  const suivre = (part) => prevenir('progres', { cle, part });
+  return passerDevant(transmettre('/photos', { image, entetes }, suivre));
 }
 
 /** @returns {object | null} ce que dit le PC, ou null s'il faut réessayer. Lève une erreur s'il faut s'arrêter. */

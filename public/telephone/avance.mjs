@@ -6,6 +6,7 @@ import { prechaufferDecoupeur } from '../moteur/fond/decoupeur.mjs';
 import { imagesDuTheme, themePret } from '../moteur/themes.mjs';
 import { prechauffer } from '../moteur/visages/detecteur.mjs';
 
+import { quandLibre } from './envoi/priorite.mjs';
 import { etat } from './etat.mjs';
 import { parInternet, signaler } from './pc.mjs';
 
@@ -21,5 +22,8 @@ export async function prendreDeLAvance() {
   await prechauffer();
   await prechaufferDecoupeur();
   const manquants = aCharger().filter((theme) => !themePret(theme));
-  await enSuite(manquants, (theme) => imagesDuTheme(theme, signaler));
+  await enSuite(manquants, async (theme) => {
+    await quandLibre();
+    return imagesDuTheme(theme, signaler);
+  });
 }

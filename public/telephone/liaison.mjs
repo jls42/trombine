@@ -6,13 +6,11 @@ import { changer, prevenir } from './etat.mjs';
 import { demander, parInternet } from './pc.mjs';
 
 const INTERVALLE = 8000;
-/** Dans l'appli Android, le programme est dans ce téléphone : il n'y a pas de PC. */
-const RELIE = location.hostname === 'localhost' ? 'Prêt' : 'Relié au PC';
 const PERIME = "Ce lien n'est plus bon : scanne de nouveau le QR code.";
 const COUPE = parInternet
-  ? 'Le PC ne répond pas. Vérifie Internet, ici et sur le PC.'
+  ? 'Pas de réponse. Vérifie Internet, ici et sur le PC.'
   : // Un téléphone ne revient pas de lui-même sur un Wi-Fi sans Internet, comme celui que crée le PC.
-    'Le PC ne répond pas. Es-tu toujours sur le même Wi-Fi que lui ? Au besoin, rescanne son code.';
+    'Pas de réponse. Es-tu toujours sur le bon Wi-Fi ? Au besoin, rescanne le code.';
 
 function afficher(texte, coupee) {
   $('liaison').textContent = texte;
@@ -25,7 +23,7 @@ export async function verifierLiaison() {
     const reponse = await demander('/etat', { delai: 4000 });
     const corps = await reponse.json();
     if (reponse.ok) {
-      afficher(RELIE, false);
+      afficher(corps.appli ? 'Prêt' : 'Relié au PC', false); // l'appli Android, elle, se passe de PC
       changer({ pc: corps }, 'liaison', 'pc-revenu');
       return;
     }
