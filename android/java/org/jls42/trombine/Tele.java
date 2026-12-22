@@ -86,6 +86,7 @@ final class Tele {
     private void lancer(Teles.Tele tele) {
         Moteur.diffuser(tele);
         dire("Les photos arrivent sur « " + tele.nom() + " ».");
+        Veille.demander(activite);
     }
 
     /** Une télé qui n'est pas « Google Cast » : Android sait recopier l'écran, sur d'autres modèles. */
