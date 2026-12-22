@@ -5,6 +5,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import java.io.IOException;
+import java.net.InetAddress;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -36,7 +37,7 @@ final class Diffusion implements AutoCloseable {
 
     Diffusion(Context contexte, Teles.Tele tele) throws IOException {
         this.tele = tele;
-        vitrine = new Vitrine();
+        vitrine = new Vitrine(InetAddress.getByName(tele.adresse()));
         ecran = new EcranVirtuel(contexte, this::recevoir);
         new Thread(this::tenir, "diffusion").start();
         fil.postDelayed(this::rappeler, RAPPEL);

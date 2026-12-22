@@ -33,8 +33,8 @@ export class Soiree {
   /** Après « arreter », reprend le même dossier et le même port, comme un programme relancé. */
   async demarrer() {
     this.dossier ??= await fs.mkdtemp(path.join(os.tmpdir(), 'trombine-'));
-    const { dossier, gardien = null, reseau } = this;
-    this.application = await creerApplication({ dossier, gardien, reseau, journal: () => {} });
+    const { dossier, gardien = null, reseau, cle } = this;
+    this.application = await creerApplication({ dossier, gardien, reseau, cle, journal: () => {} });
     this.serveur = http.createServer(this.application.traiter);
     await new Promise((ok) => this.serveur.listen(this.port ?? 0, ok));
     this.port = this.serveur.address().port;

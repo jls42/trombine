@@ -15,9 +15,6 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
 
 /** Une page de Trombine, servie par le programme de ce téléphone. Elle ne peut aller nulle part ailleurs. */
 final class Page {
@@ -49,22 +46,9 @@ final class Page {
     /** Attend que le programme réponde : au premier lancement, il se déballe d'abord. */
     static void ouvrir(WebView page, String adresse) {
         new Thread(() -> {
-            while (!repond() && Moteur.souci == null && !Moteur.quitte) dormir();
+            while (!Moteur.pret && Moteur.souci == null && !Moteur.quitte) dormir();
             if (Moteur.souci == null) FIL.post(() -> page.loadUrl(adresse));
         }, "attente").start();
-    }
-
-    static boolean repond() {
-        try {
-            HttpURLConnection lien = (HttpURLConnection) new URL(Moteur.ADRESSE + "/sante").openConnection();
-            lien.setConnectTimeout(1000);
-            lien.setReadTimeout(1000);
-            boolean pret = lien.getResponseCode() == 200;
-            lien.disconnect();
-            return pret;
-        } catch (IOException pasEncore) {
-            return false;
-        }
     }
 
     static void dormir() {

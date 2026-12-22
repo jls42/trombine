@@ -1,10 +1,10 @@
 package org.jls42.trombine;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.math.BigInteger;
+import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
@@ -18,15 +18,19 @@ import java.util.concurrent.Executors;
  */
 final class Vitrine implements AutoCloseable {
     private static final int PATIENCE = 5000;
+    private static final int DEMANDE_MAX = 8192;
 
     private final String secret = new BigInteger(130, new SecureRandom()).toString(32);
     private final ServerSocket porte = new ServerSocket(0);
     private final ExecutorService guichets = Executors.newFixedThreadPool(2);
+    private final InetAddress tele;
     private volatile Image image = new Image(0, new byte[0]);
 
     private record Image(int rang, byte[] octets) {}
 
-    Vitrine() throws IOException {
+    /** @param tele la seule adresse à qui répondre */
+    Vitrine(InetAddress tele) throws IOException {
+        this.tele = tele;
         new Thread(this::accueillir, "vitrine").start();
     }
 
@@ -44,7 +48,8 @@ final class Vitrine implements AutoCloseable {
         while (!porte.isClosed()) {
             try {
                 Socket client = porte.accept();
-                guichets.execute(() -> servir(client));
+                if (tele.equals(client.getInetAddress())) guichets.execute(() -> servir(client));
+                else client.close();
             } catch (IOException fermee) {
                 // La boucle s'arrête si c'est la porte ; sinon, au suivant.
             }
@@ -54,11 +59,9 @@ final class Vitrine implements AutoCloseable {
     private void servir(Socket client) {
         try (client) {
             client.setSoTimeout(PATIENCE);
-            BufferedReader lignes = new BufferedReader(new InputStreamReader(client.getInputStream(), StandardCharsets.US_ASCII));
-            String demande = lignes.readLine();
-            for (String ligne = demande; ligne != null && !ligne.isEmpty(); ligne = lignes.readLine()) continue;
+            String demande = lireDemande(client.getInputStream());
             Image celle = image;
-            boolean bonne = demande != null && celle.rang > 0 && demande.startsWith("GET " + chemin(celle) + " ");
+            boolean bonne = celle.rang > 0 && demande.startsWith("GET " + chemin(celle) + " ");
             OutputStream sortie = client.getOutputStream();
             sortie.write(entete(bonne ? "200 OK" : "404 Not Found", bonne ? celle.octets.length : 0));
             if (bonne) sortie.write(celle.octets);
@@ -66,6 +69,17 @@ final class Vitrine implements AutoCloseable {
         } catch (IOException partie) {
             // La télé est déjà passée à l'image suivante.
         }
+    }
+
+    /** Jusqu'à la ligne vide qui la termine, et jamais plus que de raison. */
+    private static String lireDemande(InputStream entree) throws IOException {
+        StringBuilder texte = new StringBuilder();
+        while (!texte.toString().endsWith("\r\n\r\n")) {
+            int octet = entree.read();
+            if (octet < 0 || texte.length() > DEMANDE_MAX) throw new IOException("demande illisible");
+            texte.append((char) octet);
+        }
+        return texte.toString();
     }
 
     private static byte[] entete(String reponse, int taille) {

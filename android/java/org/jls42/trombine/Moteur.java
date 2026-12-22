@@ -12,10 +12,13 @@ import android.net.wifi.WifiManager;
 import android.os.IBinder;
 import android.os.PowerManager;
 import android.util.Log;
+import android.webkit.CookieManager;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.math.BigInteger;
+import java.security.SecureRandom;
 import java.util.List;
 import java.util.Map;
 
@@ -31,12 +34,21 @@ public final class Moteur extends Service {
     private static final String JOURNAL = "Trombine";
     private static final String CANAL = "marche";
     private static final int FINI = 3; // voir serveur.mjs : quitté depuis l'écran
+    private static final int PRIS = 4; // voir serveur.mjs : son port est pris
+    private static final int INSISTANCE = 8; // l'ancien programme rend parfois le port un peu tard
+    private static final String PRET = "  prêt : ";
     private static final long REPOS = 1500; // avant de relancer un programme qui vient de planter
 
     /** Pourquoi rien ne démarre, en mots simples, ou null si tout va bien. */
     static volatile String souci;
 
     static volatile boolean quitte;
+
+    /** Dit par notre programme lui-même : une autre appli qui aurait pris son port ne peut pas se faire passer pour lui. */
+    static volatile boolean pret;
+
+    /** Toute appli de ce téléphone peut joindre « localhost » : l'écran et les photos ne s'ouvrent qu'à qui présente cette clé. */
+    private static final String CLE = new BigInteger(160, new SecureRandom()).toString(32);
 
     private static Moteur actuel;
 
@@ -57,6 +69,8 @@ public final class Moteur extends Service {
         super.onCreate();
         quitte = false;
         souci = null;
+        pret = false;
+        CookieManager.getInstance().setCookie(ADRESSE, "cle=" + CLE + "; Path=/; HttpOnly; SameSite=Strict");
         startForeground(1, annonce(), ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE);
         resterEveille();
         galerie = new Galerie(this, new File(soiree(this), "photos"));
@@ -87,9 +101,13 @@ public final class Moteur extends Service {
 
     /** Relance le programme s'il plante : les photos sont sur le disque, rien ne se perd. */
     private void tourner() {
+        int refus = 0;
         while (!arret) {
             try {
                 int code = lancer();
+                pret = false;
+                refus = code == PRIS ? refus + 1 : 0;
+                if (refus > INSISTANCE) throw new IOException("port pris");
                 Log.i(JOURNAL, "programme arrêté : " + code);
                 if (code == FINI) {
                     quitte = true;
@@ -99,7 +117,7 @@ public final class Moteur extends Service {
                 Thread.sleep(REPOS);
             } catch (IOException erreur) {
                 Log.e(JOURNAL, "démarrage impossible", erreur);
-                souci = "Trombine n'a pas pu démarrer. Libère un peu de place sur le téléphone, puis rouvre l'appli.";
+                souci = "Trombine n'a pas pu démarrer. Redémarre le téléphone, ou libère un peu de place, puis rouvre l'appli.";
                 return;
             } catch (InterruptedException erreur) {
                 return;
@@ -122,6 +140,7 @@ public final class Moteur extends Service {
         milieu.put("LD_LIBRARY_PATH", new File(charge, "node").getPath());
         milieu.put("TROMBINE_DOSSIER", soiree.getPath());
         milieu.put("TROMBINE_PORT", String.valueOf(PORT));
+        milieu.put("TROMBINE_CLE", CLE);
         milieu.put("HOME", getFilesDir().getPath());
         milieu.put("TMPDIR", getCacheDir().getPath());
         synchronized (this) {
@@ -129,7 +148,10 @@ public final class Moteur extends Service {
             programme = demande.directory(prog).redirectErrorStream(true).start();
         }
         try (BufferedReader lignes = new BufferedReader(new InputStreamReader(programme.getInputStream()))) {
-            for (String ligne = lignes.readLine(); ligne != null; ligne = lignes.readLine()) Log.i(JOURNAL, ligne);
+            for (String ligne = lignes.readLine(); ligne != null; ligne = lignes.readLine()) {
+                Log.i(JOURNAL, ligne);
+                if (ligne.contains(PRET)) pret = true;
+            }
         }
         return programme.waitFor();
     }

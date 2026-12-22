@@ -33,6 +33,8 @@ public final class Accueil extends Activity {
     protected void onCreate(Bundle etat) {
         super.onCreate(etat);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        Moteur.pret = Moteur.pret && !Moteur.quitte;
+        Moteur.quitte = false; // Android garde parfois l'appli en mémoire après « Quitter »
         startForegroundService(new Intent(this, Moteur.class));
         appareil = new Appareil(this);
         cadre = new Cadre(this, this::montrerPhotos, this::montrerDiaporama, () -> new Tele(this, this::montrerDiaporama).proposer());
@@ -59,7 +61,7 @@ public final class Accueil extends Activity {
         cadre.poser(photos);
         WebView page = photos;
         new Thread(() -> {
-            while (!Page.repond() && Moteur.souci == null && !Moteur.quitte) Page.dormir();
+            while (!Moteur.pret && Moteur.souci == null && !Moteur.quitte) Page.dormir();
             String adresse = Moteur.ADRESSE + "/t/" + code() + "/";
             fil.post(() -> {
                 if (Moteur.souci != null) return;
