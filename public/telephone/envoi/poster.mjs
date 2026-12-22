@@ -1,9 +1,9 @@
 // Envoie une photo au PC, en insistant si le Wi-Fi coupe.
 
 import { pause } from '../../commun/dom.mjs';
+import { passerDevant } from '../../commun/priorite.mjs';
 
 import { prevenir } from '../etat.mjs';
-import { passerDevant } from './priorite.mjs';
 import { transmettre } from './transmettre.mjs';
 
 const ESSAIS = [0, 1000, 2000, 4000]; // ms d'attente avant chaque essai

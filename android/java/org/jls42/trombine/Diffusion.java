@@ -36,6 +36,7 @@ final class Diffusion implements AutoCloseable {
     private volatile String session;
     private volatile byte[] derniere;
     private volatile boolean arret;
+    private volatile long montree; // quand la télé a reçu sa dernière image
     private long disparu; // quand la télé a fermé notre lecteur ; 0 tant qu'il est là
 
     Diffusion(Context contexte, Teles.Tele tele) throws IOException {
@@ -135,6 +136,7 @@ final class Diffusion implements AutoCloseable {
         String ou = lecteur;
         byte[] jpeg = derniere;
         if (ouvert == null || ou == null || jpeg == null) return;
+        montree = SystemClock.elapsedRealtime();
         try {
             String adresse = vitrine.poser(jpeg, ouvert.monAdresse());
             JSONObject media = new JSONObject().put("contentId", adresse).put("contentType", "image/jpeg").put("streamType", "NONE");
@@ -146,8 +148,8 @@ final class Diffusion implements AutoCloseable {
 
     private void rappeler() {
         if (arret) return;
-        new Thread(this::montrer, "rappel").start();
-        fil.postDelayed(this::rappeler, RAPPEL);
+        if (SystemClock.elapsedRealtime() - montree >= RAPPEL) new Thread(this::montrer, "rappel").start();
+        fil.postDelayed(this::rappeler, RAPPEL / 4);
     }
 
     private static void attendre() {

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { Parcours } from './parcours.mjs';
 
 const [photo, sortie] = process.argv.slice(2);
-const LENT = { offline: false, latency: 90, downloadThroughput: 1_600_000, uploadThroughput: 22_000 };
+const LENT = { offline: false, latency: 90, downloadThroughput: 740_000, uploadThroughput: 22_000 };
 
 const parcours = await Parcours.ouvrir({ sortie });
 const { soiree } = parcours;
@@ -38,6 +38,7 @@ const noter = (page, id) =>
 try {
   await soiree.regler('invites', true);
   await soiree.regler('validation', false);
+  await soiree.application.comprimer(); // comme au démarrage du programme
   let envois = 0;
   const page = await parcours.telephone({ invite: true, avant: ralentir, attendreThemes: false });
   page.on(
@@ -51,9 +52,14 @@ try {
   await page.click('#envoyer');
   await page.waitForSelector('#retirer:not([hidden])', { timeout: 90_000 });
   const { resultat, attente } = await page.evaluate(() => globalThis.vus);
+  const passages = await page.evaluate(() => {
+    const fichiers = performance.getEntriesByType('resource');
+    return fichiers.filter((r) => r.name.endsWith('/personnes.tflite') && r.transferSize > 1e6).length;
+  });
   console.log(`envoyée en ${Math.round((Date.now() - debut) / 1000)} s, en ${envois} envoi(s)`);
   console.log(resultat.slice(0, 4).join(' | '), '…', resultat.at(-1), '\n', attente.slice(0, 5).join(' | '));
   assert.equal(resultat.at(-1), "C'est à l'écran !");
+  assert.ok(passages <= 1, `le gros modèle passe une fois sur le Wi-Fi, pas ${passages}`);
   assert.equal(envois, 1, 'elle n’est pas repartie de zéro');
   assert.ok(
     resultat.some((texte) => /^Envoi… \d+ %$/.test(texte)),

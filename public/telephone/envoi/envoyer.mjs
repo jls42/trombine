@@ -95,6 +95,7 @@ export function brancherEnvoi() {
   ecouter('vue', remettre); // touché une fois pour une photo, il ne reste pas armé pour la suivante
   ecouter('arrivee', afficherArrivee);
   ecouter('progres', ({ cle, part }) => {
-    if (cle === courant?.cle) $('resultat').textContent = `Envoi… ${Math.round(part * 100)} %`;
+    if (cle === courant?.cle)
+      $('resultat').textContent = part < 1 ? `Envoi… ${Math.round(part * 100)} %` : 'Elle arrive…';
   });
 }

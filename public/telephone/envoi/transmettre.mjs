@@ -4,6 +4,17 @@
 import { BASE, parInternet } from '../pc.mjs';
 
 const SILENCE = parInternet ? 60_000 : 20_000; // ms sans que rien n'avance
+const REPONSE = 60_000; // ms : partie du navigateur, la photo attend encore son tour dans le téléphone
+
+/** Coupe la demande au bout du délai. À rappeler chaque fois que ça avance. */
+function surveiller(demande) {
+  let garde;
+  demande.addEventListener('loadend', () => clearTimeout(garde));
+  return (delai) => {
+    clearTimeout(garde);
+    garde = setTimeout(() => demande.abort(), delai);
+  };
+}
 
 /**
  * @param {string} chemin
@@ -14,25 +25,21 @@ const SILENCE = parInternet ? 60_000 : 20_000; // ms sans que rien n'avance
 export function transmettre(chemin, { image, entetes }, suivre) {
   return new Promise((ok, ko) => {
     const demande = new XMLHttpRequest();
-    let garde;
-    const patienter = () => {
-      clearTimeout(garde);
-      garde = setTimeout(() => demande.abort(), SILENCE);
-    };
+    const patienter = surveiller(demande);
     demande.open('POST', BASE + chemin);
     demande.responseType = 'json';
     for (const [nom, valeur] of entetes) demande.setRequestHeader(nom, valeur);
     demande.upload.addEventListener('progress', ({ loaded, total }) => {
-      patienter();
+      patienter(SILENCE);
       suivre(loaded / total);
     });
+    demande.upload.addEventListener('load', () => patienter(REPONSE));
     demande.addEventListener('loadend', () => {
-      clearTimeout(garde);
       const { status: statut, response: corps } = demande;
       if (statut && corps) ok({ statut, corps });
       else ko(new Error('la liaison a coupé'));
     });
-    patienter();
+    patienter(SILENCE);
     demande.send(image);
   });
 }

@@ -43,7 +43,7 @@ export function fermerDecoupeur() {
 export const prechaufferDecoupeur = () =>
   chargement
     ? undefined
-    : fetch(MODELE).then(
-        (reponse) => reponse.arrayBuffer(),
+    : telecharger(MODELE).then(
+        () => null, // les octets sont en cache : inutile de les garder
         () => null,
       );
