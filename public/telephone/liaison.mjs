@@ -6,6 +6,8 @@ import { changer, prevenir } from './etat.mjs';
 import { demander, parInternet } from './pc.mjs';
 
 const INTERVALLE = 8000;
+/** Dans l'appli Android, le programme est dans ce téléphone : il n'y a pas de PC. */
+const RELIE = location.hostname === 'localhost' ? 'Prêt' : 'Relié au PC';
 const PERIME = "Ce lien n'est plus bon : scanne de nouveau le QR code.";
 const COUPE = parInternet
   ? 'Le PC ne répond pas. Vérifie Internet, ici et sur le PC.'
@@ -23,7 +25,7 @@ export async function verifierLiaison() {
     const reponse = await demander('/etat', { delai: 4000 });
     const corps = await reponse.json();
     if (reponse.ok) {
-      afficher('Relié au PC', false);
+      afficher(RELIE, false);
       changer({ pc: corps }, 'liaison', 'pc-revenu');
       return;
     }
