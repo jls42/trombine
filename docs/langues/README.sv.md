@@ -231,6 +231,8 @@ Windows; på Linux använder du tabellen för ikonerna och projektorn: resten ä
 - **Gästerna** kan också ta bilder med sina egna telefoner. Bilderna väntar på godkännande från
   huvudtelefonen innan de visas.
 - **Var och en bestämmer**: förhandsvisningen visas innan bilden skickas, och `Retirer` raderar verkligen fotot.
+- **Kvällens affisch**: på slutet alla bilder från skärmen i en stor bild att skriva ut, sparad tillsammans med dem.
+  `Retirer` på en bild raderar affischen också.
 
 Gästerna, godkännandet, den lilla hälsningen och logotypen som läggs på bilderna ställs in på datorn med tangenten R. Den fullständiga
 bruksanvisningen öppnas med tangenten A.

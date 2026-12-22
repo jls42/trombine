@@ -125,12 +125,21 @@
 .panneau::backdrop {
   background: rgb(4 12 16 / 0.7);
 }
-.panneau > p {
+.panneau > :is(p, output) {
   margin: 0 0 0.5rem;
   color: var(--creme-doux);
 }
 .panneau > button {
   padding: 0.8em 1em;
+}
+
+/* L'affiche de la soirée, en petit, dès qu'elle est faite. */
+.apercu-affiche {
+  justify-self: center;
+  max-width: 100%;
+  max-height: 20vh; /* « Quitter » reste visible, même sur un écran de 720 lignes */
+  border-radius: 0.6rem;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.5);
 }
 
 .souci {

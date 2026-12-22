@@ -231,6 +231,8 @@ Windows; en Linux, consulta la tabla para los iconos y el proyector: lo demás e
 - **Los invitados** también pueden hacer fotos con su propio teléfono. Estas esperan la aprobación del
   teléfono principal antes de mostrarse.
 - **Cada uno decide**: la vista previa se muestra antes del envío y `Retirer` borra la foto de verdad.
+- **El póster de la fiesta**: al final, todas las fotos de la pantalla en una gran imagen para imprimir, guardada junto
+  a ellas. `Retirer` en una foto también lo borra.
 
 Los invitados, la aprobación, el mensaje y el logo que se colocan en las fotos se configuran en el PC con la tecla R. El manual
 de uso completo se abre con la tecla A.

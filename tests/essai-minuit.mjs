@@ -76,6 +76,24 @@ async function enPause() {
   await page.close();
 }
 
+/** Un panneau oublié ouvert passerait devant tout, et cacherait minuit à la salle. */
+async function panneauOublie() {
+  for (const [touche, panneau] of [
+    ['r', '#reglages'],
+    ['e', '#fin'],
+  ]) {
+    const page = await ecranA(le31(23, 58, 50));
+    await page.click('#fermer-qr');
+    await page.waitForSelector('#scene-une.visible');
+    await page.keyboard.press(touche);
+    await page.waitForSelector(`${panneau}[open]`);
+    await page.clock.fastForward(20 * SECONDE);
+    await minuitEnGrand(page);
+    assert.equal(await page.locator('dialog[open]').count(), 0, `${panneau} cache le compte à rebours`);
+    await page.close();
+  }
+}
+
 /** Ouvert après minuit, le QR code à l'écran : les vœux d'abord, puis le QR code revient. */
 async function apresMinuit() {
   const page = await ecranA(new Date(2027, 0, 1, 0, 0, 20));
@@ -108,6 +126,7 @@ try {
   await soiree.regler('invites', true); // leur coin, à droite, laisse sa place à l'annonce et au décompte
   await enPause();
   await soiree.regler('invites', false);
+  await panneauOublie();
   await apresMinuit();
   await pasCeSoir();
   console.log('bon : minuit prend l’écran, souhaite la bonne année, puis rend la main comme il l’a trouvée');

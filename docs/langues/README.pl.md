@@ -231,6 +231,8 @@ Windows; w Linux skorzystaj z tabeli, aby znaleźć ikony i ustawić projektor: 
 - **Goście** też mogą robić zdjęcia własnymi telefonami. Zanim zostaną wyświetlone, czekają na zatwierdzenie
   na głównym telefonie.
 - **Każdy decyduje sam**: podgląd pojawia się przed wysłaniem, a `Retirer` naprawdę usuwa zdjęcie.
+- **Plakat z imprezy**: na koniec wszystkie zdjęcia z ekranu na jednym dużym obrazie do wydruku, zapisanym obok nich.
+  `Retirer` przy zdjęciu usuwa też plakat.
 
 Dostęp dla gości, zatwierdzanie, krótki napis i logo umieszczane na zdjęciach ustawiasz na komputerze klawiszem R. Pełną
 instrukcję obsługi otworzysz klawiszem A.

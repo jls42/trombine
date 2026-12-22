@@ -230,6 +230,8 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
 - **Les invités** peuvent aussi prendre des photos, avec leur propre téléphone. Elles attendent l'accord du
   téléphone principal avant de s'afficher.
 - **Chacun décide** : l'aperçu se montre avant l'envoi, et « Retirer » efface vraiment la photo.
+- **L'affiche de la soirée** : à la fin, toutes les photos de l'écran sur une grande image à imprimer, rangée avec
+  elles. « Retirer » une photo l'efface aussi.
 
 Les invités, la validation, le petit mot et le logo posés sur les photos se règlent sur le PC, touche R. Le mode
 d'emploi complet s'ouvre avec la touche A.

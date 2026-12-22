@@ -46,7 +46,13 @@ function compter() {
   boucle = requestAnimationFrame(compter);
 }
 
+/** Un panneau resté ouvert passe devant tout, et cacherait minuit à la salle. L'affiche en préparation, elle, continue. */
+function fermerLesPanneaux() {
+  for (const panneau of document.querySelectorAll('dialog[open]')) panneau.close();
+}
+
 export function montrer(nouveau) {
+  fermerLesPanneaux();
   plan = nouveau;
   ecrit = null;
   etat.minuit = true;

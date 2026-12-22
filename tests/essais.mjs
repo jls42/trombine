@@ -38,6 +38,7 @@ const ESSAIS = [
   ['essai-ecran', photos, dans('ecran')],
   ['essai-tele', groupe, dans('tele')],
   ['essai-minuit', groupe, dans('minuit')],
+  ['essai-affiche', photos, dans('affiche')],
   ['essai-memoire', photos, dans('memoire')],
   ['essai-accueil', dans('accueil')],
   ['essai-voies', dans('voies')],
