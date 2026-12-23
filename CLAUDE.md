@@ -103,6 +103,8 @@ public/
   commun/              petits outils partagés
 themes/                un dossier par thème et `_fonds/` pour les lieux, sans code : voir themes/LISEZMOI.md
 windows/, linux/       installation, lancement, mise à jour, désinstallation
+android/               l'appli sans PC : le même serveur.mjs sous le Node de Termux, la page dans une WebView, la télé en images JPEG
+                       (Google Cast). Java sans Gradle ; `android/construire.sh` l'assemble dans un conteneur. Pas encore publiée
 outils/                règle ESLint maison, essai de l'installation sous Windows, films du README (`films/`)
 docs/                  ce que montre le README : les films, les personnes inventées qui y jouent, et ses traductions (`langues/`). Hors du kit
 sources/               images d'origine, scripts de finition et de vignettes

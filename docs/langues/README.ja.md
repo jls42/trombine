@@ -228,8 +228,7 @@ Windows向けの説明ですが、Linuxではアイコンとプロジェクタ�
   スノードーム。いろいろ組み合わせることもできます。
 - **テレビにも表示**：ChromeまたはEdgeでTキーを押すと、Chromecast、対応テレビ、
   2台目の画面に表示できます。
-- **ゲストも**自分のスマートフォンで写真を撮れます。表示される前に、
-  メインのスマートフォンで承認します。
+- **ゲストも**自分のスマートフォンで写真を撮れます。写真はすぐに画面に表示されます。事前に確認したい場合は、メインのスマートフォンで承認してから表示することもできます。
 - **送るかどうかは自分で決める**：送信前にプレビューを確認でき、`Retirer`を選ぶと写真が完全に削除されます。
 - **パーティーのポスター**：最後に、画面のすべての写真を印刷用の大きな1枚にまとめ、写真と一緒に保存します。
   写真を `Retirer` すると、ポスターも消えます。
@@ -285,7 +284,7 @@ Node 24 以降と、テスト用の Chrome が必要です。`npm install`、`np
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                | 2.0.4      | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One)、見出し用フォント                      |            | SIL OFL 1.1 |
 | Node.js、配布パッケージに同梱                                                                     | 24.24.0    | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared)、`Par Internet` 用、配布パッケージに同梱 | 2026.12.1  | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared)、`Par Internet` 用、配布パッケージに同梱 | 2026.12.2  | Apache 2.0  |
 
 これらのライセンスの全文は、ファイルに同梱されています。小物、キャラクター、場所の画像は人工知能で生成しました。プロンプトは `themes/PROMPTS.txt` にあります。
 

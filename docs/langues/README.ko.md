@@ -228,8 +228,7 @@ Windows 기준으로 작성되어 있습니다. Linux에서는 아이콘과 프�
   스노 글로브로 보여 줄 수 있습니다. 여러 방식을 섞을 수도 있습니다.
 - **TV에서도 사용하세요**. Chrome 또는
   Edge에서 T 키를 누르면 Chromecast, 호환 TV, 두 번째 화면으로 전송됩니다.
-- **참가자들도** 자기 휴대전화로 사진을 찍을 수 있습니다. 사진은 주 휴대전화에서 승인해야
-  화면에 표시됩니다.
+- **참가자들도** 자기 휴대전화로 사진을 찍을 수 있습니다. 사진은 바로 화면에 표시되며, 먼저 검토하고 싶다면 주 휴대전화에서 승인한 뒤에 표시할 수도 있습니다.
 - **각자가 결정합니다**. 전송 전에 미리보기가 표시되며, `Retirer`은 사진을 실제로 삭제합니다.
 - **파티 포스터**: 마지막에 화면의 모든 사진을 인쇄용 큰 이미지 한 장에 모아 사진과 함께 저장합니다.
   사진에 `Retirer`를 쓰면 포스터도 지워집니다.
@@ -285,7 +284,7 @@ Node 24 이상과 테스트용 Chrome이 필요합니다. `npm install`, `npm st
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                         | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), 제목 글꼴                      |           | SIL OFL 1.1 |
 | Node.js, 빌드에 포함                                                                       | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), `Par Internet`용, 빌드에 포함    | 2026.12.1 | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared), `Par Internet`용, 빌드에 포함    | 2026.12.2 | Apache 2.0  |
 
 이 라이선스들의 전문은 파일과 함께 제공됩니다. 소품, 등장인물, 장소는 인공지능으로 생성했으며, 프롬프트는 `themes/PROMPTS.txt`에 있습니다.
 

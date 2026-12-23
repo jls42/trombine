@@ -12,9 +12,9 @@ U="$T/data/data/com.termux/files/usr"
 mkdir -p "$SORTIE/lib"
 cp "$(readlink -f "$U/bin/node")" "$SORTIE/libnode.so"
 prendre() {
-  local nom
-  for nom in $(readelf -d "$1" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
-    if [ -e "$U/lib/$nom" ] && [ ! -e "$SORTIE/lib/$nom" ]; then
+  local fichier=$1 nom
+  for nom in $(readelf -d "$fichier" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
+    if [[ -e "$U/lib/$nom" && ! -e "$SORTIE/lib/$nom" ]]; then
       cp "$(readlink -f "$U/lib/$nom")" "$SORTIE/lib/$nom"
       prendre "$SORTIE/lib/$nom"
     fi

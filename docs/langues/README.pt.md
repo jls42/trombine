@@ -228,8 +228,7 @@ Windows; no Linux, usa a tabela para os ícones e o projetor: o resto é igual.
   num globo de neve. Ou um pouco de tudo.
 - **Também numa televisão**: a tecla T envia o ecrã para um Chromecast, uma televisão compatível ou um segundo ecrã, a partir do Chrome ou
   do Edge.
-- **Os convidados** também podem tirar fotografias com o seu próprio telemóvel. Estas aguardam a aprovação do
-  telemóvel principal antes de serem mostradas.
+- **Os convidados** também podem tirar fotografias com o seu próprio telemóvel. Estas passam logo para o ecrã ou, se preferires moderar, aguardam a aprovação do telemóvel principal.
 - **Cada um decide**: a pré-visualização aparece antes do envio, e `Retirer` apaga mesmo a fotografia.
 - **O cartaz da festa**: no fim, todas as fotos do ecrã numa grande imagem para imprimir, guardada junto delas.
   `Retirer` numa foto também o apaga.
@@ -285,7 +284,7 @@ regras, os comandos e a estrutura do código estão em [CLAUDE.md](../../CLAUDE.
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                 | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), o tipo de letra dos títulos            |           | SIL OFL 1.1 |
 | Node.js, incluído no pacote                                                                        | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), para `Par Internet`, incluído no pacote  | 2026.12.1 | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared), para `Par Internet`, incluído no pacote  | 2026.12.2 | Apache 2.0  |
 
 Os textos destas licenças acompanham os ficheiros. Os acessórios, as personagens e os locais foram gerados por IA; os prompts estão em `themes/PROMPTS.txt`.
 

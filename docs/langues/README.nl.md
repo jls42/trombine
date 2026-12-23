@@ -228,8 +228,7 @@ Windows; gebruik onder Linux de tabel voor de pictogrammen en de projector: de r
   in een sneeuwbol. Of een beetje van alles.
 - **Ook op een tv**: de toets T stuurt het scherm naar een Chromecast, een geschikte tv of een tweede scherm, vanuit Chrome of
   Edge.
-- **De gasten** kunnen ook foto's maken met hun eigen telefoon. Die wachten op goedkeuring vanaf de
-  hoofdtelefoon voordat ze verschijnen.
+- **De gasten** kunnen ook foto's maken met hun eigen telefoon. Die verschijnen meteen op het scherm of wachten, als je liever modereert, op goedkeuring vanaf de hoofdtelefoon.
 - **Iedereen beslist zelf**: het voorbeeld verschijnt vóór het verzenden, en `Retirer` wist de foto echt.
 - **De poster van de avond**: aan het eind alle foto's van het scherm op één grote afbeelding om af te drukken,
   opgeslagen bij de foto's. `Retirer` op een foto wist ook de poster.
@@ -285,7 +284,7 @@ regels, de commando's en de opbouw van de code staan in [CLAUDE.md](../../CLAUDE
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                     | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), het lettertype voor de koppen              |           | SIL OFL 1.1 |
 | Node.js, toegevoegd aan de build                                                                       | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), voor `Par Internet`, toegevoegd aan de build | 2026.12.1 | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared), voor `Par Internet`, toegevoegd aan de build | 2026.12.2 | Apache 2.0  |
 
 De teksten van deze licenties worden bij de bestanden geleverd. De accessoires, de personages en de locaties zijn met AI gegenereerd; de prompts staan in `themes/PROMPTS.txt`.
 

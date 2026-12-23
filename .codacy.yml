@@ -22,5 +22,9 @@ engines:
       # leur politique de sécurité (connect-src 'self', dans lib/http/entetes.mjs) interdit tout le reste.
       - 'public/ecran/pc.mjs'
       - 'public/telephone/pc.mjs'
+      - 'public/commun/telecharger.mjs'
+      # Le lecteur d'une télé Google Cast ne prend que des images en HTTP simple sur un Wi-Fi sans certificat reconnu. Celle-ci n'est
+      # servie qu'à cette télé, à une adresse qui ne se devine pas.
+      - 'android/java/org/jls42/trombine/Vitrine.java'
       # Les essais appellent le programme qu'ils viennent de lancer.
       - 'tests/aides.mjs'

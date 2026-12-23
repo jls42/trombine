@@ -227,8 +227,7 @@ Windows 编写的；在 Linux 上，请参照上表找到图标和设置投影�
   雪花球。也可以混合播放。
 - **也能在电视上展示**：在 Chrome 或
   Edge 中按 T 键，即可将画面投放到 Chromecast、兼容电视或第二块屏幕。
-- **宾客**也可以用自己的手机拍照。照片需经
-  主手机批准后才会展示。
+- **宾客**也可以用自己的手机拍照。照片会立即显示在屏幕上；如果你想先审核，则需经主手机批准后才会展示。
 - **每个人自己决定**：发送前先预览，`Retirer` 会真正删除照片。
 - **聚会海报**：结束时，把屏幕上的所有照片拼成一张可打印的大图，和照片保存在一起。对任何一张照片使用 `Retirer`，海报也会一并删除。
 
@@ -283,7 +282,7 @@ MB；如果网络较慢，最好让宾客依次扫码。
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One)，标题字体                              |           | SIL OFL 1.1 |
 | Node.js，已包含在构建产物中                                                                       | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared)，用于 `Par Internet`，已包含在构建产物中 | 2026.12.1 | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared)，用于 `Par Internet`，已包含在构建产物中 | 2026.12.2 | Apache 2.0  |
 
 这些许可证的文本随文件一同提供。道具、人物和场景均由人工智能生成；提示词位于 `themes/PROMPTS.txt`。
 

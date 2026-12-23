@@ -11,7 +11,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 VERSION=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json)
 NODE="v24.24.0"
-TUNNEL="2026.12.1"
+TUNNEL="2026.12.2"
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/trombine"
 WINDOWS="dist/Trombine"
 LINUX="dist/linux/Trombine"
@@ -44,9 +44,9 @@ telecharger "https://nodejs.org/dist/$NODE/node-$NODE-linux-x64.tar.xz" "$NODE/l
   e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
 CLOUDFLARED="https://github.com/cloudflare/cloudflared/releases/download/$TUNNEL/cloudflared"
 telecharger "$CLOUDFLARED-windows-amd64.exe" "cloudflared-$TUNNEL.exe" \
-  a2d069c637a199e208a83fc38247ae7cccd128d90d2335ed74f31224cb83db3b
+  6957105acaf646bd45a85f651057bde93738a7124dc41d6324f8abfe530a7264
 telecharger "$CLOUDFLARED-linux-amd64" "cloudflared-$TUNNEL-linux" \
-  0b11d07d65a43a66da5f9a883a8defe8aa5da0d69b4cfcf461601cd32cbf7657
+  758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2
 
 rm -rf dist
 

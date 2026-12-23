@@ -7,7 +7,6 @@ import android.os.SystemClock;
 import android.util.Log;
 import java.io.IOException;
 import java.net.InetAddress;
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -21,7 +20,6 @@ final class Diffusion implements AutoCloseable {
     /** Ce qu'on fait de la prochaine nouvelle de la télé : voir où elle en est, attendre qu'elle ferme le lecteur, ou le suivre. */
     private enum Etape { REGARDER, FERMER, SUIVRE }
 
-    private static final String LECTEUR = "CC1AD845"; // « Default Media Receiver », présent sur toutes les télés Cast
     private static final long POULS = 5000;
     private static final long REPOS = 3000; // avant de rappeler une télé qui a raccroché
     private static final int ESSAIS = 40;
@@ -105,67 +103,70 @@ final class Diffusion implements AutoCloseable {
         while (!arret) {
             Canal.Message message = ouvert.entendre();
             String type = message.corps().optString("type");
-            if ("PING".equals(type)) ouvert.dire(Canal.TELE, Canal.POULS, new JSONObject().put("type", "PONG"));
-            else if ("RECEIVER_STATUS".equals(type)) suivreLeLecteur(ouvert, message.corps());
-            else if ("LAUNCH_ERROR".equals(type)) throw new IOException("la télé refuse d'ouvrir son lecteur");
-            else if ("CLOSE".equals(type) && lecteur != null) throw new IOException("la télé est passée à autre chose");
-            else if (disparu > 0 && SystemClock.elapsedRealtime() - disparu > ABSENCE) arret = true;
-            else if (type.startsWith("LOAD_") || type.startsWith("INVALID")) Log.w("Trombine", "télé : image refusée, " + message.corps());
+            switch (type) {
+                case "PING" -> ouvert.dire(Canal.TELE, Canal.POULS, new JSONObject().put("type", "PONG"));
+                case "RECEIVER_STATUS" -> suivreLeLecteur(ouvert, Nouvelle.lire(message.corps()));
+                case "LAUNCH_ERROR" -> throw new IOException("la télé refuse d'ouvrir son lecteur");
+                default -> remarquer(type, message.corps());
+            }
         }
+    }
+
+    private void remarquer(String type, JSONObject corps) throws IOException {
+        if ("CLOSE".equals(type) && lecteur != null) throw new IOException("la télé est passée à autre chose");
+        if (disparu > 0 && SystemClock.elapsedRealtime() - disparu > ABSENCE) arret = true;
+        else if (type.startsWith("LOAD_") || type.startsWith("INVALID")) Log.w("Trombine", "télé : image refusée, " + corps);
     }
 
     /**
      * La télé dit quelle appli elle montre. Quelqu'un a pris sa télécommande, ouvert autre chose ou éteint : on n'insiste pas,
      * la rappeler la rallumerait.
      */
-    private void suivreLeLecteur(Canal ouvert, JSONObject nouvelle) throws IOException, JSONException {
-        JSONObject statut = nouvelle.getJSONObject("status");
-        boolean surNous = statut.optBoolean("isActiveInput", true) && !statut.optBoolean("isStandBy", false);
-        dejaRegardee |= surNous;
-        regardee = surNous || !dejaRegardee;
-        JSONArray applis = statut.optJSONArray("applications");
-        JSONObject appli = applis == null || applis.length() == 0 ? null : applis.getJSONObject(0);
-        if (appli != null && appli.optBoolean("isIdleScreen")) appli = null; // son écran d'accueil
-        boolean leNotre = appli != null && LECTEUR.equals(appli.optString("appId"));
-        if (etape != Etape.SUIVRE) {
-            preparer(ouvert, appli, leNotre);
-            return;
-        }
-        if (lecteur != null && appli != null && !leNotre) {
+    private void suivreLeLecteur(Canal ouvert, Nouvelle nouvelle) throws IOException, JSONException {
+        dejaRegardee |= nouvelle.surNous();
+        regardee = nouvelle.surNous() || !dejaRegardee;
+        if (etape != Etape.SUIVRE) preparer(ouvert, nouvelle);
+        else if (nouvelle.leNotre()) rejoindre(ouvert, nouvelle);
+        else if (lecteur != null) quitter(nouvelle);
+    }
+
+    private void quitter(Nouvelle nouvelle) {
+        if (nouvelle.autreChose()) {
             arret = true;
             return;
         }
-        if (lecteur != null && appli == null) {
-            lecteur = null;
-            etat = Etat.CONNEXION;
-            disparu = SystemClock.elapsedRealtime();
-        }
-        if (!leNotre || appli.getString("transportId").equals(lecteur)) return;
+        lecteur = null;
+        etat = Etat.CONNEXION;
+        disparu = SystemClock.elapsedRealtime();
+    }
+
+    private void rejoindre(Canal ouvert, Nouvelle nouvelle) throws IOException, JSONException {
+        String transport = nouvelle.transport();
+        if (transport.equals(lecteur)) return;
         disparu = 0;
-        ouvert.dire(appli.getString("transportId"), Canal.LIEN, new JSONObject().put("type", "CONNECT").put("origin", new JSONObject()));
-        String nouvelleSession = appli.getString("sessionId");
+        ouvert.dire(transport, Canal.LIEN, new JSONObject().put("type", "CONNECT").put("origin", new JSONObject()));
         // Après une coupure du Wi-Fi, on retrouve le même lecteur : il n'a pas rajeuni.
-        if (!nouvelleSession.equals(session)) this.ouvert = SystemClock.elapsedRealtime();
-        session = nouvelleSession;
-        lecteur = appli.getString("transportId");
+        if (!nouvelle.session().equals(session)) this.ouvert = SystemClock.elapsedRealtime();
+        session = nouvelle.session();
+        lecteur = transport;
         etat = Etat.MARCHE;
         montrer();
     }
 
     /** Ouvre le lecteur. S'il l'est depuis une autre fois, il dort peut-être déjà sous l'économiseur : on le ferme d'abord. */
-    private void preparer(Canal ouvert, JSONObject appli, boolean leNotre) throws IOException, JSONException {
+    private void preparer(Canal ouvert, Nouvelle nouvelle) throws IOException, JSONException {
         boolean connu = this.ouvert > 0;
-        if (leNotre && etape == Etape.FERMER) return; // il se ferme
-        if (leNotre && !connu) {
-            fermer(ouvert, appli.getString("sessionId"));
+        if (nouvelle.leNotre() && etape == Etape.FERMER) return; // il se ferme
+        if (nouvelle.leNotre() && !connu) {
+            fermer(ouvert, nouvelle.session());
             return;
         }
-        if (connu && appli != null && !leNotre) {
+        if (connu && nouvelle.autreChose()) {
             arret = true; // quelqu'un a choisi autre chose entre-temps
             return;
         }
         etape = Etape.SUIVRE;
-        ouvert.dire(Canal.TELE, Canal.RECEPTEUR, new JSONObject().put("type", "LAUNCH").put("appId", LECTEUR));
+        ouvert.dire(Canal.TELE, Canal.RECEPTEUR, new JSONObject().put("type", "LAUNCH").put("appId", Nouvelle.LECTEUR));
     }
 
     private void fermer(Canal ouvert, String laquelle) throws IOException, JSONException {
@@ -200,11 +201,19 @@ final class Diffusion implements AutoCloseable {
         if (arret) return;
         long maintenant = SystemClock.elapsedRealtime();
         Canal actuel = canal;
-        // Télé éteinte ou sur une autre entrée : rouvrir le lecteur la ramènerait ici, au milieu d'un film.
-        if (actuel != null && lecteur == null && disparu == 0 && maintenant - attente > OUVERTURE) actuel.close();
-        else if (actuel != null && lecteur != null && regardee && maintenant - ouvert >= RENOUVEAU) enCoulisse(() -> fermer(actuel, session));
+        if (actuel != null && tarde(maintenant)) actuel.close();
+        else if (actuel != null && vieillit(maintenant)) enCoulisse(() -> fermer(actuel, session));
         else if (maintenant - montree >= RAPPEL) enCoulisse(this::montrer);
         fil.postDelayed(this::veiller, RONDE);
+    }
+
+    private boolean tarde(long maintenant) {
+        return lecteur == null && disparu == 0 && maintenant - attente > OUVERTURE;
+    }
+
+    /** Télé éteinte ou sur une autre entrée : rouvrir le lecteur la ramènerait ici, au milieu d'un film. */
+    private boolean vieillit(long maintenant) {
+        return lecteur != null && regardee && maintenant - ouvert >= RENOUVEAU;
     }
 
     private interface Action {

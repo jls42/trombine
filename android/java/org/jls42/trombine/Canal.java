@@ -41,7 +41,7 @@ final class Canal implements AutoCloseable {
 
     Canal(String adresse, int port) throws IOException {
         try {
-            SSLContext contexte = SSLContext.getInstance("TLS");
+            SSLContext contexte = SSLContext.getInstance("TLSv1.3");
             contexte.init(null, new TrustManager[] {new Confiance()}, null);
             prise = (SSLSocket) contexte.getSocketFactory().createSocket();
         } catch (GeneralSecurityException erreur) {

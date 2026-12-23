@@ -1,6 +1,6 @@
 {
   "name": "trombine",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "On photographie les gens au téléphone, ils se retrouvent dans un décor de fête, et la photo passe sur le grand écran. Tout reste sur place.",

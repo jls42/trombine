@@ -11,4 +11,4 @@ export function passerDevant(course) {
 }
 
 /** Quand plus aucune photo n'est en route. */
-export const quandLibre = () => Promise.allSettled([...enCours]);
+export const quandLibre = () => Promise.allSettled(enCours);

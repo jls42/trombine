@@ -95,7 +95,7 @@ Ces scripts sont lancés avec l'option `-ExecutionPolicy Bypass`. Elle ne vaut q
 | Quoi              | Poids         | D'où ça vient                                                                                                                                                                  |
 | ----------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `node.exe`        | 87 Mo         | [Node.js 24.24.0](https://nodejs.org/dist/v24.24.0/), l'original, signé par la fondation OpenJS. Il fait tourner notre code                                                    |
-| `cloudflared.exe` | 54 Mo         | [cloudflared 2026.12.1](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.1), l'original, signé par Cloudflare. Il ne sert qu'à « Par Internet »                  |
+| `cloudflared.exe` | 54 Mo         | [cloudflared 2026.12.2](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.2), l'original, signé par Cloudflare. Il ne sert qu'à « Par Internet »                  |
 | `themes`          | 72 Mo         | les images                                                                                                                                                                     |
 | `public`          | 33 Mo         | les pages du téléphone et du grand écran, surtout [MediaPipe](https://www.npmjs.com/package/@mediapipe/tasks-vision), de Google : il trouve les visages dans le téléphone même |
 | le reste          | moins de 1 Mo | notre code, les scripts d'installation, les licences                                                                                                                           |
@@ -215,7 +215,7 @@ Il ne demande jamais de mot de passe. Si `ufw` est allumé, c'est l'écran d'acc
 | `~/Trombine`                        | au premier lancement : les photos, les réglages et un journal ([le détail](CONFIDENTIALITE.md)) | reste, sauf si tu demandes de l'effacer |
 
 Le programme contient les mêmes choses que sous Windows : [Node.js 24.24.0](https://nodejs.org/dist/v24.24.0/) (122 Mo), l'original ;
-[cloudflared 2026.12.1](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.1) (39 Mo), l'original aussi ; les images, les pages,
+[cloudflared 2026.12.2](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.2) (39 Mo), l'original aussi ; les images, les pages,
 et notre code.
 
 ### Le pare-feu

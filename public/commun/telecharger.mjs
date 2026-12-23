@@ -25,9 +25,9 @@ async function lire(adresse, suivre) {
  * @param {(part: number) => void} [suivre] de 0 à 1 ; jamais appelé si la taille n'est pas annoncée
  * @returns {Promise<Uint8Array>}
  */
-export function telecharger(adresse, suivre = () => {}) {
+export function telecharger(adresse, suivre) {
   const course = enCours.get(adresse) ?? { suivis: new Set() };
-  course.suivis.add(suivre);
+  if (suivre) course.suivis.add(suivre);
   if (enCours.has(adresse)) return course.octets;
   enCours.set(adresse, course);
   course.octets = lire(adresse, (part) => course.suivis.forEach((prevenir) => prevenir(part))).finally(() =>

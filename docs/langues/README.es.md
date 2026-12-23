@@ -228,8 +228,7 @@ Windows; en Linux, consulta la tabla para los iconos y el proyector: lo demás e
   en una bola de nieve. O un poco de todo.
 - **También en un televisor**: la tecla T envía la pantalla a un Chromecast, un televisor compatible o una segunda pantalla, desde Chrome o
   Edge.
-- **Los invitados** también pueden hacer fotos con su propio teléfono. Estas esperan la aprobación del
-  teléfono principal antes de mostrarse.
+- **Los invitados** también pueden hacer fotos con su propio teléfono. Pasan enseguida a la pantalla o, si prefieres moderar, esperan la aprobación del teléfono principal.
 - **Cada uno decide**: la vista previa se muestra antes del envío y `Retirer` borra la foto de verdad.
 - **El póster de la fiesta**: al final, todas las fotos de la pantalla en una gran imagen para imprimir, guardada junto
   a ellas. `Retirer` en una foto también lo borra.
@@ -285,7 +284,7 @@ reglas, los comandos y la estructura del código están en [CLAUDE.md](../../CLA
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                    | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), la fuente de los títulos                  |           | SIL OFL 1.1 |
 | Node.js, incluido en el paquete                                                                       | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), para `Par Internet`, incluido en el paquete | 2026.12.1 | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared), para `Par Internet`, incluido en el paquete | 2026.12.2 | Apache 2.0  |
 
 Los textos de estas licencias acompañan a los archivos. Los accesorios, los personajes y los lugares se han generado con IA; los prompts están en `themes/PROMPTS.txt`.
 

@@ -130,20 +130,12 @@ public final class Moteur extends Service {
         soiree(this).mkdirs();
         File soiree = soiree(this).getCanonicalFile();
         String node = new File(getApplicationInfo().nativeLibraryDir, "libnode.so").getPath();
-        // Les mêmes droits que sur PC : voir lib/gardien/droits.mjs.
-        ProcessBuilder demande = new ProcessBuilder(List.of(node, "--disable-sigusr1", "--permission", "--no-experimental-sqlite",
-                "--allow-fs-read=" + prog + "/", "--allow-fs-read=" + soiree + "/", "--allow-fs-write=" + soiree + "/",
-                new File(prog, "serveur.mjs").getPath()));
-        Map<String, String> milieu = demande.environment();
-        milieu.put("LD_LIBRARY_PATH", new File(charge, "node").getPath());
-        milieu.put("TROMBINE_DOSSIER", soiree.getPath());
-        milieu.put("TROMBINE_PORT", String.valueOf(PORT));
+        ProcessBuilder demande = new ProcessBuilder(commande(node, prog, soiree));
         // Toute appli de ce téléphone peut joindre « localhost » : l'écran et les photos ne s'ouvrent qu'à qui présente cette
         // clé. Une neuve à chaque lancement : l'ancienne, même surprise, ne vaut plus rien.
         String cle = new BigInteger(160, new SecureRandom()).toString(32);
-        milieu.put("TROMBINE_CLE", cle);
-        milieu.put("HOME", getFilesDir().getPath());
-        milieu.put("TMPDIR", getCacheDir().getPath());
+        demande.environment().putAll(Map.of("LD_LIBRARY_PATH", new File(charge, "node").getPath(), "TROMBINE_DOSSIER", soiree.getPath(),
+                "TROMBINE_PORT", String.valueOf(PORT), "TROMBINE_CLE", cle, "HOME", getFilesDir().getPath(), "TMPDIR", getCacheDir().getPath()));
         synchronized (this) {
             if (arret) return FINI;
             programme = demande.directory(prog).redirectErrorStream(true).start();
@@ -157,6 +149,12 @@ public final class Moteur extends Service {
             }
         }
         return programme.waitFor();
+    }
+
+    /** Les mêmes droits que sur PC : voir lib/gardien/droits.mjs. */
+    private static List<String> commande(String node, File prog, File soiree) {
+        return List.of(node, "--disable-sigusr1", "--permission", "--no-experimental-sqlite", "--allow-fs-read=" + prog + "/",
+                "--allow-fs-read=" + soiree + "/", "--allow-fs-write=" + soiree + "/", new File(prog, "serveur.mjs").getPath());
     }
 
     private static void presenter(String cle, String duree) {
