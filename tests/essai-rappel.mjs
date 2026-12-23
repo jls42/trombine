@@ -35,6 +35,10 @@ async function passerAuJourDeLAn() {
   await page.click('#fermer-qr');
   await page.waitForSelector('body > #rappel-fete:not([hidden])');
   await parcours.capturer(page, '2-photos');
+  await page.keyboard.press('q');
+  await page.waitForSelector('#relier #rappel-fete:not([hidden])'); // de retour sous le choix de la fête : il ne cache pas le code
+  await page.keyboard.press('q');
+  await page.waitForSelector('body > #rappel-fete:not([hidden])');
   await page.click('#changer-de-fete');
   await page.waitForSelector('#rappel-fete', { state: 'hidden' });
   assert.equal(soiree.application.reglages.valeurs.fete, 'jour-de-l-an');

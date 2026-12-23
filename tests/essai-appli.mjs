@@ -1,5 +1,5 @@
 // Dans l'appli Android, une télé ne reçoit que des images. La page annonce donc chaque changement, même quand aucune photo ne
-// défile encore : sinon le code des invités n'arriverait jamais à la télé, et le compte à rebours y resterait figé.
+// défile encore : sinon le code des invités n'arriverait jamais à la télé. Le compte à rebours : essai-appli-minuit.mjs.
 //
 //   node tests/essai-appli.mjs <dossier de sortie>
 
@@ -31,49 +31,6 @@ async function ouvrirDansLAppli() {
   return page;
 }
 
-/** La même appli, au moment de minuit : son image est prise 1,6 s après l'annonce, voir EcranVirtuel.java. */
-function photographierCommeLAppli() {
-  globalThis.images = [];
-  let prise;
-  const lire = (nom) => document.querySelector(nom).textContent.trim();
-  const photographier = () => {
-    const scene = document.querySelector('#scene-minuit');
-    if (!scene.classList.contains('visible')) return;
-    const voeux = scene.classList.contains('voeux');
-    const texte = voeux ? lire('.souhait') : lire('.decompte');
-    globalThis.images.push({ texte: texte.replaceAll(/\s+/g, ' '), secondes: new Date().getSeconds() });
-  };
-  const changement = () => {
-    clearTimeout(prise);
-    prise = setTimeout(photographier, 1600);
-  };
-  globalThis.appliTrombine = { changement, enImages: () => true };
-}
-
-/** Le 31 au soir, sur la télé : chaque image reste vraie jusqu'à la suivante, et la bonne année arrive à minuit. */
-async function minuitEnImages() {
-  await soiree.regler('fete', 'jour-de-l-an');
-  const page = await parcours.ecran({ width: 1920, height: 1080 }, async (vierge) => {
-    await vierge.clock.install({ time: new Date(2026, 11, 31, 23, 58, 50) });
-    await vierge.addInitScript(photographierCommeLAppli);
-  });
-  await page.goto('about:blank');
-  await page.goto(`http://localhost:${soiree.port}/ecran#photos`);
-  await page.waitForSelector('#attente:not([hidden])');
-  await page.clock.runFor(85_000);
-  const images = await page.evaluate(() => globalThis.images);
-  assert.deepEqual(
-    images.map(({ texte }) => texte),
-    [
-      'Minuit dans moins d’une minute',
-      'Minuit dans moins de 30 secondes',
-      'Tous ensemble ! 10, 9, 8…',
-      'Bonne année 2027',
-    ],
-  );
-  await page.close();
-}
-
 const annonces = (page) => page.evaluate(() => globalThis.annonces);
 
 /** Change le réglage, et attend l'annonce qui le montre : « true » si le code des invités est à l'écran. */
@@ -103,7 +60,6 @@ try {
   assert.equal((await annonces(page)).length, nombre, 'rien ne change : rien à annoncer');
   await basculer(page, false);
   await parcours.capturer(page, '2-sans-invites');
-  await minuitEnImages();
 } finally {
   await parcours.finir();
 }
