@@ -26,12 +26,13 @@ const minuitParti = (page) => page.waitForSelector('#scene-minuit:not(.visible)'
 
 /** Rien à l'écran, pas même une photo : après les vœux, l'écran d'attente revient. */
 async function sansPhoto() {
-  const page = await ecranA(le31(23, 59, 50));
+  const page = await ecranA(le31(23, 58, 30)); // avant la dernière minute : sinon, sur un PC lent, le décompte arrive le premier
   await page.click('#fermer-qr');
   await page.waitForSelector('#attente:not([hidden])');
+  await page.clock.fastForward(35 * SECONDE);
   await minuitEnGrand(page);
   assert.equal(await page.isVisible('#attente'), false);
-  await page.clock.fastForward(15 * SECONDE);
+  await page.clock.fastForward(60 * SECONDE);
   await voeux(page);
   assert.equal(await page.textContent('#minuit-annee'), '2027');
   await page.clock.fastForward(61 * SECONDE);
