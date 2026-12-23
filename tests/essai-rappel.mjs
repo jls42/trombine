@@ -33,17 +33,32 @@ async function garderNoel() {
 async function passerAuJourDeLAn() {
   const page = await ecranLe31(23, 58, 30);
   await page.click('#fermer-qr');
-  await page.waitForSelector('body > #rappel-fete:not([hidden])');
+  await page.waitForSelector('#messages > #rappel-fete:not([hidden])');
   await parcours.capturer(page, '2-photos');
   await page.keyboard.press('q');
   await page.waitForSelector('#relier #rappel-fete:not([hidden])'); // de retour sous le choix de la fête : il ne cache pas le code
   await page.keyboard.press('q');
-  await page.waitForSelector('body > #rappel-fete:not([hidden])');
+  await page.waitForSelector('#messages > #rappel-fete:not([hidden])');
   await page.click('#changer-de-fete');
   await page.waitForSelector('#rappel-fete', { state: 'hidden' });
   assert.equal(soiree.application.reglages.valeurs.fete, 'jour-de-l-an');
   await page.clock.fastForward(40 * SECONDE);
   await page.waitForSelector('#scene-minuit.visible');
+  await page.close();
+}
+
+/** Un message qui dure, comme « Le réseau a changé », ne cache pas la question : un clic doit pouvoir y répondre. */
+async function sousUnMessageQuiDure() {
+  const page = await ecranLe31(20, 0, 0);
+  await page.route('**/api/ecran/liste', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, json: { ...(await response.json()), reseauChange: true } });
+  });
+  await page.click('#fermer-qr');
+  await page.waitForSelector('#reseau:not([hidden])');
+  await parcours.capturer(page, '3-avec-un-message');
+  await page.click('#garder-la-fete', { timeout: 5 * SECONDE });
+  await page.waitForSelector('#rappel-fete', { state: 'hidden' });
   await page.close();
 }
 
@@ -65,6 +80,7 @@ await soiree.regler('fete', 'noel');
 await soiree.regler('minuit', true);
 await jamaisSurLaTele();
 await garderNoel();
+await sousUnMessageQuiDure();
 await passerAuJourDeLAn();
 console.log('bon : le 31, l’écran resté sur Noël propose le jour de l’an, une seule fois');
 await parcours.finir();

@@ -4,6 +4,7 @@
 import { feteDuJour } from '../commun/calendrier.mjs';
 import { $ } from '../commun/dom.mjs';
 import { feteDe } from '../commun/fetes.mjs';
+import { insecable } from '../commun/texte.mjs';
 
 import { annoncer } from './annonce.mjs';
 import { ecouter, etat } from './etat.mjs';
@@ -23,12 +24,12 @@ function oubliee() {
 }
 
 /** À l'accueil, sous le choix de la fête : ailleurs, il cacherait le QR code. */
-const ranger = (vue) => (vue === 'relier' ? $('rapides') : document.body).append($('rappel-fete'));
+const ranger = (vue) => $(vue === 'relier' ? 'rapides' : 'messages').append($('rappel-fete'));
 
 function actualiser() {
   const fete = oubliee();
   $('rappel-fete').hidden = !fete;
-  if (fete) $('question-fete').textContent = feteDe(fete).rappel;
+  if (fete) $('question-fete').textContent = insecable(feteDe(fete).rappel);
 }
 
 async function accepter() {

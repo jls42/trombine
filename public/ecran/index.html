@@ -140,20 +140,22 @@
 
     <img id="logo" alt="" hidden />
 
-    <output id="panne" class="annonce" hidden>
-      Le programme s'est arrêté. Double-clique sur « Trombine », sur le bureau, pour le relancer.
-    </output>
-    <output id="reseau" class="annonce" hidden>
-      Le réseau a changé : appuie sur Q, puis scanne de nouveau le code avec le téléphone.
-    </output>
-    <output id="annonce" class="annonce" hidden></output>
+    <div id="messages" class="messages">
+      <output id="panne" class="annonce" hidden>
+        Le programme s'est arrêté. Double-clique sur « Trombine », sur le bureau, pour le relancer.
+      </output>
+      <output id="reseau" class="annonce" hidden>
+        Le réseau a changé : appuie sur Q, puis scanne de nouveau le code avec le téléphone.
+      </output>
+      <output id="annonce" class="annonce" hidden></output>
+      <aside id="rappel-fete" class="rappel" aria-label="Changer de fête" hidden>
+        <p id="question-fete"></p>
+        <button type="button" id="changer-de-fete" class="plein">Oui</button>
+        <button type="button" id="garder-la-fete">Non</button>
+      </aside>
+    </div>
     <output id="pause" class="pause" hidden>En pause <kbd>Espace</kbd></output>
     <output id="minuit-bientot" class="bientot" hidden></output>
-    <aside id="rappel-fete" class="rappel" aria-label="Changer de fête" hidden>
-      <p id="question-fete"></p>
-      <button type="button" id="changer-de-fete" class="plein">Oui</button>
-      <button type="button" id="garder-la-fete">Non</button>
-    </aside>
 
     <nav id="barre" class="barre">
       <button type="button" id="b-qr">QR code <kbd>Q</kbd></button>
