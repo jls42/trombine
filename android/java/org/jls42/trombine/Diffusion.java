@@ -50,6 +50,7 @@ final class Diffusion implements AutoCloseable {
     private volatile long attente; // depuis quand on attend que le lecteur s'ouvre
     private volatile long ouvert; // quand ce lecteur-ci s'est ouvert ; 0 avant la première fois
     private volatile boolean regardee = true; // faux si quelqu'un a mis la télé sur une autre entrée
+    private boolean dejaRegardee; // elle l'a dit au moins une fois : certaines télés répondent toujours non
 
     Diffusion(Context contexte, Teles.Tele tele) throws IOException {
         this.tele = tele;
@@ -119,7 +120,9 @@ final class Diffusion implements AutoCloseable {
      */
     private void suivreLeLecteur(Canal ouvert, JSONObject nouvelle) throws IOException, JSONException {
         JSONObject statut = nouvelle.getJSONObject("status");
-        regardee = statut.optBoolean("isActiveInput", true) && !statut.optBoolean("isStandBy", false);
+        boolean surNous = statut.optBoolean("isActiveInput", true) && !statut.optBoolean("isStandBy", false);
+        dejaRegardee |= surNous;
+        regardee = surNous || !dejaRegardee;
         JSONArray applis = statut.optJSONArray("applications");
         JSONObject appli = applis == null || applis.length() == 0 ? null : applis.getJSONObject(0);
         if (appli != null && appli.optBoolean("isIdleScreen")) appli = null; // son écran d'accueil
