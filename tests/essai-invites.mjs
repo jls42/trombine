@@ -12,6 +12,7 @@ const [photo, sortie] = process.argv.slice(2);
 const parcours = await Parcours.ouvrir({ sortie });
 const { soiree } = parcours;
 await soiree.regler('invites', true);
+await soiree.regler('validation', true);
 
 async function envoyer(page) {
   await parcours.photographier(page, photo);

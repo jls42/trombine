@@ -225,11 +225,11 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
   dans une boule à neige. Ou un peu de tout.
 - **Sur une télé** aussi : la touche T envoie l'écran vers un Chromecast, une télé compatible ou un second écran, depuis Chrome ou
   Edge.
-- **Les invités** peuvent aussi prendre des photos, avec leur propre téléphone. Elles attendent l'accord du
-  téléphone principal avant de s'afficher.
+- **Les invités** peuvent aussi prendre des photos, avec leur propre téléphone. Elles passent aussitôt à l'écran ou, si tu
+  préfères modérer, attendent l'accord du téléphone principal.
 - **Chacun décide** : l'aperçu se montre avant l'envoi, et « Retirer » efface vraiment la photo.
 
-Les invités, la validation, le petit mot et le logo posés sur les photos se règlent sur le PC, touche R. Le mode
+Les invités, la modération, le petit mot et le logo posés sur les photos se règlent sur le PC, touche R. Le mode
 d'emploi complet s'ouvre avec la touche A.
 
 ## Relier les téléphones, partout

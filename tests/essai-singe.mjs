@@ -13,6 +13,7 @@ const tirage = hasard(Number(graine));
 const parcours = await Parcours.ouvrir({ sortie });
 const { soiree } = parcours;
 await soiree.regler('invites', true);
+await soiree.regler('validation', true);
 await soiree.regler('souvenir', true);
 
 const RESEAU = '**/api/t/**';

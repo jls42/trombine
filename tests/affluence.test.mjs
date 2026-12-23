@@ -17,6 +17,7 @@ beforeEach(async () => {
   soiree = new Soiree();
   await soiree.demarrer();
   await soiree.regler('invites', true);
+  await soiree.regler('validation', true);
 });
 afterEach(() => soiree.finir());
 
