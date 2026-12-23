@@ -52,7 +52,7 @@ final class Tele {
         boolean marche = encours.etat == Diffusion.Etat.MARCHE;
         String mots = marche ? "Les photos passent sur « " + encours.tele.nom() + " ». Le téléphone reste libre."
                 : "J'appelle « " + encours.tele.nom() + " »…";
-        new AlertDialog.Builder(activite).setTitle("Sur la télé").setMessage(mots).setView(Invites.ligne(activite))
+        new AlertDialog.Builder(activite).setTitle("Sur la télé").setMessage(mots).setView(new Invites(activite, false).ligne)
                 .setPositiveButton("Garder", null)
                 .setNeutralButton("Choisir une autre télé", (boite, choix) -> {
                     Moteur.diffuser(null);
@@ -65,9 +65,12 @@ final class Tele {
         ArrayAdapter<String> noms = new ArrayAdapter<>(activite, android.R.layout.simple_list_item_1);
         noms.add(CHERCHE);
         Teles recherche = new Teles(activite, trouvees -> remplir(noms, trouvees));
-        AlertDialog boite = new AlertDialog.Builder(activite).setTitle("Sur quelle télé ?").setView(Invites.ligne(activite))
+        Invites invites = new Invites(activite, true);
+        AlertDialog boite = new AlertDialog.Builder(activite).setTitle("Sur quelle télé ?").setView(invites.ligne)
                 .setAdapter(noms, (fenetre, rang) -> {
-                    if (rang < offertes.size()) lancer(offertes.get(rang));
+                    if (rang >= offertes.size()) return;
+                    invites.appliquer();
+                    lancer(offertes.get(rang));
                 })
                 .setNeutralButton("Autre façon", (fenetre, choix) -> autrement())
                 .setNegativeButton("Fermer", null).create();
