@@ -4,7 +4,8 @@
 // « plan » (ce qui est à l'écran a changé, null si c'est vide),
 // « signe-de-vie » (le téléphone vient de se relier, ou une photo d'arriver), « vue » (QR code, attente,
 // photos), « minuit » (le compte à rebours commence ou s'efface), « invites » (leurs codes viennent d'apparaître, de changer
-// ou de disparaître).
+// ou de disparaître), « image » (l'écran dit autre chose sans avoir changé de plan : une télé qui ne reçoit que des images en
+// veut une nouvelle).
 
 const bus = new EventTarget();
 

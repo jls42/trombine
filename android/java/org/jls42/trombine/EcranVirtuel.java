@@ -21,7 +21,7 @@ final class EcranVirtuel implements AutoCloseable {
     private static final int HAUTEUR = 1080;
     private static final int DENSITE = 240;
     private static final int QUALITE = 88;
-    private static final long INSTALLATION = 1600; // le fondu entre deux scènes est fini
+    private static final long INSTALLATION = 1600; // le fondu entre deux scènes est fini ; aussi RETARD dans scenes/decompte.mjs
 
     private final HandlerThread atelier = new HandlerThread("ecran-virtuel");
     private final Handler fil;

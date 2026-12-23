@@ -47,6 +47,13 @@ html.minuit-en-cours :is(#invites, #pause) {
 .minuit .chiffre.final {
   font-size: 54vh;
 }
+/* Des mots, et non un chiffre : voir decompte.mjs. */
+.minuit.par-images .decompte p:first-child {
+  font-size: 9vh;
+}
+.minuit.par-images .chiffre {
+  font-size: 21vh;
+}
 
 .souhait {
   opacity: 0;

@@ -7,6 +7,7 @@ import android.os.SystemClock;
 import android.util.Log;
 import java.io.IOException;
 import java.net.InetAddress;
+import java.time.LocalTime;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -29,6 +30,11 @@ final class Diffusion implements AutoCloseable {
     // Une Chromecast avec Google TV met son économiseur d'écran 10 minutes après l'ouverture du lecteur, quelles que soient les
     // images reçues : on le rouvre avant. Voir https://issuetracker.google.com/issues/282046056
     private static final long RENOUVEAU = 8 * 60000;
+    // Rouvrir laisse la télé quelques secondes sans image. Le compte à rebours de minuit n'a droit qu'à une fois : on rouvre dans
+    // les minutes d'avant, puis plus du tout avant la fin des vœux.
+    private static final LocalTime BIENTOT_MINUIT = LocalTime.of(23, 55);
+    private static final LocalTime AVANT_MINUIT = LocalTime.of(23, 58, 20);
+    private static final LocalTime APRES_MINUIT = LocalTime.of(0, 1, 30);
     private static final long OUVERTURE = 30000; // une télé qui n'ouvre pas le lecteur : on refait tout
 
     final Teles.Tele tele;
@@ -213,7 +219,12 @@ final class Diffusion implements AutoCloseable {
 
     /** Télé éteinte ou sur une autre entrée : rouvrir le lecteur la ramènerait ici, au milieu d'un film. */
     private boolean vieillit(long maintenant) {
-        return lecteur != null && regardee && maintenant - ouvert >= RENOUVEAU;
+        return lecteur != null && regardee && maintenant - ouvert >= ageMaximal(LocalTime.now());
+    }
+
+    private static long ageMaximal(LocalTime heure) {
+        if (heure.isAfter(AVANT_MINUIT) || heure.isBefore(APRES_MINUIT)) return Long.MAX_VALUE;
+        return heure.isAfter(BIENTOT_MINUIT) ? RENOUVEAU / 2 : RENOUVEAU;
     }
 
     private interface Action {

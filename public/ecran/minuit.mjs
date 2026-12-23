@@ -5,10 +5,13 @@ import { $ } from '../commun/dom.mjs';
 import { minutesAvantMinuit, planDEssai, planDeMinuit } from '../commun/minuit.mjs';
 import { accorder } from '../commun/texte.mjs';
 
-import { etat } from './etat.mjs';
+import { etat, prevenir } from './etat.mjs';
+import { dansLAppli } from './ici.mjs';
 import { jouer, oublierPlan, regie } from './regie.mjs';
 
 const INTERVALLE = 250;
+/** Dans l'appli Android, la télé est une seconde page, qui défile seule : l'essai s'y joue aussi. */
+const autrePage = dansLAppli ? new BroadcastChannel('minuit') : null;
 
 let demande = null; // l'essai, en attente de son tour
 
@@ -22,8 +25,11 @@ function rendreLaMain() {
 /** Dans les dix minutes d'avant, un mot discret : le temps de réunir tout le monde. */
 function annoncer(maintenant) {
   const minutes = minutesAvantMinuit(maintenant, etat.reglages);
-  $('minuit-bientot').hidden = minutes === null;
-  if (minutes !== null) $('minuit-bientot').textContent = `Minuit dans ${accorder(minutes, 'minute')}`;
+  const texte = minutes === null ? '' : `Minuit dans ${accorder(minutes, 'minute')}`;
+  if (texte === $('minuit-bientot').textContent) return;
+  $('minuit-bientot').textContent = texte;
+  $('minuit-bientot').hidden = !texte;
+  prevenir('image');
 }
 
 function veiller() {
@@ -40,8 +46,13 @@ function veiller() {
 /** Le même, dans quinze secondes : pour le voir avant le grand soir. */
 export function essayerMinuit() {
   demande = planDEssai(Date.now());
+  autrePage?.postMessage(demande);
 }
 
 export function brancherMinuit() {
-  if (!etat.tele) setInterval(veiller, INTERVALLE);
+  if (etat.tele) return;
+  setInterval(veiller, INTERVALLE);
+  autrePage?.addEventListener('message', ({ data }) => {
+    demande = data;
+  });
 }
