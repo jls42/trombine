@@ -26,5 +26,7 @@ engines:
       # Le lecteur d'une télé Google Cast ne prend que des images en HTTP simple sur un Wi-Fi sans certificat reconnu. Celle-ci n'est
       # servie qu'à cette télé, à une adresse qui ne se devine pas.
       - 'android/java/org/jls42/trombine/Vitrine.java'
+      # L'appli ne lance qu'un programme, le sien, avec des chemins qu'elle choisit : rien n'y vient d'ailleurs.
+      - 'android/java/org/jls42/trombine/Moteur.java'
       # Les essais appellent le programme qu'ils viennent de lancer.
       - 'tests/aides.mjs'
