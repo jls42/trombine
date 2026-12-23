@@ -210,6 +210,8 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
   suivent. Pour le Nouvel An, huit univers et près de soixante lieux : Paris, Rio, le dos d'une baleine, une soirée disco, les années
   folles ou une plage au soleil. Avec des lunettes ananas, une langue de belle-mère, un panda DJ, du champagne et des bières à
   l'unité. Une case enlève tout alcool.
+- **Le compte à rebours de minuit**, au jour de l'an : la dernière minute en grand, puis « Bonne année » et l'année qui
+  commence. Un bouton des réglages le montre d'avance.
 - **Changer de lieu** : atelier des lutins, aurore boréale, mur de cadeaux, traîneau devant la lune… Le téléphone détache les
   gens du mur de la salle, fauteuil compris, et les y emmène. **Ou sans fond** : la photo reste entière, avec ses bonnets, quand la
   salle est déjà décorée. Cela se choisit avant la photo comme après.
@@ -225,11 +227,13 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
   dans une boule à neige. Ou un peu de tout.
 - **Sur une télé** aussi : la touche T envoie l'écran vers un Chromecast, une télé compatible ou un second écran, depuis Chrome ou
   Edge.
-- **Les invités** peuvent aussi prendre des photos, avec leur propre téléphone. Elles attendent l'accord du
-  téléphone principal avant de s'afficher.
+- **Les invités** peuvent aussi prendre des photos, avec leur propre téléphone. Elles passent aussitôt à l'écran ou, si tu
+  préfères modérer, attendent l'accord du téléphone principal.
 - **Chacun décide** : l'aperçu se montre avant l'envoi, et « Retirer » efface vraiment la photo.
+- **L'affiche de la soirée** : à la fin, toutes les photos de l'écran sur une grande image à imprimer, rangée avec
+  elles. « Retirer » une photo l'efface aussi.
 
-Les invités, la validation, le petit mot et le logo posés sur les photos se règlent sur le PC, touche R. Le mode
+Les invités, la modération, le petit mot et le logo posés sur les photos se règlent sur le PC, touche R. Le mode
 d'emploi complet s'ouvre avec la touche A.
 
 ## Relier les téléphones, partout
@@ -281,7 +285,7 @@ règles, les commandes et le plan du code sont dans [CLAUDE.md](CLAUDE.md). `nod
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                     | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), la police des titres                       |           | SIL OFL 1.1 |
 | Node.js, ajouté à l'assemblage                                                                         | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), pour « Par Internet », ajouté à l'assemblage | 2026.12.1 | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared), pour « Par Internet », ajouté à l'assemblage | 2026.12.2 | Apache 2.0  |
 
 Les textes de ces licences accompagnent les fichiers. Les accessoires, les personnages et les lieux ont été générés par IA ; les prompts sont dans `themes/PROMPTS.txt`.
 

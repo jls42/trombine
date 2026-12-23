@@ -16,7 +16,8 @@ réflexes quand on organise.
 | Quoi                                  | Où                                      | Jusqu'à quand                                                |
 | ------------------------------------- | --------------------------------------- | ------------------------------------------------------------ |
 | Les photos envoyées à l'écran         | sur le PC, dossier `Trombine/photos`    | « Retirer », ou le jour où tu vides ce dossier               |
-| Celles des invités, avant ton accord  | sur le PC, dossier `Trombine/attente`   | ton accord, ton refus, ou la fin de soirée                   |
+| Celles des invités, si tu les modères | sur le PC, dossier `Trombine/attente`   | ton accord, ton refus, ou la fin de soirée                   |
+| L'affiche de la soirée, si tu la fais | sur le PC, `Trombine/photos/Affiches`   | la moindre photo retirée, ou le jour où tu vides le dossier  |
 | Une photo qui n'a pas pu partir       | dans la page du téléphone qui l'a prise | son envoi, son retrait, ou la page rouverte après un jour    |
 | Le petit mot, le logo, le Wi-Fi saisi | sur le PC, dossier `Trombine`           | la désinstallation, si tu demandes d'effacer les photos      |
 | Un journal de dépannage               | sur le PC, `Trombine/journal.log`       | pareil. Des heures, des tailles et des pannes ; aucune photo |
@@ -80,13 +81,15 @@ autant s'organiser un peu avant.
    lui-même quand il le peut, avec l'aide de son tuteur ou de son curateur si besoin.
 3. **Montre l'aperçu avant d'envoyer** : « On l'affiche à l'écran ? »
 4. **Après la fête, garde ou efface**, selon ce que tu as dit : touche E, « Ouvrir le dossier des photos ». Si tu effaces, vide aussi la
-   corbeille. Celles qui restent dans ce dossier repasseront à l'écran la fois suivante.
+   corbeille. Celles qui restent dans ce dossier repasseront à l'écran la fois suivante. L'affiche, si tu l'as faite, est dans son
+   sous-dossier « Affiches » : efface-la avec elles.
 5. **Pour les publier ensuite**, sur Facebook ou dans un journal, redemande : c'est un autre accord.
 
 **Quelqu'un change d'avis ?** « Retirer cette photo » sur le téléphone, ou la touche `Suppr` sur le PC.
 
 Deux réglages, touche R, méritent d'en parler d'abord avec ta structure : « Les invités prennent aussi des photos » et « Chacun peut
-garder sa photo sur son téléphone ».
+garder sa photo sur son téléphone ». Si des invités prennent des photos, coche aussi « Valider les photos des invités avant de les
+afficher » : sans cela, elles passent tout de suite à l'écran.
 
 Pour aller plus loin : le [guide de la CNIL pour les associations](https://www.cnil.fr/sites/cnil/files/atoms/files/cnil-guide_association.pdf)
 et [le droit à l'image, par le ministère chargé de la vie associative](https://associations.gouv.fr/le-droit-limage). Cette page

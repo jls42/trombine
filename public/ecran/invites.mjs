@@ -3,11 +3,13 @@
 
 import { $ } from '../commun/dom.mjs';
 
-import { ecouter, etat } from './etat.mjs';
+import { ecouter, etat, prevenir } from './etat.mjs';
 import { lire } from './pc.mjs';
 import { dessinerQR, texteWifi } from './qr.mjs';
 
 const INTERVALLE = 5000;
+
+let affiche = ''; // les codes montrés, vide si le coin est fermé
 
 /** Le Wi-Fi à rejoindre : celui que crée ce PC, sinon celui des réglages. Aucun si tout passe par Internet. */
 function wifiDesInvites({ voie, wifi }) {
@@ -27,13 +29,22 @@ function montrer({ invites, ...adresse }) {
   if (invites) dessinerQR($('qr-invites'), invites);
 }
 
+/** Une fois les codes dessinés, et seulement s'ils changent : l'appli envoie alors une nouvelle image à la télé. */
+function signaler(codes) {
+  if (codes === affiche) return;
+  affiche = codes;
+  prevenir('invites');
+}
+
 async function actualiser() {
   const visible = Boolean(etat.reglages.invites) && !etat.qrDemande;
   document.body.classList.toggle('avec-invites', visible);
   $('invites').hidden = !visible;
-  // Le programme redémarre ? On garde ce qui est affiché : le prochain passage corrigera.
   const adresse = visible && (await lire('adresse').catch(() => null));
+  // Le programme redémarre ? On garde ce qui est affiché : le prochain passage corrigera.
+  if (visible && !adresse) return;
   if (adresse) montrer(adresse);
+  signaler(adresse ? JSON.stringify([adresse.invites, wifiDesInvites(adresse)]) : '');
 }
 
 export function brancherInvites() {

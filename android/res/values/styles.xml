@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nuit">#0e2a23</color>
+    <color name="nuit_claire">#1c4438</color>
+    <color name="or">#f0bd5b</color>
+    <color name="creme">#fbf4e6</color>
+    <style name="Trombine" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nuit</item>
+        <item name="android:statusBarColor">@color/nuit</item>
+        <item name="android:navigationBarColor">@color/nuit</item>
+        <item name="android:colorAccent">@color/or</item>
+    </style>
+</resources>

@@ -211,6 +211,8 @@ Windows; w Linux skorzystaj z tabeli, aby znaleźć ikony i ustawić projektor: 
   napis. Na Nowy Rok jest osiem światów i blisko sześćdziesiąt miejsc: Paryż, Rio, grzbiet wieloryba, impreza disco, szalone lata
   dwudzieste lub słoneczna plaża. Do tego ananasowe okulary, imprezowa trąbka, panda DJ, szampan i pojedyncze
   piwa. Jedno pole wyboru usuwa cały alkohol.
+- **Odliczanie do północy** w sylwestra: ostatnia minuta wielkimi cyframi, potem życzenia noworoczne i rok, który się
+  zaczyna. Przycisk w ustawieniach pokazuje je zawczasu.
 - **Zmień miejsce**: warsztat elfów, zorza polarna, ściana prezentów, sanie na tle księżyca… Telefon wycina
   ludzi z tła sali, razem z fotelem, i przenosi ich w wybrane miejsce. **Albo bez tła**: zdjęcie pozostaje w całości, z dodanymi czapkami, gdy
   sala jest już udekorowana. Możesz to wybrać zarówno przed zrobieniem zdjęcia, jak i po nim.
@@ -226,9 +228,10 @@ Windows; w Linux skorzystaj z tabeli, aby znaleźć ikony i ustawić projektor: 
   w kuli śnieżnej. Albo wszystkiego po trochu.
 - **Także na telewizorze**: klawisz T przesyła ekran do Chromecast, zgodnego telewizora lub na drugi ekran z Chrome lub
   Edge.
-- **Goście** też mogą robić zdjęcia własnymi telefonami. Zanim zostaną wyświetlone, czekają na zatwierdzenie
-  na głównym telefonie.
+- **Goście** też mogą robić zdjęcia własnymi telefonami. Trafiają od razu na ekran albo, jeśli wolisz moderować, czekają na zatwierdzenie na głównym telefonie.
 - **Każdy decyduje sam**: podgląd pojawia się przed wysłaniem, a `Retirer` naprawdę usuwa zdjęcie.
+- **Plakat z imprezy**: na koniec wszystkie zdjęcia z ekranu na jednym dużym obrazie do wydruku, zapisanym obok nich.
+  `Retirer` przy zdjęciu usuwa też plakat.
 
 Dostęp dla gości, zatwierdzanie, krótki napis i logo umieszczane na zdjęciach ustawiasz na komputerze klawiszem R. Pełną
 instrukcję obsługi otworzysz klawiszem A.
@@ -281,7 +284,7 @@ Zasady, polecenia i struktura kodu znajdują się w [CLAUDE.md](../../CLAUDE.md)
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                 | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), krój pisma nagłówków                   |           | SIL OFL 1.1 |
 | Node.js, dołączony do pakietu                                                                      | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), do `Par Internet`, dołączony do pakietu  | 2026.12.1 | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared), do `Par Internet`, dołączony do pakietu  | 2026.12.2 | Apache 2.0  |
 
 Teksty tych licencji są dołączone do plików. Rekwizyty, postacie i miejsca zostały wygenerowane przez AI; prompty znajdują się w `themes/PROMPTS.txt`.
 

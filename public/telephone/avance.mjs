@@ -1,6 +1,7 @@
 // Ce que le téléphone charge d'avance, pendant que la personne cadre : la photo n'attend pas, et un Wi-Fi qui coupe
 // ne prive de rien.
 
+import { quandLibre } from '../commun/priorite.mjs';
 import { enSuite } from '../commun/suite.mjs';
 import { prechaufferDecoupeur } from '../moteur/fond/decoupeur.mjs';
 import { imagesDuTheme, themePret } from '../moteur/themes.mjs';
@@ -21,5 +22,8 @@ export async function prendreDeLAvance() {
   await prechauffer();
   await prechaufferDecoupeur();
   const manquants = aCharger().filter((theme) => !themePret(theme));
-  await enSuite(manquants, (theme) => imagesDuTheme(theme, signaler));
+  await enSuite(manquants, async (theme) => {
+    await quandLibre();
+    return imagesDuTheme(theme, signaler);
+  });
 }

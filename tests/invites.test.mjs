@@ -23,6 +23,7 @@ test('sans le réglage, le code des invités ne vaut rien', async () => {
 
 test('la photo d’un invité attend l’accord du téléphone principal', async () => {
   await soiree.regler('invites', true);
+  await soiree.regler('validation', true);
   const { id, enAttente } = await (await soiree.envoyer({ code: codes().codeInvite })).json();
   assert.equal(enAttente, true);
   let { photos, enAttente: nombre } = await soiree.liste();
@@ -41,6 +42,7 @@ test('la photo d’un invité attend l’accord du téléphone principal', async
 
 test('refuser la photo d’un invité l’efface vraiment', async () => {
   await soiree.regler('invites', true);
+  await soiree.regler('validation', true);
   const { id } = await (await soiree.envoyer({ code: codes().codeInvite })).json();
   await commePrincipal(`/attente/${id}`, { method: 'DELETE' });
   assert.deepEqual(await fs.readdir(path.join(soiree.dossier, 'attente')), []);
@@ -49,15 +51,15 @@ test('refuser la photo d’un invité l’efface vraiment', async () => {
 
 test('un invité ne voit pas les photos en attente et ne peut pas les valider', async () => {
   await soiree.regler('invites', true);
+  await soiree.regler('validation', true);
   const { id } = await (await soiree.envoyer({ code: codes().codeInvite })).json();
   assert.equal((await commeInvite('/attente')).status, 403);
   assert.equal((await commeInvite(`/attente/${id}`)).status, 403);
   assert.equal((await commeInvite(`/attente/${id}`, { method: 'POST' })).status, 403);
 });
 
-test('sans validation, la photo d’un invité passe tout de suite à l’écran', async () => {
+test('sans rien régler de plus, la photo d’un invité passe tout de suite à l’écran', async () => {
   await soiree.regler('invites', true);
-  await soiree.regler('validation', false);
   const { enAttente } = await (await soiree.envoyer({ code: codes().codeInvite })).json();
   assert.equal(enAttente, false);
   assert.equal((await soiree.liste()).photos.length, 1);

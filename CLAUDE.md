@@ -17,7 +17,8 @@ première fête est Noël ; les suivantes ne demanderont que des images.
 - **Le programme est enfermé** (`node --permission`) : il ne lit que ses fichiers et ne lance rien. Ce qu'il ne peut pas
   faire se demande au gardien, par une entrée de plus dans `lib/gardien/services.mjs`, jamais par une commande.
 - **« Retirer » efface vraiment**, et l'écran ne propose pas de tout effacer : un clic de trop perdrait la soirée. Toute opération qui touche aux deux dossiers de
-  photos passe par `lib/photos/album.mjs`.
+  photos passe par `lib/photos/album.mjs`. L'affiche de la soirée (`photos/Affiches`, hors du diaporama) montre toutes les photos :
+  une seule retirée l'efface, et elle n'est gardée que si toutes ses photos sont encore à l'écran.
 - Rien ne part à l'écran, et rien ne s'efface, sur un seul appui malheureux (`vues.mjs`, `confirmation.mjs`).
 - Une panne ne doit jamais faire perdre une photo, ni bloquer l'envoi : la détection des visages est un
   plus, pas une condition.
@@ -96,11 +97,14 @@ public/
     fond/              détourer les gens et les poser dans un autre lieu
     objets.mjs         les décorations posées sur la photo
   telephone/           la page du téléphone : un fichier par geste, choix/ (les onglets), envoi/ et direct/ à part
-  ecran/               le grand écran : programme (quoi), régie (quand), scenes/ (comment), relier/ (l'accueil)
+  ecran/               le grand écran : programme (quoi), régie (quand), scenes/ (comment), relier/ (l'accueil),
+                       affiche/ (l'affiche de fin de soirée)
   guide/               le mode d'emploi, touche A ; `node guide/fabriquer.mjs` en tire GUIDE.pdf
   commun/              petits outils partagés
 themes/                un dossier par thème et `_fonds/` pour les lieux, sans code : voir themes/LISEZMOI.md
 windows/, linux/       installation, lancement, mise à jour, désinstallation
+android/               l'appli sans PC : le même serveur.mjs sous le Node de Termux, la page dans une WebView, la télé en images JPEG
+                       (Google Cast). Java sans Gradle ; `android/construire.sh` l'assemble dans un conteneur. Pas encore publiée
 outils/                règle ESLint maison, essai de l'installation sous Windows, films du README (`films/`)
 docs/                  ce que montre le README : les films, les personnes inventées qui y jouent, et ses traductions (`langues/`). Hors du kit
 sources/               images d'origine, scripts de finition et de vignettes

@@ -76,7 +76,7 @@ test('un réglage propre à une fête en nomme une vraie', () => {
   const propres = Object.entries(SCHEMA).filter(([, { fete }]) => fete);
   assert.deepEqual(
     propres.map(([cle]) => cle),
-    ['sansPereNoel', 'sansAlcool'],
+    ['sansPereNoel', 'sansAlcool', 'minuit'],
   );
   for (const [cle, { fete }] of propres) assert.ok(Object.hasOwn(FETES, fete), cle);
 });

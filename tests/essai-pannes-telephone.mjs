@@ -62,7 +62,7 @@ const ESSAIS = {
     await page.waitForSelector('#reessayer:not([hidden])', { timeout: 60_000 });
     assert.equal(await nombre(), 1, 'un seul exemplaire malgré quatre essais');
     await toucherDeuxFois(page, '#retirer');
-    await attendreResultat(page, 'Elle sera effacée du PC dès qu’il répondra.');
+    await attendreResultat(page, 'Elle sera effacée dès que la liaison revient.');
     await page.reload();
     await page.waitForSelector('#retraits:not([hidden])');
     assert.equal(await nombre(), 1);
@@ -80,7 +80,7 @@ const ESSAIS = {
     await attendreResultat(page);
     await page.route('**/api/t/**', (route) => route.abort());
     await toucherDeuxFois(page, '#retirer');
-    await attendreResultat(page, 'Elle sera effacée du PC dès qu’il répondra.');
+    await attendreResultat(page, 'Elle sera effacée dès que la liaison revient.');
     await soiree.regler('invites', false);
     await page.unroute('**/api/t/**');
     await attendreReserveVide(page);

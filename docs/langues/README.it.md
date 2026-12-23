@@ -211,6 +211,8 @@ Windows; su Linux, usa la tabella per le icone e il proiettore: il resto è ugua
   adattano alla scelta. Per Capodanno, otto mondi e quasi sessanta luoghi: Parigi, Rio, il dorso di una balena, una serata disco, i ruggenti
   anni Venti o una spiaggia al sole. Con occhiali ad ananas, una lingua di Menelik, un panda DJ, champagne e birre
   singole. Una casella elimina tutte le bevande alcoliche.
+- **Il conto alla rovescia di mezzanotte** a Capodanno: l'ultimo minuto a grandi cifre, poi gli auguri di buon anno e
+  l'anno che comincia. Un pulsante nelle impostazioni lo mostra in anticipo.
 - **Cambiare luogo**: laboratorio degli elfi, aurora boreale, parete di regali, slitta davanti alla luna… Il telefono separa le
   persone dalla parete della sala, poltrona compresa, e le porta lì. **Oppure senza sfondo**: la foto rimane intera, con i suoi berretti, quando la
   sala è già decorata. Si può scegliere sia prima sia dopo la foto.
@@ -226,9 +228,10 @@ Windows; su Linux, usa la tabella per le icone e il proiettore: il resto è ugua
   in una palla di neve. O un po' di tutto.
 - **Anche su una TV**: il tasto T invia lo schermo a un Chromecast, a una TV compatibile o a un secondo schermo, da Chrome o
   Edge.
-- **Anche gli invitati** possono scattare foto con il proprio telefono. Aspettano l'approvazione del
-  telefono principale prima di essere mostrate.
+- **Anche gli invitati** possono scattare foto con il proprio telefono. Passano subito sullo schermo oppure, se preferisci moderare, aspettano l'approvazione del telefono principale.
 - **Ognuno decide**: l'anteprima viene mostrata prima dell'invio, e `Retirer` elimina davvero la foto.
+- **Il poster della serata**: alla fine, tutte le foto dello schermo in una grande immagine da stampare, salvata insieme
+  a loro. `Retirer` su una foto cancella anche il poster.
 
 Gli invitati, l'approvazione, il breve messaggio e il logo applicati alle foto si configurano sul PC, con il tasto R. Le
 istruzioni complete si aprono con il tasto A.
@@ -281,7 +284,7 @@ regole, i comandi e la struttura del codice sono in [CLAUDE.md](../../CLAUDE.md)
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                     | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), il font dei titoli                         |           | SIL OFL 1.1 |
 | Node.js, incluso nel pacchetto                                                                         | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), per `Par Internet`, incluso nel pacchetto    | 2026.12.1 | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared), per `Par Internet`, incluso nel pacchetto    | 2026.12.2 | Apache 2.0  |
 
 I testi di queste licenze accompagnano i file. Gli accessori, i personaggi e i luoghi sono stati generati con l'IA; i prompt sono in `themes/PROMPTS.txt`.
 

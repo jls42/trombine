@@ -211,6 +211,8 @@ Windows geschrieben; unter Linux hilft dir die Tabelle bei den Symbolen und beim
   passen sich daran an. Für den Jahreswechsel gibt es acht Themenwelten und fast sechzig Orte: Paris, Rio, den Rücken eines Wals, eine Disco-Party, die goldenen
   Zwanziger oder einen sonnigen Strand. Mit Ananasbrillen, Luftrüsseln, einem Panda-DJ, Champagner und einzelnen
   Bieren. Ein Kontrollkästchen entfernt sämtlichen Alkohol.
+- **Der Countdown um Mitternacht** zum Jahreswechsel: die letzte Minute in großen Ziffern, dann ein Neujahrsgruß und das
+  neue Jahr. Ein Knopf in den Einstellungen zeigt ihn vorab.
 - **Den Ort wechseln**: Wichtelwerkstatt, Polarlichter, Geschenkwand, Schlitten vor dem Mond … Das Handy löst die
   Leute von der Saalwand, mitsamt Sessel, und versetzt sie dorthin. **Oder ohne Hintergrund**: Das Foto bleibt vollständig, mit den Mützen, wenn der
   Saal bereits geschmückt ist. Das lässt sich sowohl vor als auch nach dem Fotografieren auswählen.
@@ -226,9 +228,10 @@ Windows geschrieben; unter Linux hilft dir die Tabelle bei den Symbolen und beim
   in einer Schneekugel. Oder von allem etwas.
 - **Auch auf einem Fernseher**: Mit Taste T überträgst du die Anzeige aus Chrome oder
   Edge auf einen Chromecast, einen kompatiblen Fernseher oder einen zweiten Bildschirm.
-- **Die Gäste** können ebenfalls Fotos mit ihrem eigenen Handy aufnehmen. Diese warten auf die Freigabe durch das
-  Haupthandy, bevor sie angezeigt werden.
+- **Die Gäste** können ebenfalls Fotos mit ihrem eigenen Handy aufnehmen. Diese erscheinen sofort auf dem Bildschirm oder warten, wenn du lieber moderierst, auf die Freigabe durch das Haupthandy.
 - **Jeder entscheidet selbst**: Vor dem Senden wird eine Vorschau angezeigt, und `Retirer` löscht das Foto wirklich.
+- **Das Plakat des Abends**: zum Schluss alle Fotos vom Bildschirm auf einem großen Bild zum Ausdrucken, abgelegt bei
+  den Fotos. `Retirer` bei einem Foto löscht auch das Plakat.
 
 Gäste, Freigabe sowie der kurze Gruß und das Logo auf den Fotos lassen sich auf dem PC mit Taste R einstellen. Die vollständige
 Bedienungsanleitung öffnest du mit Taste A.
@@ -281,7 +284,7 @@ Regeln, die Befehle und die Codestruktur stehen in [CLAUDE.md](../../CLAUDE.md).
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                 | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), die Schriftart der Überschriften       |           | SIL OFL 1.1 |
 | Node.js, im Build enthalten                                                                        | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), für `Par Internet`, im Build enthalten   | 2026.12.1 | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared), für `Par Internet`, im Build enthalten   | 2026.12.2 | Apache 2.0  |
 
 Die Texte dieser Lizenzen liegen den Dateien bei. Die Requisiten, Figuren und Orte wurden mit KI generiert; die Prompts stehen in `themes/PROMPTS.txt`.
 

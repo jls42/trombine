@@ -42,3 +42,13 @@ test('l’installation en une ligne est en ASCII, et prend la dernière version 
   assert.match(texte, /^[\x00-\x7f]*$/); // eslint-disable-line no-control-regex
   assert.match(texte, /releases\/latest\/download/);
 });
+
+test('rien dans le programme ne s’appelle « essai » : la machine d’essai le refuse, un antivirus s’en méfierait', async () => {
+  const fichiers = await Promise.all(
+    ['lib', 'public', 'themes'].map((dossier) => fs.readdir(path.join(RACINE, dossier), { recursive: true })),
+  );
+  assert.deepEqual(
+    fichiers.flat().filter((nom) => path.basename(nom).toLowerCase().startsWith('essai')),
+    [],
+  );
+});

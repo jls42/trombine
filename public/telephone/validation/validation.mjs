@@ -9,7 +9,7 @@ import { brancherAnnonce } from './annonce.mjs';
 import { chercherSuivante } from './suivante.mjs';
 
 const TERMINE = 'Toutes les photos des invités sont vues.';
-const COUPE = 'Le PC ne répond pas. Réessaie dans un instant.';
+const COUPE = 'Pas de réponse. Réessaie dans un instant.';
 const REGARDER = 900; // ms avant de pouvoir décider : le temps de voir la photo
 
 let proposee = null; // la photo réellement affichée : la seule qu'on puisse accepter ou refuser

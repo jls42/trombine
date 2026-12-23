@@ -35,5 +35,5 @@ export function afficherListes(retirer) {
     ...[...recus.values()].reverse().map((envoi) => ligne(envoi, bouton(envoi))),
   );
   $('retraits').hidden = retraits.size === 0;
-  $('retraits').textContent = `${compter(retraits.size, 'photo')} à effacer du PC dès qu'il répondra.`;
+  $('retraits').textContent = `${compter(retraits.size, 'photo')} à effacer dès que la liaison revient.`;
 }

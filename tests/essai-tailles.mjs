@@ -86,6 +86,7 @@ async function envoyer(page) {
 try {
   await verifierEcran();
   await soiree.regler('invites', true);
+  await soiree.regler('validation', true);
   await soiree.regler('souvenir', true);
   await soiree.envoyer({ corps: await fs.readFile(photo), code: soiree.application.reglages.codeInvite });
   const page = await parcours.telephone();

@@ -211,6 +211,8 @@ Windows; pe Linux, folosește tabelul pentru pictograme și proiector: restul es
   adaptează la ea. Pentru Anul Nou, opt universuri și aproape șaizeci de locuri: Paris, Rio, spatele unei balene, o petrecere disco, anii
   nebuni sau o plajă însorită. Cu ochelari în formă de ananas, o goarnă de petrecere, un panda DJ, șampanie și beri la
   bucată. O bifă elimină toate băuturile alcoolice.
+- **Numărătoarea inversă de la miezul nopții** de Anul Nou: ultimul minut cu cifre mari, apoi urări de an nou și anul
+  care începe. Un buton din setări o arată dinainte.
 - **Schimbă locul**: atelierul spiridușilor, auroră boreală, perete de cadouri, sanie în fața lunii… Telefonul decupează
   oamenii din fața peretelui sălii, cu tot cu fotoliu, și îi duce acolo. **Sau fără fundal**: fotografia rămâne întreagă, cu căciulile sale, când
   sala este deja decorată. Poți alege atât înainte, cât și după fotografie.
@@ -226,9 +228,10 @@ Windows; pe Linux, folosește tabelul pentru pictograme și proiector: restul es
   într-un glob de zăpadă. Sau câte puțin din toate.
 - **Și pe un televizor**: tasta T trimite ecranul către un Chromecast, un televizor compatibil sau un al doilea ecran, din Chrome sau
   Edge.
-- **Invitații** pot și ei să facă fotografii cu propriul telefon. Acestea așteaptă aprobarea
-  telefonului principal înainte de a fi afișate.
+- **Invitații** pot și ei să facă fotografii cu propriul telefon. Acestea apar imediat pe ecran sau, dacă preferi să moderezi, așteaptă aprobarea telefonului principal.
 - **Fiecare decide**: previzualizarea apare înainte de trimitere, iar `Retirer` șterge cu adevărat fotografia.
+- **Afișul serii**: la final, toate fotografiile de pe ecran într-o imagine mare de tipărit, salvată lângă ele.
+  `Retirer` pe o fotografie îl șterge și pe el.
 
 Invitații, aprobarea, scurtul mesaj și logoul aplicate pe fotografii se configurează pe PC, cu tasta R. Instrucțiunile
 complete de utilizare se deschid cu tasta A.
@@ -281,7 +284,7 @@ comenzile și structura codului sunt în [CLAUDE.md](../../CLAUDE.md). `node out
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                  | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), fontul titlurilor                       |           | SIL OFL 1.1 |
 | Node.js, inclus în pachet                                                                           | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), pentru `Par Internet`, inclus în pachet   | 2026.12.1 | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared), pentru `Par Internet`, inclus în pachet   | 2026.12.2 | Apache 2.0  |
 
 Textele acestor licențe însoțesc fișierele. Accesoriile, personajele și locurile au fost generate cu AI; prompturile sunt în `themes/PROMPTS.txt`.
 

@@ -6,6 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { test } from 'node:test';
 
+import { trouverEnvoi } from '../lib/photos/album.mjs';
 import { hasard } from '../public/commun/hasard.mjs';
 import { ECRAN, Soiree, nouvelleCle } from './aides.mjs';
 
@@ -63,6 +64,7 @@ test('dans la cohue, aucune photo perdue, en double, ni revenue après un retrai
   await soiree.demarrer();
   essai.after(() => soiree.finir());
   await soiree.regler('invites', true);
+  await soiree.regler('validation', true);
   const tirage = hasard(20261214);
   const lister = setInterval(() => soiree.liste().catch(() => {}), 15);
   essai.after(() => clearInterval(lister)); // même en échec : sinon, il tournerait sans fin
@@ -78,7 +80,7 @@ test('dans la cohue, aucune photo perdue, en double, ni revenue après un retrai
   assert.equal(photos.length, acceptees, 'toutes montrables');
   const album = soiree.application.album;
   for (const { cle, retiree, parLePC } of vies) {
-    assert.equal(album.trouverEnvoi(cle) === null, retiree || parLePC, cle);
+    assert.equal(trouverEnvoi(album, cle) === null, retiree || parLePC, cle);
   }
   assert.ok(acceptees > 50, 'l’essai a vraiment brassé des photos');
 });

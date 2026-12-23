@@ -1,22 +1,25 @@
 // Les trois façons de relier les téléphones, et ce qu'on en dit à la personne qui installe.
 
+import { dansLAppli } from '../ici.mjs';
+
 // En plein écran, la barre de Windows est cachée : ce raccourci montre les Wi-Fi par-dessus.
 const OU_EST_LE_WIFI = /Windows/.test(navigator.userAgent) ? ' Les Wi-Fi sont sous Windows + A.' : '';
 
 export const SE_PREPARE = 'Le QR code se prépare…';
 const SCANNER = "Scanne ce code avec l'appareil photo. S'il pose une question : « Autoriser ».";
 
+const MEME_WIFI = dansLAppli
+  ? "Mets l'autre téléphone sur le même Wi-Fi que celui-ci."
+  : `Relie ce PC et le téléphone au même Wi-Fi. Il n'y en a pas ? Active le partage de connexion du téléphone, et connecte ce PC dessus.${OU_EST_LE_WIFI}`;
+const SANS_RESEAU = dansLAppli
+  ? "Ce téléphone n'a pas de Wi-Fi. Connecte-le, ou active son partage de connexion."
+  : "Ce PC n'est relié à aucun réseau. Connecte-le à un Wi-Fi, ou choisis « Le Wi-Fi de ce PC ».";
+
 const TEXTES = {
   commun: {
     bouton: 'Le même Wi-Fi',
-    etapes: [
-      `Relie ce PC et le téléphone au même Wi-Fi. Il n'y en a pas ? Active le partage de connexion du téléphone, et connecte ce PC dessus.${OU_EST_LE_WIFI}`,
-      SCANNER,
-    ],
-    attente: {
-      titre: 'Il manque un réseau',
-      texte: "Ce PC n'est relié à aucun réseau. Connecte-le à un Wi-Fi, ou choisis « Le Wi-Fi de ce PC ».",
-    },
+    etapes: [MEME_WIFI, SCANNER],
+    attente: { titre: 'Il manque un réseau', texte: SANS_RESEAU },
   },
   borne: {
     bouton: 'Le Wi-Fi de ce PC',

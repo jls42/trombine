@@ -1,6 +1,6 @@
 // Parler au PC. Le code secret est dans l'adresse de la page, ouverte par le QR code.
 
-const BASE = `/api${location.pathname.replace(/\/$/, '')}`;
+export const BASE = `/api${location.pathname.replace(/\/$/, '')}`;
 
 /** Par le tunnel, la page vient d'une adresse publique, sans numéro de port. Sinon, tout se passe en Wi-Fi. */
 export const parInternet = location.protocol === 'https:' && location.port === '';

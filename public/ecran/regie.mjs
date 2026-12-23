@@ -48,6 +48,12 @@ function retirer(id) {
   prevenir('plan', null);
 }
 
+/** Plus rien à montrer : le compte à rebours s'est effacé, et aucune photo ne prend sa place. */
+export function oublierPlan() {
+  Object.assign(regie, { plan: null, echeance: 0 });
+  prevenir('plan', null);
+}
+
 export function brancherRegie() {
   ecouter('liste', () => regie.programme.actualiser([...etat.photos.keys()]));
   ecouter('retiree', retirer);

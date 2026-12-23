@@ -50,6 +50,26 @@ async function ouvrirLaTele(contexte, adresse) {
   return tele;
 }
 
+/** L'essai du compte à rebours, depuis les réglages : il passe sur la télé, à la même seconde, puis rend les photos. */
+async function essayerMinuit(pc, tele) {
+  await soiree.regler('fete', 'jour-de-l-an');
+  await pc.waitForFunction(() => document.documentElement.dataset.fete === 'jour-de-l-an');
+  await pc.keyboard.press('r');
+  await pc.waitForSelector('#reglages[open] .horloge');
+  assert.match(await pc.textContent('.horloge'), /^Il est \d\d:\d\d:\d\d à l’horloge de ce PC/);
+  await pc.click('#reglages button:text("Voir l’essai")');
+  await Promise.all([sceneVisible(pc, 'minuit'), sceneVisible(tele, 'minuit')]);
+  await parcours.capturer(tele, 'tele-minuit');
+  const voeux = (page) => page.waitForSelector('#scene-minuit.voeux', { timeout: 25_000 });
+  await Promise.all([voeux(pc), voeux(tele)]);
+  assert.equal(await tele.textContent('#minuit-annee'), await pc.textContent('#minuit-annee'));
+  await pc.waitForTimeout(2000); // le temps du fondu
+  await parcours.capturer(tele, 'tele-bonne-annee');
+  const retour = (page) => page.waitForSelector('#scene-une.visible', { timeout: 25_000 });
+  await Promise.all([retour(pc), retour(tele)]);
+  assert.equal(await tele.isVisible('#scene-minuit.visible'), false);
+}
+
 try {
   const dossier = path.join(soiree.dossier, 'photos');
   for (const i of [1, 2, 3, 4, 5]) await fs.copyFile(photo, path.join(dossier, `photo${i}.jpg`));
@@ -88,6 +108,7 @@ try {
     page.evaluate(() => document.querySelector('#globe-photo [data-photo]').dataset.photo);
   assert.equal(await montree(tele), await montree(pc), 'la même photo des deux côtés');
   await parcours.capturer(tele, 'tele-globe');
+  await essayerMinuit(pc, tele);
 
   await pc.keyboard.press('t');
   await pc.waitForFunction(() => document.querySelector('#annonce').textContent.includes('libérée'));

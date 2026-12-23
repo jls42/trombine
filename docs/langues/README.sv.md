@@ -211,6 +211,8 @@ Windows; på Linux använder du tabellen för ikonerna och projektorn: resten ä
   följer med. Till nyår finns åtta världar och nästan sextio platser: Paris, Rio, ryggen på en val, en diskokväll, det glada
   tjugotalet eller en solig strand. Med ananasglasögon, en partytuta, en panda som DJ, champagne och enstaka
   öl. En kryssruta tar bort all alkohol.
+- **Nedräkningen till midnatt** på nyårsafton: den sista minuten i stora siffror, sedan en nyårshälsning och det nya
+  året. En knapp i inställningarna visar den i förväg.
 - **Byt plats**: tomtarnas verkstad, norrsken, en vägg av julklappar, en släde framför månen… Telefonen skiljer
   personerna från lokalens vägg, inklusive fåtöljen, och tar med dem dit. **Eller utan bakgrund**: hela fotot behålls, med mössorna, när
   lokalen redan är dekorerad. Det kan väljas både före och efter fotograferingen.
@@ -226,9 +228,10 @@ Windows; på Linux använder du tabellen för ikonerna och projektorn: resten ä
   i en snöglob. Eller lite av varje.
 - **På en TV** också: tangenten T skickar skärmen till en Chromecast, en kompatibel TV eller en andra skärm, från Chrome eller
   Edge.
-- **Gästerna** kan också ta bilder med sina egna telefoner. Bilderna väntar på godkännande från
-  huvudtelefonen innan de visas.
+- **Gästerna** kan också ta bilder med sina egna telefoner. Bilderna visas direkt på skärmen eller väntar, om du hellre modererar, på godkännande från huvudtelefonen.
 - **Var och en bestämmer**: förhandsvisningen visas innan bilden skickas, och `Retirer` raderar verkligen fotot.
+- **Kvällens affisch**: på slutet alla bilder från skärmen i en stor bild att skriva ut, sparad tillsammans med dem.
+  `Retirer` på en bild raderar affischen också.
 
 Gästerna, godkännandet, den lilla hälsningen och logotypen som läggs på bilderna ställs in på datorn med tangenten R. Den fullständiga
 bruksanvisningen öppnas med tangenten A.
@@ -281,7 +284,7 @@ Reglerna, kommandona och kodens struktur finns i [CLAUDE.md](../../CLAUDE.md). `
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                  | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), typsnittet för rubriker                 |           | SIL OFL 1.1 |
 | Node.js, inkluderat i paketet                                                                       | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), för `Par Internet`, inkluderat i paketet  | 2026.12.1 | Apache 2.0  |
+| [cloudflared](https://github.com/cloudflare/cloudflared), för `Par Internet`, inkluderat i paketet  | 2026.12.2 | Apache 2.0  |
 
 Licenstexterna följer med filerna. Rekvisitan, figurerna och platserna har genererats med AI; promptarna finns i `themes/PROMPTS.txt`.
 

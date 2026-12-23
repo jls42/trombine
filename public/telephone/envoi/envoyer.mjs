@@ -90,8 +90,12 @@ export function brancherEnvoi() {
     afficher('Effacement…', []);
     const fait = await retirerPhoto(envoi);
     if (numero !== etat.numero) return; // une autre photo a pris la place
-    afficher(fait ? 'Photo effacée.' : 'Elle sera effacée du PC dès qu’il répondra.', APRES);
+    afficher(fait ? 'Photo effacée.' : 'Elle sera effacée dès que la liaison revient.', APRES);
   });
   ecouter('vue', remettre); // touché une fois pour une photo, il ne reste pas armé pour la suivante
   ecouter('arrivee', afficherArrivee);
+  ecouter('progres', ({ cle, part }) => {
+    if (cle === courant?.cle)
+      $('resultat').textContent = part < 1 ? `Envoi… ${Math.round(part * 100)} %` : 'Elle arrive…';
+  });
 }
