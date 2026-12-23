@@ -21,6 +21,7 @@ engines:
       # La règle des adresses choisies par l'utilisateur vise un serveur. Ces pages, elles, ne peuvent appeler que ce PC :
       # leur politique de sécurité (connect-src 'self', dans lib/http/entetes.mjs) interdit tout le reste.
       - 'public/ecran/pc.mjs'
+      - 'public/ecran/photo.mjs'
       - 'public/telephone/pc.mjs'
       - 'public/commun/telecharger.mjs'
       # Le lecteur d'une télé Google Cast ne prend que des images en HTTP simple sur un Wi-Fi sans certificat reconnu. Celle-ci n'est
