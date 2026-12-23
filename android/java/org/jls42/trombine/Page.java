@@ -43,12 +43,16 @@ final class Page {
         return page;
     }
 
-    /** Attend que le programme réponde : au premier lancement, il se déballe d'abord. */
     static void ouvrir(WebView page, String adresse) {
         new Thread(() -> {
-            while (!Moteur.pret && Moteur.souci == null && !Moteur.quitte) dormir();
+            attendreLeProgramme();
             if (Moteur.souci == null) FIL.post(() -> page.loadUrl(adresse));
         }, "attente").start();
+    }
+
+    /** Au premier lancement, il se déballe d'abord. À ne pas appeler depuis le fil qui dessine l'écran. */
+    static void attendreLeProgramme() {
+        while (!Moteur.pret && Moteur.souci == null && !Moteur.quitte) dormir();
     }
 
     static void dormir() {

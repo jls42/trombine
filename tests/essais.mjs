@@ -38,6 +38,7 @@ const ESSAIS = [
   ['essai-wifi-lent', groupe, dans('wifi-lent')],
   ['essai-ecran', photos, dans('ecran')],
   ['essai-tele', groupe, dans('tele')],
+  ['essai-appli', dans('appli')],
   ['essai-memoire', photos, dans('memoire')],
   ['essai-accueil', dans('accueil')],
   ['essai-voies', dans('voies')],

@@ -16,6 +16,6 @@ export function reconnaitreLAppli() {
   document.documentElement.classList.add('appli');
   $('reserve-code').textContent = CODE;
   demanderQR(false);
-  for (const evenement of ['plan', 'vue']) ecouter(evenement, prevenirLAppli);
+  for (const evenement of ['plan', 'vue', 'invites']) ecouter(evenement, prevenirLAppli);
   prevenirLAppli();
 }

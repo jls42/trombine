@@ -64,7 +64,7 @@ public final class Accueil extends Activity {
         cadre.poser(photos);
         WebView page = photos;
         new Thread(() -> {
-            while (!Moteur.pret && Moteur.souci == null && !Moteur.quitte) Page.dormir();
+            Page.attendreLeProgramme();
             String adresse = Moteur.ADRESSE + "/t/" + code() + "/";
             fil.post(() -> {
                 if (Moteur.souci != null) return;
