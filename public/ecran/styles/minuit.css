@@ -91,3 +91,37 @@ html.minuit-en-cours :is(#invites, #pause) {
   font: var(--titre);
   font-size: 3.4vh;
 }
+
+/* Le jour d'une fête, si l'écran est resté sur une autre : voir rappel.mjs. */
+.rappel {
+  position: fixed;
+  z-index: 3;
+  inset: 2vh auto auto 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  width: max-content;
+  max-width: 94vw;
+  padding: 0.6em 0.9em;
+  border-radius: 0.6em;
+  background: var(--or);
+  color: #2b1a00;
+  font-weight: 700;
+}
+.rappel[hidden],
+html.minuit-en-cours .rappel {
+  display: none;
+}
+.rapides .rappel {
+  position: static;
+  translate: none;
+  max-width: 100%;
+}
+.rappel p {
+  margin: 0;
+}
+.rappel button:not(.plein) {
+  background: rgb(43 26 0 / 0.14);
+  color: inherit;
+}

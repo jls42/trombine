@@ -10,6 +10,8 @@ export const FETES = {
     une: 'Photo de Noël',
     plusieurs: 'Photos de Noël',
     plaque: 'Noël',
+    jours: ['12-24', '12-25'],
+    rappel: 'C’est Noël ! Passer aux images de Noël ?',
   },
   'jour-de-l-an': {
     nom: 'Le jour de l’an',
@@ -18,6 +20,8 @@ export const FETES = {
     plusieurs: 'Photos du Nouvel An',
     plaque: 'Bonne année',
     anneeNouvelle: true, // en décembre, on souhaite déjà la suivante
+    jours: ['12-31'],
+    rappel: 'C’est le réveillon ! Passer au jour de l’an ?',
   },
 };
 

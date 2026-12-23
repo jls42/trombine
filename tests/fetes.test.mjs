@@ -5,10 +5,11 @@ import { afterEach, beforeEach, test } from 'node:test';
 
 import { SCHEMA } from '../lib/reglages/schema.mjs';
 import { proposer } from '../lib/themes/offre.mjs';
+import { feteDuJour } from '../public/commun/calendrier.mjs';
 import { estDe, FETES, feteDe, plaque, PREMIERE } from '../public/commun/fetes.mjs';
 import { Soiree } from './aides.mjs';
 
-const TEXTES = ['nom', 'souhait', 'une', 'plusieurs', 'plaque'];
+const TEXTES = ['nom', 'souhait', 'une', 'plusieurs', 'plaque', 'rappel'];
 const MOT_MAX = 28; // celui du réglage « Le petit mot »
 
 let soiree;
@@ -20,6 +21,19 @@ afterEach(() => soiree.finir());
 
 const telephone = async (suite) =>
   (await soiree.ailleurs(`/api/t/${soiree.application.reglages.code}${suite}`)).json();
+
+test('l’horloge dit quelle fête est du jour, et rien les autres jours', () => {
+  for (const [mois, jour, attendue] of [
+    [11, 23, undefined],
+    [11, 24, 'noel'],
+    [11, 25, 'noel'],
+    [11, 30, undefined],
+    [11, 31, 'jour-de-l-an'],
+    [0, 1, undefined],
+    [6, 14, undefined],
+  ])
+    assert.equal(feteDuJour(new Date(2026, mois, jour, 21)), attendue, `${jour}/${mois + 1}`);
+});
 
 test('chaque fête a tous ses textes, et un souhait qui tient sur les photos', () => {
   for (const [id, fete] of Object.entries(FETES)) {

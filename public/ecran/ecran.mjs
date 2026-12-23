@@ -14,6 +14,7 @@ import { brancherMinuit } from './minuit.mjs';
 import { faireNeiger } from './neige.mjs';
 import { brancherFin } from './panneaux/fin.mjs';
 import { brancherReglages } from './panneaux/reglages.mjs';
+import { brancherRappel } from './rappel.mjs';
 import { brancherRegie } from './regie.mjs';
 import { brancherRelier } from './relier/relier.mjs';
 import { reconnaitreLaTele } from './tele-recue.mjs';
@@ -38,6 +39,7 @@ brancherFin();
 brancherReglages();
 await suivreLaListe();
 brancherFete();
+brancherRappel();
 await brancherRelier();
 reconnaitreLAppli();
 
