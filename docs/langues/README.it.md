@@ -208,7 +208,7 @@ Windows; su Linux, usa la tabella per le icone e il proiettore: il resto è ugua
 ## Cosa si può fare
 
 - **Scegliere la festa** dalla schermata iniziale, con un clic: Natale o **Capodanno**. I luoghi, gli accessori, i titoli e il breve messaggio si
-  adattano alla scelta. Per Capodanno, otto mondi e quasi sessanta luoghi: Parigi, Rio, il dorso di una balena, una serata disco, i ruggenti
+  adattano alla scelta. Per Capodanno, nove mondi e quasi sessanta luoghi: Parigi, Rio, il dorso di una balena, una serata disco, i ruggenti
   anni Venti o una spiaggia al sole. Con occhiali ad ananas, una lingua di Menelik, un panda DJ, champagne e birre
   singole. Una casella elimina tutte le bevande alcoliche.
 - **Il conto alla rovescia di mezzanotte** a Capodanno: l'ultimo minuto a grandi cifre, poi gli auguri di buon anno e

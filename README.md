@@ -207,7 +207,7 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
 ## Ce qu'on peut faire
 
 - **Choisir la fête** dès l'accueil, d'un clic : Noël, ou **le jour de l'an**. Les lieux, les accessoires, les titres et le petit mot la
-  suivent. Pour le Nouvel An, huit univers et près de soixante lieux : Paris, Rio, le dos d'une baleine, une soirée disco, les années
+  suivent. Pour le Nouvel An, neuf univers et près de soixante lieux : Paris, Rio, le dos d'une baleine, une soirée disco, les années
   folles ou une plage au soleil. Avec des lunettes ananas, une langue de belle-mère, un panda DJ, du champagne et des bières à
   l'unité. Une case enlève tout alcool.
 - **Le compte à rebours de minuit**, au jour de l'an : la dernière minute en grand, puis « Bonne année » et l'année qui

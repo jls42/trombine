@@ -208,7 +208,7 @@ Windows; en Linux, consulta la tabla para los iconos y el proyector: lo demás e
 ## Qué se puede hacer
 
 - **Elegir la fiesta** desde la pantalla de inicio, con un clic: Navidad o **Año Nuevo**. Los lugares, los accesorios, los títulos y el mensaje
-  se adaptan a ella. Para Año Nuevo, ocho universos y casi sesenta lugares: París, Río, el lomo de una ballena, una fiesta disco, los locos
+  se adaptan a ella. Para Año Nuevo, nueve universos y casi sesenta lugares: París, Río, el lomo de una ballena, una fiesta disco, los locos
   años veinte o una playa al sol. Con gafas de piña, un matasuegras, un panda DJ, champán y cervezas
   individuales. Una casilla elimina todo el alcohol.
 - **La cuenta atrás de medianoche** en Año Nuevo: el último minuto en grande, luego un deseo de feliz año y el año que

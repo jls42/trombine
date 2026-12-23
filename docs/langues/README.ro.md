@@ -208,7 +208,7 @@ Windows; pe Linux, folosește tabelul pentru pictograme și proiector: restul es
 ## Ce poți face
 
 - **Alege sărbătoarea** chiar de pe ecranul de întâmpinare, cu un clic: Crăciunul sau **Anul Nou**. Locurile, accesoriile, titlurile și scurtul mesaj se
-  adaptează la ea. Pentru Anul Nou, opt universuri și aproape șaizeci de locuri: Paris, Rio, spatele unei balene, o petrecere disco, anii
+  adaptează la ea. Pentru Anul Nou, nouă universuri și aproape șaizeci de locuri: Paris, Rio, spatele unei balene, o petrecere disco, anii
   nebuni sau o plajă însorită. Cu ochelari în formă de ananas, o goarnă de petrecere, un panda DJ, șampanie și beri la
   bucată. O bifă elimină toate băuturile alcoolice.
 - **Numărătoarea inversă de la miezul nopții** de Anul Nou: ultimul minut cu cifre mari, apoi urări de an nou și anul

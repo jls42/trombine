@@ -208,7 +208,7 @@ Windows; no Linux, usa a tabela para os ícones e o projetor: o resto é igual.
 ## O que se pode fazer
 
 - **Escolher a festa** logo no ecrã inicial, com um clique: Natal ou **Ano Novo**. Os lugares, os acessórios, os títulos e a pequena mensagem
-  acompanham a escolha. Para o Ano Novo, oito universos e quase sessenta lugares: Paris, Rio, as costas de uma baleia, uma festa disco, os
+  acompanham a escolha. Para o Ano Novo, nove universos e quase sessenta lugares: Paris, Rio, as costas de uma baleia, uma festa disco, os
   loucos anos vinte ou uma praia ao sol. Com óculos em forma de ananás, uma língua de sogra, um panda DJ, champanhe e cervejas à
   unidade. Uma caixa de seleção remove todo o álcool.
 - **A contagem decrescente da meia-noite** no Ano Novo: o último minuto em grande, depois votos de bom ano e o ano que

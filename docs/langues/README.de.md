@@ -208,7 +208,7 @@ Windows geschrieben; unter Linux hilft dir die Tabelle bei den Symbolen und beim
 ## Was du machen kannst
 
 - **Das Fest auswählen**, direkt auf der Startseite mit einem Klick: Weihnachten oder **den Jahreswechsel**. Orte, Accessoires, Überschriften und der kurze Gruß
-  passen sich daran an. Für den Jahreswechsel gibt es acht Themenwelten und fast sechzig Orte: Paris, Rio, den Rücken eines Wals, eine Disco-Party, die goldenen
+  passen sich daran an. Für den Jahreswechsel gibt es neun Themenwelten und fast sechzig Orte: Paris, Rio, den Rücken eines Wals, eine Disco-Party, die goldenen
   Zwanziger oder einen sonnigen Strand. Mit Ananasbrillen, Luftrüsseln, einem Panda-DJ, Champagner und einzelnen
   Bieren. Ein Kontrollkästchen entfernt sämtlichen Alkohol.
 - **Der Countdown um Mitternacht** zum Jahreswechsel: die letzte Minute in großen Ziffern, dann ein Neujahrsgruß und das

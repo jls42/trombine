@@ -208,7 +208,7 @@ Windows; on Linux, use the table for the icons and projector: everything else is
 ## What you can do
 
 - **Choose the celebration** from the welcome screen with one click: Christmas, or **New Year**. The locations, accessories, titles and short message
-  follow your choice. For New Year, eight worlds and nearly sixty locations: Paris, Rio, a whale's back, a disco party, the Roaring
+  follow your choice. For New Year, nine worlds and nearly sixty locations: Paris, Rio, a whale's back, a disco party, the Roaring
   Twenties or a sunny beach. With pineapple glasses, a party blower, a panda DJ, champagne and individual
   beers. One checkbox removes all alcohol.
 - **The midnight countdown** for New Year: the last minute in big numbers, then a happy new year wish and the year that

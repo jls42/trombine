@@ -208,7 +208,7 @@ Windows; w Linux skorzystaj z tabeli, aby znaleźć ikony i ustawić projektor: 
 ## Co można robić
 
 - **Wybierz okazję** już na ekranie powitalnym, jednym kliknięciem: Boże Narodzenie lub **Nowy Rok**. Dostosują się do niej miejsca, akcesoria, tytuły i krótki
-  napis. Na Nowy Rok jest osiem światów i blisko sześćdziesiąt miejsc: Paryż, Rio, grzbiet wieloryba, impreza disco, szalone lata
+  napis. Na Nowy Rok jest dziewięć światów i blisko sześćdziesiąt miejsc: Paryż, Rio, grzbiet wieloryba, impreza disco, szalone lata
   dwudzieste lub słoneczna plaża. Do tego ananasowe okulary, imprezowa trąbka, panda DJ, szampan i pojedyncze
   piwa. Jedno pole wyboru usuwa cały alkohol.
 - **Odliczanie do północy** w sylwestra: ostatnia minuta wielkimi cyframi, potem życzenia noworoczne i rok, który się
