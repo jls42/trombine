@@ -1,6 +1,7 @@
 // Dessine les pancartes à poser sur les photos : le texte est toujours juste, et l'on en change sans générateur d'images.
 //
-//   node outils/pancartes.mjs, puis sources/accessoires/finition.py et sources/vignettes.py
+//   node outils/pancartes.mjs                      toutes, puis sources/accessoires/finition.py et sources/vignettes.py
+//   node outils/pancartes.mjs ardoise-star         celle-là seulement
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -27,6 +28,22 @@ const PANCARTES = {
   'pancarte-chenille': { lignes: ['En avant', 'la chenille !'], couleurs: LAGON },
   'pancarte-minuit': { lignes: ['Minuit,', 'déjà ?'], couleurs: OR },
   'pancarte-coupe': { lignes: ['Encore', 'une coupe !'], couleurs: NUIT },
+};
+
+/** À porter au cou, une par personne : des bonnes résolutions qui font plaisir à lire, et qui ne vexent personne. */
+const ARDOISES = {
+  'ardoise-rire': ['Rire', 'tous les jours'],
+  'ardoise-calins': ['Encore plus', 'de câlins'],
+  'ardoise-chocolat': ['Encore plus', 'de chocolat'],
+  'ardoise-formidable': ['Rester', 'formidable'],
+  'ardoise-star': ['Devenir', 'une star'],
+  'ardoise-panda': ['Adopter', 'un panda'],
+  'ardoise-lune': ['Partir', 'sur la Lune'],
+  'ardoise-aventure': ['Dire oui', 'à l’aventure'],
+  'ardoise-monde': ['Faire le tour', 'du monde'],
+  'ardoise-feve': ['Trouver', 'la fève'],
+  'ardoise-soleil': ['Buller', 'au soleil'],
+  'ardoise-etoiles': ['Décrocher', 'les étoiles'],
 };
 
 const LARGEUR = 1000;
@@ -57,12 +74,44 @@ function dessin({ lignes, couleurs: { fond, bord, encre } }) {
     <g fill="${encre}" font-family="Carter">${textes.join('')}${etoiles.join('')}</g></svg>`;
 }
 
+/** Une craie n'est jamais pleine : on voit l'ardoise au travers. */
+const CRAIE = `<filter id="craie" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="grain"/>
+    <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.4 2.75" result="trous"/>
+    <feComposite in="SourceGraphic" in2="trous" operator="in"/></filter>`;
+
+/** Pendue à une ficelle, dont les deux bouts passent derrière le cou. */
+function ardoise(lignes) {
+  const milieu = LARGEUR / 2;
+  const textes = lignes.map((ligne, i) => {
+    const serre = ligne.length > 9 ? 'textLength="790" lengthAdjust="spacingAndGlyphs"' : '';
+    return `<text x="${milieu}" y="${545 + i * 172}" ${serre} text-anchor="middle" font-size="152">${ligne}</text>`;
+  });
+  const ficelle = `<path d="M300 14 146 268M700 14 854 268"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGEUR}" height="816">
+    <defs>${degrade('bois', ['#c99a5b', '#94642f'])}${degrade('pierre', ['#33433f', '#1d2927'])}${CRAIE}</defs>
+    <g fill="none" stroke-linecap="round"><g stroke="#6d5430" stroke-width="20">${ficelle}</g>
+      <g stroke="#e6d2a6" stroke-width="12">${ficelle}</g></g>
+    <rect x="14" y="246" width="972" height="556" rx="46" fill="url(#bois)" stroke="#6d4720" stroke-width="6"/>
+    <rect x="58" y="290" width="884" height="468" rx="20" fill="url(#pierre)" stroke="#5f3f1d" stroke-width="6"/>
+    <g fill="#fff" font-family="Carter" filter="url(#craie)">
+      <text x="${milieu}" y="386" text-anchor="middle" font-size="84" fill="#ffd978">Ma résolution</text>${textes.join('')}</g>
+    <g fill="#e6d2a6" stroke="#6d5430" stroke-width="5"><circle cx="146" cy="268" r="15"/><circle cx="854" cy="268" r="15"/></g></svg>`;
+}
+
+const dessins = new Map([
+  ...Object.entries(PANCARTES).map(([nom, pancarte]) => [nom, () => dessin(pancarte)]),
+  ...Object.entries(ARDOISES).map(([nom, lignes]) => [nom, () => ardoise(lignes)]),
+]);
+const voulues = process.argv.slice(2);
+
 const police = await fs.readFile(POLICE, 'base64');
 const navigateur = await chromium.launch({ channel: 'chrome' });
 const page = await navigateur.newPage({ viewport: { width: LARGEUR, height: 1000 } });
-await enSuite(Object.entries(PANCARTES), async ([nom, pancarte]) => {
+const choix = [...dessins].filter(([nom]) => voulues.length === 0 || voulues.includes(nom));
+await enSuite(choix, async ([nom, dessiner]) => {
   await page.setContent(`<style>@font-face{font-family:Carter;src:url(data:font/woff2;base64,${police})}
-    body{margin:0}svg{display:block}</style>${dessin(pancarte)}`);
+    body{margin:0}svg{display:block}</style>${dessiner()}`);
   await page.evaluate(() => document.fonts.ready);
   const png = await page.locator('svg').screenshot({ omitBackground: true });
   await fs.writeFile(path.join(SORTIE, `${nom}.webp`), await enWebp(page, png, 0.95));

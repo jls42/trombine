@@ -1,0 +1,265 @@
+{
+  "nom": "Bonnes résolutions",
+  "ordre": 38,
+  "fetes": ["jour-de-l-an"],
+  "icone": "ardoise-star",
+  "fonds": ["pluie-de-confettis", "feu-d-artifice-fleuve", "chalet-feu-d-artifice", "lanternes-volantes"],
+  "images": {
+    "ardoise-rire": {
+      "fichier": "ardoise-rire.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    },
+    "ardoise-calins": {
+      "fichier": "ardoise-calins.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    },
+    "ardoise-chocolat": {
+      "fichier": "ardoise-chocolat.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    },
+    "ardoise-formidable": {
+      "fichier": "ardoise-formidable.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    },
+    "ardoise-star": {
+      "fichier": "ardoise-star.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    },
+    "ardoise-panda": {
+      "fichier": "ardoise-panda.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    },
+    "ardoise-lune": {
+      "fichier": "ardoise-lune.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    },
+    "ardoise-aventure": {
+      "fichier": "ardoise-aventure.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    },
+    "ardoise-monde": {
+      "fichier": "ardoise-monde.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    },
+    "ardoise-feve": {
+      "fichier": "ardoise-feve.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    },
+    "ardoise-soleil": {
+      "fichier": "ardoise-soleil.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    },
+    "ardoise-etoiles": {
+      "fichier": "ardoise-etoiles.webp",
+      "gauche": [266, 9],
+      "droite": [634, 9]
+    }
+  },
+  "tenues": {
+    "rire": {
+      "nom": "Rire tous les jours",
+      "icone": "ardoise-rire",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-rire",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    },
+    "calins": {
+      "nom": "Encore plus de câlins",
+      "icone": "ardoise-calins",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-calins",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    },
+    "chocolat": {
+      "nom": "Encore plus de chocolat",
+      "icone": "ardoise-chocolat",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-chocolat",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    },
+    "formidable": {
+      "nom": "Rester formidable",
+      "icone": "ardoise-formidable",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-formidable",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    },
+    "star": {
+      "nom": "Devenir une star",
+      "icone": "ardoise-star",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-star",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    },
+    "panda": {
+      "nom": "Adopter un panda",
+      "icone": "ardoise-panda",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-panda",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    },
+    "lune": {
+      "nom": "Partir sur la Lune",
+      "icone": "ardoise-lune",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-lune",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    },
+    "aventure": {
+      "nom": "Dire oui à l’aventure",
+      "icone": "ardoise-aventure",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-aventure",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    },
+    "monde": {
+      "nom": "Faire le tour du monde",
+      "icone": "ardoise-monde",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-monde",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    },
+    "feve": {
+      "nom": "Trouver la fève",
+      "icone": "ardoise-feve",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-feve",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    },
+    "soleil": {
+      "nom": "Buller au soleil",
+      "icone": "ardoise-soleil",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-soleil",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    },
+    "etoiles": {
+      "nom": "Décrocher les étoiles",
+      "icone": "ardoise-etoiles",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ardoise-etoiles",
+          "largeur": 0.6,
+          "y": 0.72
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    }
+  },
+  "decor": {
+    "devant": [
+      {
+        "element": "message",
+        "texte": "Bonne année",
+        "couleur": "#8a5a12"
+      },
+      {
+        "element": "flocons",
+        "nombre": 70,
+        "couleur": "255, 214, 120"
+      }
+    ]
+  }
+}

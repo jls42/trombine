@@ -11,12 +11,13 @@ import { montrerAnneau } from './toile.mjs';
 
 const MAXIMUM = 12; // au-delà, on ne voit plus les gens
 
-/** La mascotte du thème prend place dans le coin où elle gêne le moins, et remplace la précédente. */
+/** La mascotte du thème prend place dans le coin où elle gêne le moins, et remplace la précédente. Un thème peut s'en passer. */
 export function inviterLaMascotte() {
   const { source, theme, images, graine } = etat;
   const gardes = etat.objets.filter(({ mascotte }) => !mascotte);
   const candidats = personnagesDe(theme).filter(({ cle }) => images.has(cle));
-  if (!source || candidats.length === 0) return;
+  if (!source) return;
+  if (candidats.length === 0) return changer({ objets: gardes, objetChoisi: null }, 'scene', 'choix');
   const { cle, fichier } = candidats[Math.floor(hasard(graine)() * candidats.length)];
   const objet = { ...poserObjet(images.get(cle), source, { ...etat, objets: [] }), fichier, mascotte: true };
   changer({ objets: [objet, ...gardes], objetChoisi: null }, 'scene', 'choix');
