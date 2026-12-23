@@ -49,11 +49,12 @@ function clarteDe(photo, { largeur, hauteur }) {
  * @param {HTMLCanvasElement} origine la photo
  * @param {{trouve?: {x: number, y: number, taille: number, angle: number}}[]} poses les personnes ; ajoutée à la main sur
  *   un ours en peluche, l'une d'elles n'a pas de visage à retrouver
+ * @param {(part: number) => void} [suivre] où en est le chargement, la première fois
  * @returns {Promise<HTMLCanvasElement | null>} les gens seuls, à la taille de la photo, ou null si quelqu'un manquerait.
  *   Bloque la page le temps du calcul
  */
-export async function decouper(origine, poses) {
-  const decoupeur = await chargerDecoupeur();
+export async function decouper(origine, poses, suivre) {
+  const decoupeur = await chargerDecoupeur(suivre);
   const photo = eclaircir(origine);
   const echelle = Math.min(1, COTE / Math.max(photo.width, photo.height));
   const [largeur, hauteur] = [photo.width, photo.height].map((cote) => Math.round(cote * echelle));

@@ -1,0 +1,16 @@
+/* Dans l'appli Android : pas de clavier, pas de fenêtre, pas de dossier à ouvrir. La télé a son propre bouton. */
+/* « Le réseau a changé » : le téléphone qui anime est celui-ci, il se joint toujours lui-même. */
+.appli #reseau,
+.appli kbd,
+.appli .legende,
+.appli #b-plein,
+.appli #b-tele,
+.appli #b-aide,
+.appli #fin-garder,
+.appli #reglages .note {
+  display: none;
+}
+
+.appli .barre button {
+  padding: 0.7em 0.9em;
+}

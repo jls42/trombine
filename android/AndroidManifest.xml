@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.jls42.trombine">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Le programme écoute sur ce téléphone, et envoie les photos à la télé par le Wi-Fi. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Posé, écran éteint, certains téléphones ferment l'appli : elle demande à rester ouverte. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <application
+        android:label="Trombine"
+        android:icon="@mipmap/lanceur"
+        android:theme="@style/Trombine"
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:hasFragileUserData="true"
+        android:largeHeap="true"
+        android:networkSecurityConfig="@xml/reseau">
+        <activity
+            android:name=".Accueil"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name=".Moteur" android:exported="false" android:foregroundServiceType="connectedDevice" />
+        <provider
+            android:name=".Prises"
+            android:authorities="org.jls42.trombine.prises"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

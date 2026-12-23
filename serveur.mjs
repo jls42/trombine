@@ -12,13 +12,13 @@ import { lireLancement } from './lib/lancement.mjs';
 
 const FINI = 3; // on l'a quitté depuis l'écran
 const PRIS = 4; // son port est pris : gardien.mjs insiste un peu, puis renonce
-const { dossier, port, voie, reseau } = await lireLancement(import.meta.dirname);
+const { dossier, port, voie, reseau, cle } = await lireLancement(import.meta.dirname);
 const journal = creerJournal(dossier);
 
 async function demarrer() {
   const gardien = lienAvecLeGardien();
   const quitter = () => process.exit(FINI);
-  const application = await creerApplication({ dossier, journal, quitter, gardien, reseau });
+  const application = await creerApplication({ dossier, journal, quitter, gardien, reseau, cle });
   gardien?.ecouter((nouvelle) => application.voies.recevoir(nouvelle));
   await ouvrirPorts(application, { dossier, port, reseau });
   await application.reglages.garder();

@@ -16,7 +16,7 @@ réflexes quand on organise.
 | Quoi                                  | Où                                      | Jusqu'à quand                                                |
 | ------------------------------------- | --------------------------------------- | ------------------------------------------------------------ |
 | Les photos envoyées à l'écran         | sur le PC, dossier `Trombine/photos`    | « Retirer », ou le jour où tu vides ce dossier               |
-| Celles des invités, avant ton accord  | sur le PC, dossier `Trombine/attente`   | ton accord, ton refus, ou la fin de soirée                   |
+| Celles des invités, si tu les modères | sur le PC, dossier `Trombine/attente`   | ton accord, ton refus, ou la fin de soirée                   |
 | L'affiche de la soirée, si tu la fais | sur le PC, `Trombine/photos/Affiches`   | la moindre photo retirée, ou le jour où tu vides le dossier  |
 | Une photo qui n'a pas pu partir       | dans la page du téléphone qui l'a prise | son envoi, son retrait, ou la page rouverte après un jour    |
 | Le petit mot, le logo, le Wi-Fi saisi | sur le PC, dossier `Trombine`           | la désinstallation, si tu demandes d'effacer les photos      |
@@ -88,7 +88,8 @@ autant s'organiser un peu avant.
 **Quelqu'un change d'avis ?** « Retirer cette photo » sur le téléphone, ou la touche `Suppr` sur le PC.
 
 Deux réglages, touche R, méritent d'en parler d'abord avec ta structure : « Les invités prennent aussi des photos » et « Chacun peut
-garder sa photo sur son téléphone ».
+garder sa photo sur son téléphone ». Si des invités prennent des photos, coche aussi « Valider les photos des invités avant de les
+afficher » : sans cela, elles passent tout de suite à l'écran.
 
 Pour aller plus loin : le [guide de la CNIL pour les associations](https://www.cnil.fr/sites/cnil/files/atoms/files/cnil-guide_association.pdf)
 et [le droit à l'image, par le ministère chargé de la vie associative](https://associations.gouv.fr/le-droit-limage). Cette page

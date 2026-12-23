@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les pages viennent de ce téléphone, et de nulle part ailleurs. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true"><domain includeSubdomains="false">localhost</domain></domain-config>
+</network-security-config>

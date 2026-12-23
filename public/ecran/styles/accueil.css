@@ -207,6 +207,7 @@ body:has(#relier:not([hidden])) #neige {
 }
 
 .attente {
+  right: var(--place-invites, 0);
   display: flex;
   align-items: flex-end;
   justify-content: center;

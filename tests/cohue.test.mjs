@@ -64,6 +64,7 @@ test('dans la cohue, aucune photo perdue, en double, ni revenue après un retrai
   await soiree.demarrer();
   essai.after(() => soiree.finir());
   await soiree.regler('invites', true);
+  await soiree.regler('validation', true);
   const tirage = hasard(20261214);
   const lister = setInterval(() => soiree.liste().catch(() => {}), 15);
   essai.after(() => clearInterval(lister)); // même en échec : sinon, il tournerait sans fin

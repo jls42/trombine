@@ -3,6 +3,7 @@
 // Ce fichier ne fait que brancher les morceaux. La liste arrive par liste.mjs, programme.mjs décide
 // quoi montrer, regie.mjs quand, et scenes/ comment.
 
+import { reconnaitreLAppli } from './appli.mjs';
 import { brancherBarre } from './barre.mjs';
 import { brancherCommandes } from './commandes.mjs';
 import { brancherInvites } from './invites.mjs';
@@ -38,5 +39,6 @@ brancherReglages();
 await suivreLaListe();
 brancherFete();
 await brancherRelier();
+reconnaitreLAppli();
 
 dispatchEvent(new Event('page-prete')); // voir commun/secours.mjs

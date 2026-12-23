@@ -7,8 +7,10 @@ const MODELE = '/vendor/modeles/visages.tflite';
 const SEUIL_CANDIDAT = 0.3;
 
 let chargement = null;
+let avance = null; // les mêmes fichiers, déjà en route : les attendre évite de les demander deux fois
 
 async function charger() {
+  await avance;
   const { FilesetResolver, FaceDetector } = await import('../../vendor/mediapipe/vision_bundle.mjs');
   const fichiers = await FilesetResolver.forVisionTasks(`${MOTEUR}/wasm`);
   return FaceDetector.createFromOptions(fichiers, {
@@ -38,7 +40,16 @@ export function fermerDetecteur() {
 
 /** Met les gros fichiers en cache pendant que la personne cadre, sans occuper la mémoire. */
 export async function prechauffer() {
-  if (chargement) return; // déjà en service
+  if (chargement) {
+    await chargement.catch(() => null); // la suite, bien plus lourde, ne doit pas lui prendre le Wi-Fi
+    return;
+  }
+  avance ??= mettreEnCache();
+  await avance;
+  avance = null;
+}
+
+async function mettreEnCache() {
   const fichiers = ['vision_bundle.mjs', 'wasm/vision_wasm_internal.js', 'wasm/vision_wasm_internal.wasm'];
   const adresses = [...fichiers.map((fichier) => `${MOTEUR}/${fichier}`), MODELE];
   const charger = async (adresse) => (await fetch(adresse)).arrayBuffer();
