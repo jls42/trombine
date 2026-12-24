@@ -197,6 +197,10 @@ html:not([data-fete]) #titre-accueil {
   border-radius: 0.75rem;
   object-fit: contain;
 }
+/* Effacée, ou pas encore prête : sa place reste vide, sans icône d'image cassée. */
+.envoi img:not([src]) {
+  visibility: hidden;
+}
 .resultat {
   margin: 0.25rem 0;
   font: var(--titre);
