@@ -38,6 +38,7 @@ public final class Moteur extends Service {
     private static final int INSISTANCE = 8; // l'ancien programme rend parfois le port un peu tard
     private static final String PRET = "  prêt : ";
     private static final long REPOS = 1500; // avant de relancer un programme qui vient de planter
+    private static final long SOIREE = 12 * 3600 * 1000L; // pas une semaine : le téléphone doit finir par dormir
 
     /** Pourquoi rien ne démarre, en mots simples, ou null si tout va bien. */
     static volatile String souci;
@@ -166,7 +167,13 @@ public final class Moteur extends Service {
         wifi = gestion.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "trombine:wifi");
         wifi.acquire();
         eveil = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "trombine:marche");
-        eveil.acquire(12 * 3600 * 1000L); // une soirée, pas une semaine
+        eveil.setReferenceCounted(false); // le reprendre repousse son terme
+        eveil.acquire(SOIREE);
+    }
+
+    /** Une soirée de plus, à chaque retour dans l'appli : ouverte la veille, elle s'endormait en pleine fête, et la télé avec. */
+    static void tenir() {
+        if (actuel != null) actuel.eveil.acquire(SOIREE);
     }
 
     private Notification annonce() {

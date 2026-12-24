@@ -45,6 +45,12 @@ public final class Accueil extends Activity {
         surveiller();
     }
 
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Moteur.tenir();
+    }
+
     private void surveiller() {
         if (Moteur.quitte) {
             finishAndRemoveTask();
