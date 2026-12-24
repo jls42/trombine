@@ -115,6 +115,7 @@ public final class Moteur extends Service {
                 }
                 Thread.sleep(REPOS);
             } catch (IOException erreur) {
+                if (arret) return; // « Quitter » a coupé la lecture : rien n'a raté
                 Log.e(JOURNAL, "démarrage impossible", erreur);
                 souci = "Trombine n'a pas pu démarrer. Redémarre le téléphone, ou libère un peu de place, puis rouvre l'appli.";
                 return;
@@ -201,6 +202,7 @@ public final class Moteur extends Service {
             arret = true;
             if (programme != null) programme.destroy();
         }
+        pret = false; // Android garde souvent l'appli en mémoire : rouverte, elle doit attendre le nouveau programme
         actuel = null;
         changerDeTele(null);
         secondEcran.fermer();
