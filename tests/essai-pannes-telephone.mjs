@@ -14,6 +14,18 @@ let soiree;
 
 const nombre = async () => (await soiree.liste()).photos.length;
 
+/** Tout ce que dit la vue d'envoi pendant ce temps : une phrase effacée au bout de quelques millièmes compte aussi. */
+const phrases = (page, duree) =>
+  page.evaluate(async (ms) => {
+    const resultat = document.querySelector('#resultat');
+    const dites = new Set([resultat.textContent]);
+    const oeil = new MutationObserver(() => dites.add(resultat.textContent));
+    oeil.observe(resultat, { childList: true, characterData: true, subtree: true });
+    await new Promise((ok) => setTimeout(ok, ms));
+    oeil.disconnect();
+    return [...dites];
+  }, duree);
+
 const ESSAIS = {
   'retirée entre deux essais d’envoi, une photo ne revient pas, même si le PC redémarre': async () => {
     const page = await parcours.telephone();
@@ -123,13 +135,28 @@ const ESSAIS = {
     );
   },
 
-  'un disque plein est annoncé comme tel': async () => {
+  'un disque plein est annoncé comme tel, et la raison reste pendant que le téléphone réessaie': async () => {
     const page = await parcours.telephone();
-    const erreur = 'Le disque est peut-être plein.';
-    await page.route('**/api/t/**/photos', (route) => route.fulfill({ status: 500, json: { erreur } }));
+    const { photos } = soiree.application;
+    let envois = 0;
+    // Le PC lui-même refuse, une fois la photo reçue : interceptée ici, elle ne dirait pas où en est l'envoi.
+    photos.ajouter = async () => {
+      envois += 1;
+      throw new Error('ENOSPC');
+    };
     await parcours.photographier(page, photo);
     await page.click('#envoyer');
-    await attendreResultat(page, erreur);
+    await page.waitForSelector('#reessayer:not([hidden])', { timeout: 60_000 });
+    const avant = envois;
+    assert.deepEqual(await phrases(page, 10_000), [
+      "Le PC n'a pas pu enregistrer la photo. Le disque est peut-être plein.",
+    ]);
+    assert.ok(envois > avant, 'il a bien réessayé tout seul pendant ce temps');
+    await page.click('#reessayer');
+    assert.match((await phrases(page, 3000)).join(), /Elle arrive…/, '« Réessayer », lui, dit où il en est');
+    delete photos.ajouter;
+    await attendreResultat(page);
+    assert.equal(await nombre(), 1, 'la place revenue, elle est partie toute seule');
   },
 
   'refusée pour de bon, une photo quitte la file, et le téléphone dit pourquoi': async () => {

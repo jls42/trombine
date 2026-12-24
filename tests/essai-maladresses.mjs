@@ -46,7 +46,7 @@ const ESSAIS = {
     await page.click('#envoyer');
     await attendreResultat(page);
     await page.waitForTimeout(5000);
-    assert.equal(await page.textContent('#resultat'), "C'est à l'écran !");
+    assert.equal(await page.textContent('#resultat'), "C'est envoyé ! Elle passera à l'écran.");
     assert.equal(await page.isVisible('#retirer'), true);
   },
 

@@ -153,7 +153,7 @@ export class Parcours {
   }
 }
 
-const ENVOYEE = "C'est à l'écran !";
+const ENVOYEE = "C'est envoyé ! Elle passera à l'écran.";
 
 export const attendreResultat = (page, texte = ENVOYEE) =>
   page.waitForSelector(`#resultat:text-is("${texte}")`, { timeout: 60_000 });

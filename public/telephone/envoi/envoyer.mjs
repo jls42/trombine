@@ -1,4 +1,4 @@
-// La vue d'envoi : de « Envoyer à l'écran » à « C'est à l'écran ! ».
+// La vue d'envoi : de « Envoyer à l'écran » à « C'est envoyé ! ».
 
 import { $, imagePeinte } from '../../commun/dom.mjs';
 
@@ -30,8 +30,9 @@ function afficher(texte, boutons) {
 /** Une photo partie en retard, depuis la file d'attente, met aussi la vue à jour. */
 function afficherArrivee({ cle, enAttente }) {
   if (cle !== courant?.cle) return;
-  const texte = enAttente ? "C'est envoyé ! Ta photo s'affichera une fois validée." : "C'est à l'écran !";
-  afficher(texte, [...APRES, 'retirer', 'garder']);
+  // Sans promettre quand : derrière d'autres, ou pendant une pause, elle attend parfois plus d'une minute.
+  const suite = enAttente ? "Ta photo s'affichera une fois validée." : "Elle passera à l'écran.";
+  afficher(`C'est envoyé ! ${suite}`, [...APRES, 'retirer', 'garder']);
 }
 
 async function envoyer(envoi) {
@@ -95,7 +96,8 @@ export function brancherEnvoi() {
   ecouter('vue', remettre); // touché une fois pour une photo, il ne reste pas armé pour la suivante
   ecouter('arrivee', afficherArrivee);
   ecouter('progres', ({ cle, part }) => {
-    if (cle === courant?.cle)
+    // « Réessayer » est là : la vue dit pourquoi ça a raté. Le téléphone renvoie en tâche de fond, sans effacer cette raison.
+    if (cle === courant?.cle && $('reessayer').hidden)
       $('resultat').textContent = part < 1 ? `Envoi… ${Math.round(part * 100)} %` : 'Elle arrive…';
   });
 }

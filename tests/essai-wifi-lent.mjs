@@ -58,7 +58,7 @@ try {
   });
   console.log(`envoyée en ${Math.round((Date.now() - debut) / 1000)} s, en ${envois} envoi(s)`);
   console.log(resultat.slice(0, 4).join(' | '), '…', resultat.at(-1), '\n', attente.slice(0, 5).join(' | '));
-  assert.equal(resultat.at(-1), "C'est à l'écran !");
+  assert.equal(resultat.at(-1), "C'est envoyé ! Elle passera à l'écran.");
   assert.ok(passages <= 1, `le gros modèle passe une fois sur le Wi-Fi, pas ${passages}`);
   assert.equal(envois, 1, 'elle n’est pas repartie de zéro');
   assert.ok(
