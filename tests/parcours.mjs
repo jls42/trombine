@@ -79,13 +79,14 @@ export class Parcours {
     return page;
   }
 
-  /** Prend la photo et attend la fin de la recherche des visages. */
-  async photographier(page, photo) {
+  /** Prend la photo et attend la fin de la recherche des visages, au plus `patience` millisecondes. */
+  async photographier(page, photo, patience = 30_000) {
     await page.evaluate(() => {
       document.querySelector('#aide-retouche').textContent = ''; // celle de la photo précédente
     });
     await page.setInputFiles('#appareil', photo);
-    await page.waitForFunction(() => document.querySelector('#aide-retouche').textContent !== '');
+    const finie = () => document.querySelector('#aide-retouche').textContent !== '';
+    await page.waitForFunction(finie, null, { timeout: patience });
   }
 
   /**

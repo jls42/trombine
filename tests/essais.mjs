@@ -48,6 +48,7 @@ const ESSAIS = [
   ['essai-voies', dans('voies')],
   ['essai-accord', dans('accord')],
   ['essai-chargement', dans('chargement')],
+  ['essai-avance', groupe, dans('avance')],
   ['essai-pannes-telephone', groupe, dans('pannes-telephone')],
   ['essai-maladresses', groupe, dans('maladresses')],
   ['essai-pannes-ecran', groupe, dans('pannes-ecran')],
