@@ -1,11 +1,7 @@
 // De la carte de confiance du modèle à la transparence de chaque pixel.
 
-import { remplir } from './tableaux.mjs';
-
-const adoucir = (bas, haut, valeur) => {
-  const t = Math.min(1, Math.max(0, (valeur - bas) / (haut - bas)));
-  return t * t * (3 - 2 * t);
-};
+import { proximite } from './proximite.mjs';
+import { adoucir, remplir } from './tableaux.mjs';
 
 /** Un îlot loin de tout le monde, une guirlande au mur par exemple, n'est pas une personne. */
 const PART_MINIMALE = 0.012; // de la photo
@@ -35,19 +31,27 @@ export function garderLesPersonnes(masque, largeur, visages) {
   }
 }
 
+const melanger = (de, vers, part) => de + (vers - de) * part;
+
+// À partir de quelle confiance un pixel est à quelqu'un (contour), et ses couleurs sont sûres (cœur).
+const LOIN = { contour: [0.45, 0.85], coeur: [0.8, 0.99] }; // un manteau accroché au mur
+const PRES = { contour: [0.3, 0.7], coeur: [0.4, 0.75] }; // des doigts, une mèche : le modèle hésite, et ce sont bien eux
+const EN_BAS = [0.12, 0.48]; // un fauteuil roulant ou une chaise ne sont pas des personnes pour lui : on les garde
+
 /**
- * En haut, un contour net. En bas, plus large : un fauteuil roulant ou une chaise ne sont pas des personnes pour le
- * modèle, qui hésite. On les garde.
  * @param {number} epaules hauteur, en part de l'image, sous laquelle on devient plus large
+ * @param {number} portee jusqu'où vont des doigts ou des cheveux, en pixels du masque
  * @returns {{contour: Float32Array, coeur: Float32Array}} jusqu'où vont les gens, et là où leurs couleurs sont sûres
  */
-export function trancher(masque, { largeur, hauteur, epaules }) {
+export function trancher(masque, { largeur, hauteur, epaules, portee }) {
   // Une fois par ligne, et non par pixel.
   const bas = remplir(hauteur, (y) => adoucir(epaules, epaules + 0.25, y / hauteur));
-  const decouper = ([min, max], [minEnBas, maxEnBas]) =>
+  const pres = proximite(masque, { largeur, hauteur }, portee);
+  const decouper = (loin, proche) =>
     remplir(masque.length, (i) => {
       const part = bas[Math.trunc(i / largeur)];
-      return adoucir(min + (minEnBas - min) * part, max + (maxEnBas - max) * part, masque[i]);
+      const seuil = (rang) => melanger(melanger(loin[rang], proche[rang], pres[i]), EN_BAS[rang], part);
+      return adoucir(seuil(0), seuil(1), masque[i]);
     });
-  return { contour: decouper([0.45, 0.85], [0.12, 0.48]), coeur: decouper([0.8, 0.99], [0.12, 0.48]) };
+  return { contour: decouper(LOIN.contour, PRES.contour), coeur: decouper(LOIN.coeur, PRES.coeur) };
 }
