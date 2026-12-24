@@ -4,7 +4,7 @@ import { $ } from '../commun/dom.mjs';
 import { prendre } from '../commun/prendre.mjs';
 import { peutPartir } from '../moteur/fond/transporter.mjs';
 
-import { AIDE_DECORATION, AIDE_PERSONNE, AIDE_TOUS } from './conseils.mjs';
+import { AIDE_DECORATION, AIDE_TOUS, conseilDUnePersonne } from './conseils.mjs';
 import { garderDecorations } from './decorations.mjs';
 import { changer, ecouter, etat } from './etat.mjs';
 import { reglerLeFond } from './fond.mjs';
@@ -24,12 +24,13 @@ const VISIBLES = {
 
 function afficher() {
   for (const [id, visible] of Object.entries(VISIBLES)) $(id).hidden = !visible(etat);
-  const { choisie, objetChoisi, poses, decor, fond } = etat;
+  const { choisie, objetChoisi, decor, fond } = etat;
+  const aide = $('aide-retouche');
   $('fond').setAttribute('aria-pressed', String(Boolean(fond)));
   $('decor').setAttribute('aria-pressed', String(decor));
   $('derriere').textContent = objetChoisi?.derriere ? 'Devant' : 'Derrière';
-  if (choisie && poses.length > 1) $('aide-retouche').textContent = AIDE_PERSONNE;
-  if (objetChoisi) $('aide-retouche').textContent = AIDE_DECORATION;
+  if (choisie) aide.textContent = conseilDUnePersonne(aide.textContent, etat);
+  if (objetChoisi) aide.textContent = AIDE_DECORATION;
 }
 
 function enlever() {

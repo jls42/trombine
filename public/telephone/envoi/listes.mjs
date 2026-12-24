@@ -3,6 +3,7 @@
 import { $, creer } from '../../commun/dom.mjs';
 import { compter } from '../../commun/texte.mjs';
 
+import { etat } from '../etat.mjs';
 import { peutGarder } from '../permissions.mjs';
 import { boutonRetirer } from './bouton-retirer.mjs';
 import { ligne } from './ligne.mjs';
@@ -35,5 +36,8 @@ export function afficherListes(retirer) {
     ...[...recus.values()].reverse().map((envoi) => ligne(envoi, bouton(envoi))),
   );
   $('retraits').hidden = retraits.size === 0;
-  $('retraits').textContent = `${compter(retraits.size, 'photo')} à effacer dès que la liaison revient.`;
+  // Rescanner ouvre parfois une page qui n'en saura rien. Sans nommer de touche : elle effacerait la photo d'un autre.
+  const sinon = etat.pc.appli ? '' : ', ou sur le PC si ça dure';
+  $('retraits').textContent =
+    `${compter(retraits.size, 'photo')} à effacer dès que la liaison revient${sinon}.`;
 }

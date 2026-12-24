@@ -108,10 +108,6 @@ async function regarderLesReglages(page) {
     [[], 'Tout est proposé : choisir'],
   ]) {
     await soiree.regler('ecartes', ecartes);
-    await page.waitForFunction(
-      async (nombre) => (await import('/ecran/etat.mjs')).etat.reglages.ecartes.length === nombre,
-      ecartes.length,
-    );
     await page.keyboard.press('r');
     await page.waitForSelector(`#reglages button:text-is("${dit}")`);
     await page.click('#fermer-reglages');

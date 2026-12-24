@@ -172,12 +172,12 @@ const ESSAIS = {
     async () => {
       const page = await parcours.telephone();
       await rester(page);
-      assert.match(await page.textContent('#resultat'), /Garde cette page ouverte/);
-      assert.match(await page.textContent('#liaison'), /Garde tes photos avant de rescanner/);
+      assert.match(await page.textContent('#resultat'), /Reste sur cette page/);
+      assert.match(await page.textContent('#liaison'), /Avant de rescanner, touche «.Garder.» à l’accueil/);
       assert.equal(await page.isVisible('#garder'), true);
       await parcours.capturer(page, 'adresse-envoi');
       await page.click('#retour');
-      assert.match(await page.textContent('#en-attente h2'), /garde cette page ouverte/);
+      assert.match(await page.textContent('#en-attente h2'), /reste sur cette page/);
       assert.equal(await page.isVisible('#liste-en-attente a'), true, 'le bouton « Garder »');
       await parcours.capturer(page, 'adresse-accueil');
       const { port } = soiree;
@@ -198,17 +198,35 @@ const ESSAIS = {
       );
     },
 
-  'sans photo en attente, le téléphone propose de rescanner ; un invité, lui, garde sa page ouverte':
+  'avant de faire rescanner, le téléphone pense à la photo en retouche, à celle qui attend et au retrait':
     async () => {
       await soiree.regler('invites', true);
       const [principal, invite] = [await parcours.telephone(), await parcours.telephone({ invite: true })];
       await rester(invite);
-      assert.match(await invite.textContent('#liaison'), /Garde cette page ouverte/);
+      assert.match(await invite.textContent('#liaison'), /Au besoin, rescanne sans fermer cette page/);
       assert.equal(await invite.isVisible('#garder'), false, 'il n’a pas ce bouton : ne pas en parler');
       await parcours.capturer(invite, 'adresse-invite');
       await principal.waitForSelector('#liaison.coupee', { timeout: 20_000 });
       assert.match(await principal.textContent('#liaison'), /Au besoin, rescanne le code/);
+      await parcours.photographier(principal, photo);
+      await principal.waitForSelector('#liaison:has-text("Finis ta photo")', { timeout: 20_000 });
+      await parcours.capturer(principal, 'adresse-retouche');
       await soiree.demarrer();
+      await principal.waitForSelector('#liaison:not(.coupee)', { timeout: 20_000 });
+      await principal.click('#envoyer');
+      await attendreResultat(principal);
+      await soiree.arreter();
+      await toucherDeuxFois(principal, '#retirer');
+      await principal.click('#retour');
+      await principal.waitForSelector('#liaison:has-text("sans fermer cette page")', { timeout: 20_000 });
+      assert.match(
+        await principal.textContent('#retraits'),
+        /Une photo à effacer .*, ou sur le PC si ça dure/,
+      );
+      await parcours.capturer(principal, 'retrait-en-attente');
+      await soiree.demarrer();
+      await attendreReserveVide(principal);
+      assert.equal(await nombre(), 1, 'celle de l’invité ; l’autre est bien effacée');
     },
 
   'refusée pour de bon, une photo quitte la file, et le téléphone dit pourquoi': async () => {

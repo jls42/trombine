@@ -2,22 +2,12 @@
 
 import { $ } from '../commun/dom.mjs';
 
+import { direLaCoupure } from './coupure.mjs';
 import { changer, prevenir } from './etat.mjs';
-import { demander, parInternet } from './pc.mjs';
-import { peutGarder } from './permissions.mjs';
+import { demander } from './pc.mjs';
 
 const INTERVALLE = 8000;
 const PERIME = "Ce lien n'est plus bon : scanne de nouveau le QR code.";
-// Un téléphone ne revient pas de lui-même sur un Wi-Fi sans Internet, comme celui que crée le PC.
-const WIFI = 'Pas de réponse. Es-tu sur le bon Wi-Fi\u00a0?';
-
-/** Si le PC a changé d'adresse, la page du nouveau code est un autre site : les photos qui attendent dans celle-ci n'y sont pas. */
-function direLaCoupure() {
-  if (parInternet) return 'Pas de réponse. Vérifie Internet, ici et sur le PC.';
-  if ($('en-attente').hidden) return `${WIFI} Au besoin, rescanne le code.`;
-  if (peutGarder({ sansReponse: true })) return `${WIFI} Garde tes photos avant de rescanner.`;
-  return `${WIFI} Garde cette page ouverte.`;
-}
 
 function afficher(texte, coupee) {
   $('liaison').textContent = texte;

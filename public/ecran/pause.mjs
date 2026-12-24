@@ -1,5 +1,4 @@
-// La pause. Elle se voit, et dit si des photos attendent : leur téléphone vient d'annoncer « C'est à
-// l'écran ! ».
+// La pause. Elle se voit, et dit si des photos attendent : leur téléphone vient d'annoncer qu'elles passeront à l'écran.
 
 import { $ } from '../commun/dom.mjs';
 import { accorder } from '../commun/texte.mjs';

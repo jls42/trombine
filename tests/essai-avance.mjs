@@ -45,6 +45,8 @@ const ESSAIS = {
       };
       const demandes = () => [...themes].filter(Boolean).length;
       const page = await parcours.telephone({ avant, attendreThemes: false });
+      // Sans la liste des lieux, la photo garderait sa salle, et n'aurait pas besoin du modèle.
+      await parcours.attendre(page, async () => (await import('/telephone/etat.mjs')).etat.fonds.length > 0);
       const modele = page.waitForRequest('**/modeles/personnes.tflite');
       await parcours.photographier(page, photo);
       await modele;

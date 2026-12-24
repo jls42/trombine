@@ -51,6 +51,8 @@ const ESSAIS = {
     assert.equal(vues.size, 4, 'les quatre photos défilent de nouveau');
   },
 
+  // Sur un PC, surtout pas « relance Trombine » : un dossier neuf aurait de nouveaux codes, et les téléphones oublieraient les
+  // photos qui attendent.
   'le disque de la soirée manque, puis le programme s’arrête : l’écran dit quoi faire, sur un PC et dans l’appli':
     async () => {
       await soiree.envoyer({ corps: image });
@@ -72,7 +74,7 @@ const ESSAIS = {
       await direQuoiFaire(
         '#illisible',
         [
-          /^Le programme n'arrive plus à lire les photos\. Touche E, « Quitter », puis relance « Trombine »\.$/,
+          /^Le programme n'arrive plus à lire les photos\. Remets le dossier « Trombine » à sa place\.$/,
           /^Le programme n'arrive plus à lire les photos\. Quitte Trombine, puis rouvre-le\.$/,
         ],
         'disque-absent',
@@ -110,12 +112,15 @@ const ESSAIS = {
     await page.waitForSelector('.plan.visible img');
     await fs.rename(photos, `${photos}-ailleurs`);
     await page.waitForSelector('#dossier-refait');
-    assert.match(await messages(page), /j'en ai refait un vide\. Remets les anciennes photos dedans/);
+    assert.match(
+      await messages(page),
+      /en voilà un vide \(touche E\)\. Pour revoir les anciennes, mets-y les photos, pas leur dossier/,
+    );
     await parcours.capturer(page, 'dossier-refait');
     assert.equal((await soiree.envoyer({ corps: image })).status, 201);
     await page.waitForSelector('.plan.visible img');
     await remettre(`${photos}-ailleurs`, photos);
-    await page.waitForFunction(async () => (await import('/ecran/etat.mjs')).etat.photos.size === 3);
+    await parcours.attendre(page, async () => (await import('/ecran/etat.mjs')).etat.photos.size === 3);
   },
 
   'la fin de soirée ne propose pas d’effacer les photos': async () => {
