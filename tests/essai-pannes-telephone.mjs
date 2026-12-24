@@ -106,6 +106,8 @@ const ESSAIS = {
     assert.equal(await bouton.textContent(), 'Toucher encore pour effacer');
     await bouton.click();
     await page.waitForSelector('#envoyees', { state: 'hidden' });
+    // La page la cache d'abord, puis le demande au PC.
+    for (let i = 0; i < 40 && (await nombre()) > 0; i++) await page.waitForTimeout(500);
     assert.equal(await nombre(), 0);
   },
 
