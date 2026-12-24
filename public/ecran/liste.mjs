@@ -12,7 +12,7 @@ let pannes = 0;
 let dejaLue = false;
 let suivi;
 
-function noter({ photos, reglages, enAttente, visites, reseauChange }) {
+function noter({ photos, reglages, enAttente, visites, reseauChange, dossierRefait }) {
   const avant = etat.photos;
   const nouvelle = photos.some(({ id }) => !avant.has(id));
   // À l'ouverture, le QR code reste : on vient de lancer le programme, et on cherche justement à relier un téléphone.
@@ -23,6 +23,7 @@ function noter({ photos, reglages, enAttente, visites, reseauChange }) {
   if (signeDeVie) prevenir('signe-de-vie');
   etat.visites = visites;
   $('reseau').hidden = !reseauChange || etat.qrDemande;
+  $('dossier-refait').hidden = !dossierRefait;
   for (const id of avant.keys()) if (!etat.photos.has(id)) prevenir('retiree', id);
   prevenir('liste');
 }

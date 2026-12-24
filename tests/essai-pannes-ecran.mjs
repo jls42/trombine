@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import path from 'node:path';
 
 import { Parcours, jouer } from './parcours.mjs';
 
@@ -27,6 +28,9 @@ async function dansLAppli() {
 /** Les messages que l'on voit, sans leurs espaces insécables. */
 const messages = async (page) =>
   (await page.locator('#messages > output:visible').allInnerTexts()).join().replaceAll('\u00a0', ' ');
+
+/** Une copie du dossier, comme la fait qui remet des photos : le programme en a peut-être refait un, plus rien ne se renomme. */
+const remettre = (depuis, vers) => fs.cp(depuis, vers, { recursive: true });
 
 const ESSAIS = {
   'le diaporama reprend après une panne du programme': async () => {
@@ -97,6 +101,21 @@ const ESSAIS = {
     await page.click('#fin-quitter');
     await page.waitForSelector('#adieu:not([hidden])');
     await fs.rename(`${soiree.dossier}-absent`, soiree.dossier);
+  },
+
+  'le dossier des photos disparaît : l’écran dit de les remettre, et la photo suivante arrive': async () => {
+    const photos = path.join(soiree.dossier, 'photos');
+    for (let i = 0; i < 2; i++) await soiree.envoyer({ corps: image });
+    const page = await parcours.diaporama();
+    await page.waitForSelector('.plan.visible img');
+    await fs.rename(photos, `${photos}-ailleurs`);
+    await page.waitForSelector('#dossier-refait');
+    assert.match(await messages(page), /j'en ai refait un vide\. Remets les anciennes photos dedans/);
+    await parcours.capturer(page, 'dossier-refait');
+    assert.equal((await soiree.envoyer({ corps: image })).status, 201);
+    await page.waitForSelector('.plan.visible img');
+    await remettre(`${photos}-ailleurs`, photos);
+    await page.waitForFunction(async () => (await import('/ecran/etat.mjs')).etat.photos.size === 3);
   },
 
   'la fin de soirée ne propose pas d’effacer les photos': async () => {

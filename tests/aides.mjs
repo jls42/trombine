@@ -27,6 +27,19 @@ export const ECRAN = { 'x-trombine': 'ecran' };
 /** Une clé d'envoi, comme le téléphone en choisit une par photo. */
 export const nouvelleCle = () => crypto.randomBytes(12).toString('hex');
 
+/** Sous 32 000 : plus haut, Linux prête ces numéros aux connexions ordinaires, et l'un d'eux serait parfois pris. */
+export const portLibre = () => 20_000 + crypto.randomInt(12_000);
+
+/** Le programme ne dit rien dans sa fenêtre sous Windows : on lui demande directement s'il est là. */
+export async function attendreReponse(adresse) {
+  for (let essai = 0; essai < 100; essai++) {
+    const reponse = await fetch(`${adresse}/sante`).catch(() => null);
+    if (reponse?.ok) return;
+    await new Promise((ok) => setTimeout(ok, 100));
+  }
+  throw new Error('le programme ne répond pas');
+}
+
 const vers = (adresse) => (options) => fetch(adresse, { redirect: 'manual', ...options });
 
 export class Soiree {
