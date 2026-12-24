@@ -75,7 +75,7 @@ const ESSAIS = {
         '#illisible',
         [
           /^Le programme n'arrive plus à lire les photos\. Remets le dossier « Trombine » à sa place\.$/,
-          /^Le programme n'arrive plus à lire les photos\. Quitte Trombine, puis rouvre-le\.$/,
+          /^Le programme n'arrive plus à lire les photos\. Quitte, puis rouvre Trombine\.$/,
         ],
         'disque-absent',
       );
@@ -87,7 +87,7 @@ const ESSAIS = {
         '#panne',
         [
           /^Le programme s'est arrêté\. Double-clique sur « Trombine », sur le bureau, pour le relancer\.$/,
-          /^Le programme s'est arrêté\. Quitte Trombine, puis rouvre-le\.$/,
+          /^Le programme s'est arrêté\. Quitte, puis rouvre Trombine\.$/,
         ],
         'programme-arrete',
       );

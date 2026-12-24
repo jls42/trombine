@@ -7,7 +7,7 @@ import { dansLAppli, teleEnImages } from './ici.mjs';
 import { demanderQR } from './vues.mjs';
 
 const CODE = 'Ce code donne les mêmes droits que ce téléphone. Pour les autres : « Photos des invités ».';
-const RELANCER = 'Quitte Trombine, puis rouvre-le.'; // ni clavier, ni bureau
+const RELANCER = 'Quitte, puis rouvre Trombine.'; // ni clavier, ni bureau
 
 /** Une télé « Google Cast » ne reçoit que des images : l'appli en prend une à chaque changement. Voir Diffusion.java. */
 const prevenirLAppli = () => globalThis.appliTrombine?.changement();
