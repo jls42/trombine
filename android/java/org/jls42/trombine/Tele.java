@@ -20,6 +20,7 @@ final class Tele {
     private final Activity activite;
     private final Runnable diaporama;
     private final List<Teles.Tele> offertes = new ArrayList<>();
+    private String attente; // ce que dit la liste tant qu'elle est vide
     private Diffusion signalee;
 
     Tele(Activity activite, Runnable diaporama) {
@@ -65,8 +66,9 @@ final class Tele {
 
     private void choisir() {
         offertes.clear(); // celles de la dernière recherche ont pu changer d'adresse, ou rester dans une autre maison
+        attente = CHERCHE;
         ArrayAdapter<String> noms = new ArrayAdapter<>(activite, android.R.layout.simple_list_item_1);
-        noms.add(CHERCHE);
+        noms.add(attente);
         Teles recherche = new Teles(activite, trouvees -> remplir(noms, trouvees));
         Invites invites = new Invites(activite, true);
         AlertDialog boite = new AlertDialog.Builder(activite).setTitle("Sur quelle télé ?").setView(invites.ligne)
@@ -77,7 +79,10 @@ final class Tele {
                 })
                 .setNeutralButton("Autre façon", (fenetre, choix) -> autrement())
                 .setNegativeButton("Fermer", null).create();
-        Runnable conseiller = () -> conseiller(noms);
+        Runnable conseiller = () -> {
+            attente = CONSEIL;
+            if (offertes.isEmpty()) remplir(noms, List.of());
+        };
         boite.setOnDismissListener(fenetre -> {
             recherche.close();
             boite.getListView().removeCallbacks(conseiller);
@@ -86,19 +91,12 @@ final class Tele {
         boite.getListView().postDelayed(conseiller, PATIENCE);
     }
 
-    /** La recherche continue : une télé qui arrive ensuite prend la place du conseil. */
-    private void conseiller(ArrayAdapter<String> noms) {
-        if (!offertes.isEmpty()) return;
-        noms.clear();
-        noms.add(CONSEIL);
-    }
-
     private void remplir(ArrayAdapter<String> noms, Collection<Teles.Tele> trouvees) {
         offertes.clear();
         offertes.addAll(trouvees);
         noms.clear();
         for (Teles.Tele tele : offertes) noms.add(tele.nom());
-        if (offertes.isEmpty()) noms.add(CHERCHE);
+        if (offertes.isEmpty()) noms.add(attente);
     }
 
     private void lancer(Teles.Tele tele) {
