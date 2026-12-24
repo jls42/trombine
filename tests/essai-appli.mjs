@@ -20,7 +20,7 @@ function ecouterCommeLAppli() {
     const [coin, code] = ['#invites', '#qr-invites'].map((nom) => document.querySelector(nom));
     globalThis.annonces.push(!coin.hidden && !code.hidden && code.width > 0);
   };
-  globalThis.appliTrombine = { changement };
+  globalThis.appliTrombine = { changement, enImages: () => true };
 }
 
 async function ouvrirDansLAppli() {
@@ -81,12 +81,31 @@ async function retirerDuMur(page) {
   assert.equal(await surLeMur.count(), nombre - 1);
 }
 
+/** L'appli prend son image 1,6 s après l'annonce : des photos qui s'installent l'une après l'autre y manqueraient. */
+async function verifierLesGrandesScenes(page) {
+  for (let i = 0; i < 28; i++) await soiree.envoyer({ corps }); // trente, avec les deux qui restent du mur d'avant
+  await page.reload(); // déjà là à l'ouverture : elles ne passent pas une par une comme des nouvelles
+  await page.waitForSelector('.scene.visible');
+  for (const [touche, scene, photos] of [
+    ['m', 'scene-mur', 20],
+    ['s', 'scene-sapin', 30],
+  ]) {
+    await page.keyboard.press(touche);
+    await page.waitForSelector(`#${scene}.visible`);
+    const opacites = await page.$$eval(`#${scene} [data-photo]`, (vues) =>
+      vues.map((vue) => getComputedStyle(vue).opacity),
+    );
+    assert.deepEqual(opacites, Array(photos).fill('1'), `${scene} : complet dès l'annonce`);
+    await parcours.capturer(page, `4-${scene}`);
+  }
+}
+
 /** Téléphone tenu droit : la page du QR code ne dépasse pas en largeur, et la barre ne cache pas son dernier bouton. */
 async function verifierDebout(page) {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.keyboard.press('q');
   await page.waitForSelector('#relier:not([hidden]) #carte-page:not([hidden])');
-  await parcours.capturer(page, '4-code-debout');
+  await parcours.capturer(page, '5-code-debout');
   const coupes = await page.evaluate(() =>
     [...document.querySelectorAll('#relier *')]
       .filter((element) => element.getBoundingClientRect().right > innerWidth)
@@ -95,6 +114,18 @@ async function verifierDebout(page) {
   assert.deepEqual(coupes, [], 'coupé à droite');
   await page.click('#fermer-qr'); // refusé si la barre le couvre
   await page.waitForSelector('#relier', { state: 'hidden' });
+}
+
+/** Le chiffre de minuit a sa taille définitive dès qu'il se voit : la télé ne verrait pas la suite. */
+async function verifierLaTailleDeMinuit(page) {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.evaluate(async () => (await import('/ecran/minuit.mjs')).essayerMinuit());
+  const taille = await page.waitForFunction(
+    () =>
+      document.querySelector('#scene-minuit.visible') &&
+      getComputedStyle(document.querySelector('#minuit-chiffre')).fontSize,
+  );
+  assert.equal(await taille.jsonValue(), '151.2px', '21 % de la hauteur, voir minuit.css');
 }
 
 try {
@@ -109,10 +140,12 @@ try {
   await parcours.capturer(page, '2-sans-invites');
   await finirLaSoiree(page);
   await retirerDuMur(page);
+  await verifierLesGrandesScenes(page);
   await verifierDebout(page);
+  await verifierLaTailleDeMinuit(page);
 } finally {
   await parcours.finir();
 }
 console.log(
-  'bon : le code des invités arrive à la télé, et s’en va, sans attendre une photo ; une photo retirée aussi ; tenu droit, rien n’est coupé',
+  'bon : le code des invités arrive à la télé, et s’en va, sans attendre une photo ; une photo retirée aussi ; le mur et le sapin y sont complets, et minuit à sa taille ; tenu droit, rien n’est coupé',
 );

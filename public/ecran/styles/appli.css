@@ -12,9 +12,11 @@
   display: none;
 }
 
-/* La télé ne reçoit que des images : personne n'y voit un fondu, et un téléphone très occupé le photographierait au milieu. */
-.appli.en-images {
-  --fondu: 0s;
+/* La télé ne reçoit que des images, prises 1,6 s après chaque changement : une photo du mur ou du sapin encore en route y manquerait.
+   Tout y est donc en place tout de suite ; personne n'y verrait le mouvement. */
+.appli.en-images * {
+  animation: none;
+  transition: none;
 }
 
 .appli .barre button {
