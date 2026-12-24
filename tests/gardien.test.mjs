@@ -17,7 +17,7 @@ import { Services } from '../lib/gardien/services.mjs';
 import { lecteurDeTunnel, recetteDuTunnel } from '../lib/gardien/tunnel.mjs';
 import { Voie } from '../lib/gardien/voie.mjs';
 import { environnement } from '../lib/lancement.mjs';
-import { ECRAN, attendreReponse, portLibre } from './aides.mjs';
+import { ECRAN, attendrePret, attendreReponse, jusqua, portLibre } from './aides.mjs';
 
 const lancer = promisify(execFile);
 const RACINE = path.join(import.meta.dirname, '..');
@@ -99,9 +99,11 @@ function ouvrirFausseVoie(lancements, recette = recetteDuTunnel({ outils: RACINE
   return { nouvelles, voie, combien: () => combien };
 }
 
+const aRenonce = (nouvelles) => nouvelles.at(-1)?.etat === 'echec';
+
 test('refusé une première fois, le tunnel réessaie, et le dit', async () => {
   const { nouvelles, voie } = ouvrirFausseVoie([REFUSE, OUVERT]);
-  await attendre(60);
+  await jusqua(() => nouvelles.length === 2);
   assert.deepEqual(nouvelles, [
     { etat: 'attente', raison: 'Limite' },
     { etat: 'ouverte', adresse: 'a-b.trycloudflare.com' },
@@ -111,14 +113,14 @@ test('refusé une première fois, le tunnel réessaie, et le dit', async () => {
 
 test('refusé à chaque fois, il finit par renoncer en disant pourquoi', async () => {
   const { nouvelles, combien } = ouvrirFausseVoie([REFUSE]);
-  await attendre(90);
+  await jusqua(() => aRenonce(nouvelles));
   assert.equal(combien(), 3);
   assert.deepEqual(nouvelles.at(-1), { etat: 'echec', raison: 'Limite' });
 });
 
 test('une voie qui ne dit plus rien ne fait pas attendre pour toujours', async () => {
   const { nouvelles, combien } = ouvrirFausseVoie([{}]);
-  await attendre(150);
+  await jusqua(() => aRenonce(nouvelles));
   assert.equal(combien(), 3);
   assert.deepEqual(
     nouvelles.map(({ etat }) => etat),
@@ -139,6 +141,7 @@ test('le Wi-Fi de ce PC : impossible, on n’insiste pas ; coupé en route, il s
   const recette = recetteDeLaBorne({ outils: RACINE, nom: 'Noel', cle: 'motdepasse' });
   if (!recette) return; // ce système n'en a pas
   const impossible = ouvrirFausseVoie([{ lignes: ['echec RadioNotAvailable'] }], recette);
+  await jusqua(() => aRenonce(impossible.nouvelles));
   await attendre(50);
   assert.equal(impossible.combien(), 1);
   assert.deepEqual(impossible.nouvelles, [{ etat: 'echec', raison: 'RadioNotAvailable' }]);
@@ -146,7 +149,7 @@ test('le Wi-Fi de ce PC : impossible, on n’insiste pas ; coupé en route, il s
   const ouverte = { lignes: ['ouverte 192.168.137.1'] };
   const coupee = { lignes: [...ouverte.lignes, 'echec Coupee'] };
   const { nouvelles, voie } = ouvrirFausseVoie([coupee, ouverte], recette);
-  await attendre(50);
+  await jusqua(() => nouvelles.length === 3);
   assert.deepEqual(
     nouvelles.map(({ etat }) => etat),
     ['ouverte', 'attente', 'ouverte'],
@@ -154,7 +157,7 @@ test('le Wi-Fi de ce PC : impossible, on n’insiste pas ; coupé en route, il s
   voie.arreter();
 
   const capricieuse = ouvrirFausseVoie([coupee], recette); // retombe chaque fois, à peine ouverte
-  await attendre(90);
+  await jusqua(() => aRenonce(capricieuse.nouvelles));
   assert.equal(capricieuse.combien(), 3);
   assert.deepEqual(capricieuse.nouvelles.at(-1), { etat: 'echec', raison: 'Coupee' });
 });
@@ -163,7 +166,8 @@ test('un outil absent se signale une fois, et une seule', async () => {
   const fins = [];
   const suites = { surLigne: () => {}, surFin: (fin) => fins.push(fin) };
   const commande = new Commande('outil-qui-n-existe-pas', [], suites);
-  await attendre(200);
+  await jusqua(() => fins.length);
+  await attendre(50);
   commande.arreter();
   assert.deepEqual(fins, ['ENOENT']);
 });
@@ -172,7 +176,7 @@ test('sans cloudflared sur ce PC, le tunnel renonce tout de suite', async () => 
   const nouvelles = [];
   const recette = { ...recetteDuTunnel({ outils: dossier, port: 1 }), env: { PATH: dossier } };
   const voie = new Voie(recette, (nouvelle) => nouvelles.push(nouvelle));
-  await attendre(400);
+  await jusqua(() => aRenonce(nouvelles));
   voie.arreter();
   assert.deepEqual(nouvelles, [{ etat: 'echec', raison: 'ENOENT' }]);
 });
@@ -235,8 +239,7 @@ test('icône cliquée deux fois au tout premier lancement : le code gardé est c
     const lances = [1, 2].map(() => lancerGardien(neuf, port));
     const [code] = await Promise.race(lances.map((gardien) => once(gardien, 'exit')));
     assert.equal(code, 3, 'celui de trop s’en va sans rien dire');
-    await attendreReponse(`http://localhost:${port}`);
-    await attendre(150);
+    await attendrePret(neuf);
     const { url } = await (await fetch(`http://localhost:${port}/api/ecran/adresse`)).json();
     const garde = JSON.parse(await fs.readFile(path.join(neuf, 'reglages.json'), 'utf8'));
     assert.ok(url.includes(garde.code));
@@ -272,9 +275,9 @@ test('au lancement, la voie choisie la dernière fois se rouvre toute seule', as
   const gardien = lancerGardien(soiree, port, { PATH: soiree });
   const fin = once(gardien, 'exit');
   try {
-    await attendreReponse(`http://localhost:${port}`);
-    await attendre(1000);
-    assert.match(await fs.readFile(path.join(soiree, 'journal.log'), 'utf8'), /borne : echec ENOENT/);
+    const lire = () => fs.readFile(path.join(soiree, 'journal.log'), 'utf8').catch(() => '');
+    await jusqua(async () => (await lire()).includes('borne : echec'));
+    assert.match(await lire(), /borne : echec ENOENT/);
   } finally {
     gardien.kill();
     await fin;
