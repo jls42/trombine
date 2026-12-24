@@ -76,7 +76,7 @@ const ESSAIS = {
     const page = await parcours.telephone();
     await parcours.photographier(page, photo);
     await parcours.voyager(page);
-    assert.match(await page.textContent('#aide-retouche'), /Mal découpé/);
+    assert.match(await page.textContent('#aide-retouche'), /Il manque quelque chose.*Touche «.Fond.»/);
     // Un lieu sombre : certains ressemblent trop à la salle pour les distinguer d'elle, pixel par pixel.
     await page.locator('#rangee-fonds .choix', { hasText: 'Aurore boréale' }).click();
     await page.waitForTimeout(1000);
