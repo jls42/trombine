@@ -60,7 +60,13 @@ async function passerParLesTroisVoies(page) {
   assert.equal(await contenu(page, '#qr-borne'), `WIFI:T:WPA;S:${nom};P:${cle};;`);
   assert.match(await contenu(page, '#qr'), /^http:\/\/192\.168\.137\.1:/);
   await verifierLaPlace(parcours, page, 'borne');
-  console.log('bon : trois voies, à toutes les tailles');
+  const reveillon = await parcours.ecran(undefined, ({ clock }) =>
+    clock.install({ time: new Date(2026, 11, 31, 19) }),
+  );
+  await reveillon.waitForSelector('#relier.deux-codes #rappel-fete:not([hidden])'); // une question de plus
+  await verifierLaPlace(parcours, reveillon, 'borne-le-31');
+  await reveillon.close();
+  console.log('bon : trois voies, à toutes les tailles, question du réveillon comprise');
 }
 
 async function echouer(page) {

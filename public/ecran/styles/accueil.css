@@ -50,7 +50,10 @@ body:has(#relier:not([hidden])) #neige {
 .carte figcaption:first-child {
   margin-bottom: 1vh;
 }
+/* Sa clé est tirée au hasard : ses lettres, parfois larges, ne doivent pas élargir la carte aux dépens des consignes. */
 .carte .acces {
+  width: 0;
+  min-width: 100%;
   margin-top: 1vh;
   font-size: 0.95em;
   user-select: text;
@@ -266,8 +269,14 @@ body:has(#relier:not([hidden])) #neige {
     padding: 0.4em 0.7em;
     font-size: 0.92em;
   }
+  .relier.deux-codes {
+    padding-inline: 2vw;
+  }
   .relier.deux-codes ol {
     font-size: 0.92em;
+  }
+  .deux-codes .carte figcaption:first-child {
+    font-size: 1em; /* un titre plus large que son code élargirait la carte */
   }
   #adresse {
     display: none;
@@ -276,14 +285,25 @@ body:has(#relier:not([hidden])) #neige {
     display: none;
   }
 }
-/* Deux codes, deux longues étapes, et une remarque en plus : l'adresse écrite lui laisse la place. Un projecteur en 720 lignes, où
-   les lettres peuvent être larges, n'a pas non plus la place du rappel. */
-.relier.deux-codes:has(#note-voie:not(:empty)) #adresse {
+/* Deux codes, deux longues étapes, et une remarque ou la question du réveillon en plus : l'adresse écrite leur laisse la place. Un
+   projecteur en 720 lignes, où les lettres peuvent être larges, n'a pas non plus la place du rappel. */
+.relier.deux-codes:has(#note-voie:not(:empty), #rappel-fete:not([hidden])) #adresse {
   display: none;
 }
 @media (max-height: 820px) {
   .relier.deux-codes:has(#note-voie:not(:empty)) #reserve-code {
     display: none;
+  }
+  /* Certains Linux ont des lettres si larges que la barre passe sur deux lignes : les blancs cèdent, pas le texte. */
+  .relier.deux-codes {
+    padding-top: 1.5vh;
+  }
+  .relier.deux-codes ol {
+    gap: 0.25em;
+    margin-block: 1vh;
+  }
+  .relier.deux-codes :is(.adresse, .reserve) {
+    margin-bottom: 0.4em;
   }
 }
 
