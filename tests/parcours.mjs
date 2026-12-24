@@ -58,7 +58,8 @@ export class Parcours {
     const page = await this.#page(nom, { ...appareil });
     await avant(page);
     await page.goto(adresse);
-    await page.waitForFunction(() => document.querySelector('#liaison').textContent === 'Relié au PC');
+    const relie = () => ['Relié au PC', 'Prêt'].includes(document.querySelector('#liaison').textContent); // « Prêt » : l'appli Android
+    await page.waitForFunction(relie);
     if (attendreThemes) await page.waitForSelector('#rangee-themes .choix', { state: 'attached' });
     return page;
   }

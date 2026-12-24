@@ -20,8 +20,11 @@ const WIFI = { longue: 'Es-tu sur le bon Wi-Fi\u00a0?', courte: 'Bon Wi-Fi\u00a0
 const INTERNET = { longue: 'Vérifie Internet, ici et sur le PC.', courte: 'Internet marche\u00a0?' };
 const PISTE = parInternet ? INTERNET : WIFI;
 
+/** L'appli Android est son propre PC, et se relance seule. Les autres téléphones, eux, la joignent par le Wi-Fi. */
+const porteLAppli = () => etat.pc.appli && location.hostname === 'localhost';
+
 export function direLaCoupure() {
-  if (etat.pc.appli) return `${MUET} Patiente un instant.`; // l'appli Android est son propre PC, et se relance seule
+  if (porteLAppli()) return `${MUET} Patiente un instant.`;
   if (etat.source) return `${MUET} ${PISTE.courte} ${FINIR}`;
   const [photos, retrait] = ['en-attente', 'retraits'].map((id) => !$(id).hidden);
   if (!photos && !retrait) return `${MUET} ${PISTE.longue} ${RESCANNER}`;

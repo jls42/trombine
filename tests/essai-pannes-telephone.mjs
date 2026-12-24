@@ -111,6 +111,24 @@ const ESSAIS = {
     assert.equal(await nombre(), 0);
   },
 
+  'l’appli Android se tait : le téléphone qui la porte patiente, les autres cherchent leur Wi-Fi':
+    async () => {
+      await soiree.arreter();
+      await Object.assign(soiree, { cle: 'celle que choisit l’appli' }).demarrer();
+      const [appli, autre] = [await parcours.telephone(), await parcours.telephone()];
+      await appli.goto(`http://localhost:${soiree.port}${new URL(appli.url()).pathname}`);
+      await appli.waitForSelector('#liaison:text-is("Prêt")');
+      await soiree.arreter();
+      for (const [page, conseil] of [
+        [appli, 'Pas de réponse. Patiente un instant.'],
+        [autre, 'Pas de réponse. Es-tu sur le bon Wi-Fi ? Au besoin, rescanne le code.'],
+      ]) {
+        await page.waitForSelector('#liaison.coupee', { timeout: 20_000 });
+        assert.equal((await page.textContent('#liaison')).replaceAll('\u00a0', ' '), conseil);
+      }
+      await soiree.demarrer();
+    },
+
   'invité exclu pendant une coupure, son retrait se fait quand même': async () => {
     await soiree.regler('invites', true);
     await soiree.regler('validation', false);
