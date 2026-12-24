@@ -40,6 +40,16 @@ test('sans Wi-Fi, ou avec deux, c’est la carte que le PC prend pour sortir', (
   assert.equal(ordre({ 'Wi-Fi': '10.0.0.4', 'Wi-Fi 2': '192.168.43.87' }, '192.168.43.87')[0], 'Wi-Fi 2');
 });
 
+test('un téléphone qui partage sa connexion donne l’adresse de son partage, jamais celle de l’opérateur', () => {
+  for (const partage of ['ap_br_wlan2', 'swlan0', 'wlan1', 'ap0', 'softap0'])
+    for (const operateur of ['rmnet1', 'rmnet_data2', 'v4-rmnet1', 'ccmni1', 'wwan0', 'Cellulaire'])
+      assert.deepEqual(
+        ordre({ [operateur]: '10.121.7.9', [partage]: '192.168.43.1' }, '10.121.7.9'),
+        [partage, operateur],
+        `${partage} devant ${operateur}`,
+      );
+});
+
 test('une carte virtuelle reste dernière, même si le PC sort par elle', () => {
   assert.deepEqual(ordre({ tailscale0: '100.64.0.3', Ethernet: '192.168.0.12' }, '100.64.0.3'), [
     'Ethernet',
