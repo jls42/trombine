@@ -14,6 +14,8 @@ import java.util.List;
 final class Tele {
     private static final String REGLAGE_DIFFUSER = "android.settings.CAST_SETTINGS";
     private static final String CHERCHE = "Je cherche les télés de ce Wi-Fi…";
+    private static final String CONSEIL = "Je cherche encore… La télé est-elle allumée, et sur le même Wi-Fi que ce téléphone ?";
+    private static final int PATIENCE = 12000; // une télé allumée se signale en quelques secondes
 
     private final Activity activite;
     private final Runnable diaporama;
@@ -62,6 +64,7 @@ final class Tele {
     }
 
     private void choisir() {
+        offertes.clear(); // celles de la dernière recherche ont pu changer d'adresse, ou rester dans une autre maison
         ArrayAdapter<String> noms = new ArrayAdapter<>(activite, android.R.layout.simple_list_item_1);
         noms.add(CHERCHE);
         Teles recherche = new Teles(activite, trouvees -> remplir(noms, trouvees));
@@ -74,8 +77,20 @@ final class Tele {
                 })
                 .setNeutralButton("Autre façon", (fenetre, choix) -> autrement())
                 .setNegativeButton("Fermer", null).create();
-        boite.setOnDismissListener(fenetre -> recherche.close());
+        Runnable conseiller = () -> conseiller(noms);
+        boite.setOnDismissListener(fenetre -> {
+            recherche.close();
+            boite.getListView().removeCallbacks(conseiller);
+        });
         boite.show();
+        boite.getListView().postDelayed(conseiller, PATIENCE);
+    }
+
+    /** La recherche continue : une télé qui arrive ensuite prend la place du conseil. */
+    private void conseiller(ArrayAdapter<String> noms) {
+        if (!offertes.isEmpty()) return;
+        noms.clear();
+        noms.add(CONSEIL);
     }
 
     private void remplir(ArrayAdapter<String> noms, Collection<Teles.Tele> trouvees) {
