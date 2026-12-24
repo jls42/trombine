@@ -30,6 +30,7 @@ const bleuSurLaPhoto = (page) =>
   });
 
 async function essayer(nom, appareil) {
+  await parcours.soiree.regler('style', 'tout'); // le lutin, et son bonnet bleu, sont des images dessinées
   const page = await parcours.telephone({ appareil });
   await parcours.photographier(page, photo);
   assert.match(await page.textContent('#aide-retouche'), /visages? trouvés?/);
