@@ -50,6 +50,18 @@ async function verifierLaPlace(page) {
   }
 }
 
+/** Le dossier des photos est caché dans l'appli : ni « Ouvrir le dossier », ni une affiche que personne ne retrouverait. */
+async function finirLaSoiree(page) {
+  await soiree.envoyer();
+  await page.waitForSelector('#scenes:not([hidden])');
+  await page.keyboard.press('e');
+  await page.waitForSelector('#fin[open]');
+  assert.match(await page.textContent('#fin-bilan'), /^Une photo/);
+  for (const inutile of ['#fin-garder', '#fin-affiche'])
+    assert.equal(await page.isVisible(inutile), false, inutile);
+  await parcours.capturer(page, '3-fin-de-soiree');
+}
+
 try {
   const page = await ouvrirDansLAppli();
   await basculer(page, true);
@@ -60,6 +72,7 @@ try {
   assert.equal((await annonces(page)).length, nombre, 'rien ne change : rien à annoncer');
   await basculer(page, false);
   await parcours.capturer(page, '2-sans-invites');
+  await finirLaSoiree(page);
 } finally {
   await parcours.finir();
 }
