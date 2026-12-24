@@ -26,6 +26,15 @@ const phrases = (page, duree) =>
     return [...dites];
   }, duree);
 
+/** Le programme s'arrête pendant l'envoi : la page attend, sa photo avec elle. */
+async function rester(page) {
+  await parcours.photographier(page, photo);
+  await soiree.arreter();
+  await page.click('#envoyer');
+  await page.waitForSelector('#reessayer:not([hidden])', { timeout: 60_000 });
+  await page.waitForSelector('#liaison.coupee');
+}
+
 const ESSAIS = {
   'retirée entre deux essais d’envoi, une photo ne revient pas, même si le PC redémarre': async () => {
     const page = await parcours.telephone();
@@ -158,6 +167,49 @@ const ESSAIS = {
     await attendreResultat(page);
     assert.equal(await nombre(), 1, 'la place revenue, elle est partie toute seule');
   },
+
+  'le PC change d’adresse : le téléphone dit de garder la photo avant de rescanner, car la nouvelle page ne l’a pas':
+    async () => {
+      const page = await parcours.telephone();
+      await rester(page);
+      assert.match(await page.textContent('#resultat'), /Garde cette page ouverte/);
+      assert.match(await page.textContent('#liaison'), /Garde tes photos avant de rescanner/);
+      assert.equal(await page.isVisible('#garder'), true);
+      await parcours.capturer(page, 'adresse-envoi');
+      await page.click('#retour');
+      assert.match(await page.textContent('#en-attente h2'), /garde cette page ouverte/);
+      assert.equal(await page.isVisible('#liste-en-attente a'), true, 'le bouton « Garder »');
+      await parcours.capturer(page, 'adresse-accueil');
+      const { port } = soiree;
+      soiree.port = undefined; // un autre port est un autre site pour le navigateur, comme une autre adresse
+      await soiree.demarrer();
+      const neuve = await page.context().newPage();
+      await neuve.goto((await soiree.application.liaison.adresse()).url);
+      await neuve.waitForTimeout(1500);
+      assert.equal(await neuve.isHidden('#en-attente'), true);
+      await soiree.arreter();
+      soiree.port = port;
+      await soiree.demarrer();
+      await page.waitForSelector('#liste-envoyees li', { timeout: 20_000 });
+      assert.equal(
+        await nombre(),
+        1,
+        'l’ancienne page, restée ouverte, l’envoie dès que son adresse revient',
+      );
+    },
+
+  'sans photo en attente, le téléphone propose de rescanner ; un invité, lui, garde sa page ouverte':
+    async () => {
+      await soiree.regler('invites', true);
+      const [principal, invite] = [await parcours.telephone(), await parcours.telephone({ invite: true })];
+      await rester(invite);
+      assert.match(await invite.textContent('#liaison'), /Garde cette page ouverte/);
+      assert.equal(await invite.isVisible('#garder'), false, 'il n’a pas ce bouton : ne pas en parler');
+      await parcours.capturer(invite, 'adresse-invite');
+      await principal.waitForSelector('#liaison.coupee', { timeout: 20_000 });
+      assert.match(await principal.textContent('#liaison'), /Au besoin, rescanne le code/);
+      await soiree.demarrer();
+    },
 
   'refusée pour de bon, une photo quitte la file, et le téléphone dit pourquoi': async () => {
     const page = await parcours.telephone();

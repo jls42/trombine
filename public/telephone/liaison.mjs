@@ -4,13 +4,20 @@ import { $ } from '../commun/dom.mjs';
 
 import { changer, prevenir } from './etat.mjs';
 import { demander, parInternet } from './pc.mjs';
+import { peutGarder } from './permissions.mjs';
 
 const INTERVALLE = 8000;
 const PERIME = "Ce lien n'est plus bon : scanne de nouveau le QR code.";
-const COUPE = parInternet
-  ? 'Pas de réponse. Vérifie Internet, ici et sur le PC.'
-  : // Un téléphone ne revient pas de lui-même sur un Wi-Fi sans Internet, comme celui que crée le PC.
-    'Pas de réponse. Es-tu toujours sur le bon Wi-Fi ? Au besoin, rescanne le code.';
+// Un téléphone ne revient pas de lui-même sur un Wi-Fi sans Internet, comme celui que crée le PC.
+const WIFI = 'Pas de réponse. Es-tu sur le bon Wi-Fi\u00a0?';
+
+/** Si le PC a changé d'adresse, la page du nouveau code est un autre site : les photos qui attendent dans celle-ci n'y sont pas. */
+function direLaCoupure() {
+  if (parInternet) return 'Pas de réponse. Vérifie Internet, ici et sur le PC.';
+  if ($('en-attente').hidden) return `${WIFI} Au besoin, rescanne le code.`;
+  if (peutGarder({ sansReponse: true })) return `${WIFI} Garde tes photos avant de rescanner.`;
+  return `${WIFI} Garde cette page ouverte.`;
+}
 
 function afficher(texte, coupee) {
   $('liaison').textContent = texte;
@@ -30,7 +37,7 @@ export async function verifierLiaison() {
     afficher(corps.perime ? PERIME : corps.erreur, true);
     prevenir(corps.perime ? 'lien-perime' : 'acces-ferme');
   } catch {
-    afficher(COUPE, true);
+    afficher(direLaCoupure(), true);
   }
 }
 
