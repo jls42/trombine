@@ -209,10 +209,10 @@ Windows; på Linux använder du tabellen för ikonerna och projektorn: resten ä
 
 - **Välj firande** direkt på startsidan med ett klick: jul eller **nyår**. Platserna, tillbehören, rubrikerna och den lilla hälsningen
   följer med. Till nyår finns nio världar och nästan sextio platser: Paris, Rio, ryggen på en val, en diskokväll, det glada
-  tjugotalet eller en solig strand. Med ananasglasögon, en partytuta, en panda som DJ, champagne och enstaka
+  tjugotalet eller en solig strand. Med ananasglasögon, en griffeltavla med nyårslöften runt halsen, en partytuta, en panda som DJ, champagne och enstaka
   öl. En kryssruta tar bort all alkohol.
 - **Nedräkningen till midnatt** på nyårsafton: den sista minuten i stora siffror, sedan en nyårshälsning och det nya
-  året. En knapp i inställningarna visar den i förväg.
+  året. En knapp i inställningarna visar den i förväg. Och står skärmen kvar på jul den 31:a föreslår den att byta.
 - **Byt plats**: tomtarnas verkstad, norrsken, en vägg av julklappar, en släde framför månen… Telefonen skiljer
   personerna från lokalens vägg och tar med dem dit. **Eller utan bakgrund**: hela fotot behålls, inklusive rullstolen och mössorna, när
   lokalen redan är dekorerad. Det kan väljas både före och efter fotograferingen.

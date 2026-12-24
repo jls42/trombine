@@ -209,10 +209,10 @@ Windows; pe Linux, folosește tabelul pentru pictograme și proiector: restul es
 
 - **Alege sărbătoarea** chiar de pe ecranul de întâmpinare, cu un clic: Crăciunul sau **Anul Nou**. Locurile, accesoriile, titlurile și scurtul mesaj se
   adaptează la ea. Pentru Anul Nou, nouă universuri și aproape șaizeci de locuri: Paris, Rio, spatele unei balene, o petrecere disco, anii
-  nebuni sau o plajă însorită. Cu ochelari în formă de ananas, o goarnă de petrecere, un panda DJ, șampanie și beri la
+  nebuni sau o plajă însorită. Cu ochelari în formă de ananas, o tăbliță cu rezoluții de Anul Nou la gât, o goarnă de petrecere, un panda DJ, șampanie și beri la
   bucată. O bifă elimină toate băuturile alcoolice.
 - **Numărătoarea inversă de la miezul nopții** de Anul Nou: ultimul minut cu cifre mari, apoi urări de an nou și anul
-  care începe. Un buton din setări o arată dinainte.
+  care începe. Un buton din setări o arată dinainte. Iar dacă pe 31 ecranul a rămas pe Crăciun, propune schimbarea.
 - **Schimbă locul**: atelierul spiridușilor, auroră boreală, perete de cadouri, sanie în fața lunii… Telefonul decupează
   oamenii din fața peretelui sălii și îi duce acolo. **Sau fără fundal**: fotografia rămâne întreagă, cu tot cu scaunul rulant, și cu căciulile sale, când
   sala este deja decorată. Poți alege atât înainte, cât și după fotografie.

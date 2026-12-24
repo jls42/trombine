@@ -209,10 +209,10 @@ Windows; w Linux skorzystaj z tabeli, aby znaleźć ikony i ustawić projektor: 
 
 - **Wybierz okazję** już na ekranie powitalnym, jednym kliknięciem: Boże Narodzenie lub **Nowy Rok**. Dostosują się do niej miejsca, akcesoria, tytuły i krótki
   napis. Na Nowy Rok jest dziewięć światów i blisko sześćdziesiąt miejsc: Paryż, Rio, grzbiet wieloryba, impreza disco, szalone lata
-  dwudzieste lub słoneczna plaża. Do tego ananasowe okulary, imprezowa trąbka, panda DJ, szampan i pojedyncze
+  dwudzieste lub słoneczna plaża. Do tego ananasowe okulary, tabliczka z noworocznymi postanowieniami na szyi, imprezowa trąbka, panda DJ, szampan i pojedyncze
   piwa. Jedno pole wyboru usuwa cały alkohol.
 - **Odliczanie do północy** w sylwestra: ostatnia minuta wielkimi cyframi, potem życzenia noworoczne i rok, który się
-  zaczyna. Przycisk w ustawieniach pokazuje je zawczasu.
+  zaczyna. Przycisk w ustawieniach pokazuje je zawczasu. A jeśli 31 grudnia ekran nadal pokazuje Boże Narodzenie, sam proponuje zmianę.
 - **Zmień miejsce**: warsztat elfów, zorza polarna, ściana prezentów, sanie na tle księżyca… Telefon wycina
   ludzi z tła sali i przenosi ich w wybrane miejsce. **Albo bez tła**: zdjęcie pozostaje w całości, razem z wózkiem inwalidzkim i dodanymi czapkami, gdy
   sala jest już udekorowana. Możesz to wybrać zarówno przed zrobieniem zdjęcia, jak i po nim.

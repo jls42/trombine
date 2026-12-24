@@ -209,10 +209,10 @@ Windows; en Linux, consulta la tabla para los iconos y el proyector: lo demás e
 
 - **Elegir la fiesta** desde la pantalla de inicio, con un clic: Navidad o **Año Nuevo**. Los lugares, los accesorios, los títulos y el mensaje
   se adaptan a ella. Para Año Nuevo, nueve universos y casi sesenta lugares: París, Río, el lomo de una ballena, una fiesta disco, los locos
-  años veinte o una playa al sol. Con gafas de piña, un matasuegras, un panda DJ, champán y cervezas
+  años veinte o una playa al sol. Con gafas de piña, una pizarra de buenos propósitos colgada del cuello, un matasuegras, un panda DJ, champán y cervezas
   individuales. Una casilla elimina todo el alcohol.
 - **La cuenta atrás de medianoche** en Año Nuevo: el último minuto en grande, luego un deseo de feliz año y el año que
-  empieza. Un botón de los ajustes la muestra con antelación.
+  empieza. Un botón de los ajustes la muestra con antelación. Y si el 31 la pantalla sigue en Navidad, propone cambiar de fiesta.
 - **Cambiar de lugar**: taller de elfos, aurora boreal, muro de regalos, trineo ante la luna… El teléfono separa a las
   personas de la pared de la sala y las lleva allí. **O sin fondo**: la foto se mantiene entera, silla de ruedas incluida, con sus gorros, cuando la
   sala ya está decorada. Se puede elegir tanto antes como después de la foto.
