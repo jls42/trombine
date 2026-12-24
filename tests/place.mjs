@@ -17,10 +17,12 @@ export async function verifierLaPlace(parcours, page, vue) {
     const place = await page.evaluate(() => {
       const visibles = (choix) => [...document.querySelectorAll(choix)].filter((e) => e.checkVisibility());
       const bas = Math.max(
-        ...visibles('.relier .carte, .sans-code, #fermer-qr').map((e) => e.getBoundingClientRect().bottom),
+        ...visibles('.relier .carte, .sans-code, .relier button, .relier label').map(
+          (e) => e.getBoundingClientRect().bottom,
+        ),
       );
       return {
-        libre: document.querySelector('#legende').getBoundingClientRect().top - bas,
+        libre: innerHeight - document.querySelector('#barre').offsetHeight - bas, // elle sort dès que la souris bouge, et dépasse la légende
         codes: visibles('.relier canvas').map((e) => e.getBoundingClientRect().width / innerHeight),
         dedans: visibles('.relier *')
           .map((e) => e.getBoundingClientRect())
