@@ -214,7 +214,7 @@ Windows; su Linux, usa la tabella per le icone e il proiettore: il resto è ugua
 - **Il conto alla rovescia di mezzanotte** a Capodanno: l'ultimo minuto a grandi cifre, poi gli auguri di buon anno e
   l'anno che comincia. Un pulsante nelle impostazioni lo mostra in anticipo.
 - **Cambiare luogo**: laboratorio degli elfi, aurora boreale, parete di regali, slitta davanti alla luna… Il telefono separa le
-  persone dalla parete della sala, poltrona compresa, e le porta lì. **Oppure senza sfondo**: la foto rimane intera, con i suoi berretti, quando la
+  persone dalla parete della sala e le porta lì. **Oppure senza sfondo**: la foto rimane intera, sedia a rotelle compresa, con i suoi berretti, quando la
   sala è già decorata. Si può scegliere sia prima sia dopo la foto.
 - **Indossare un berretto, corna di renna o una corona** e invitare elfi, renne o una volpe. Tutto si sposta con un
   dito, si rimpicciolisce e si ingrandisce. Un accessorio può essere applicato a tutti o a una sola persona, e un berretto si può indossare con una sciarpa.

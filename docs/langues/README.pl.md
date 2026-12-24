@@ -214,7 +214,7 @@ Windows; w Linux skorzystaj z tabeli, aby znaleźć ikony i ustawić projektor: 
 - **Odliczanie do północy** w sylwestra: ostatnia minuta wielkimi cyframi, potem życzenia noworoczne i rok, który się
   zaczyna. Przycisk w ustawieniach pokazuje je zawczasu.
 - **Zmień miejsce**: warsztat elfów, zorza polarna, ściana prezentów, sanie na tle księżyca… Telefon wycina
-  ludzi z tła sali, razem z fotelem, i przenosi ich w wybrane miejsce. **Albo bez tła**: zdjęcie pozostaje w całości, z dodanymi czapkami, gdy
+  ludzi z tła sali i przenosi ich w wybrane miejsce. **Albo bez tła**: zdjęcie pozostaje w całości, razem z wózkiem inwalidzkim i dodanymi czapkami, gdy
   sala jest już udekorowana. Możesz to wybrać zarówno przed zrobieniem zdjęcia, jak i po nim.
 - **Załóż czapkę, poroże renifera lub wianek** i zaproś elfy, renifery albo lisa. Wszystko można przesuwać
   palcem, pomniejszać i powiększać. Akcesorium można dodać wszystkim lub jednej osobie, a czapkę można nosić razem z szalikiem.

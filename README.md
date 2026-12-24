@@ -213,7 +213,7 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
 - **Le compte à rebours de minuit**, au jour de l'an : la dernière minute en grand, puis « Bonne année » et l'année qui
   commence. Un bouton des réglages le montre d'avance.
 - **Changer de lieu** : atelier des lutins, aurore boréale, mur de cadeaux, traîneau devant la lune… Le téléphone détache les
-  gens du mur de la salle, fauteuil compris, et les y emmène. **Ou sans fond** : la photo reste entière, avec ses bonnets, quand la
+  gens du mur de la salle et les y emmène. **Ou sans fond** : la photo reste entière, fauteuil roulant compris, avec ses bonnets, quand la
   salle est déjà décorée. Cela se choisit avant la photo comme après.
 - **Porter un bonnet, des bois de renne ou une couronne**, et inviter des lutins, des rennes ou un renard. Tout se déplace au
   doigt, se réduit et s'agrandit. Un accessoire peut aller à tout le monde, ou à une seule personne, et un bonnet se porte avec une écharpe.

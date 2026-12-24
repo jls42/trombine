@@ -214,7 +214,7 @@ Windows; pe Linux, folosește tabelul pentru pictograme și proiector: restul es
 - **Numărătoarea inversă de la miezul nopții** de Anul Nou: ultimul minut cu cifre mari, apoi urări de an nou și anul
   care începe. Un buton din setări o arată dinainte.
 - **Schimbă locul**: atelierul spiridușilor, auroră boreală, perete de cadouri, sanie în fața lunii… Telefonul decupează
-  oamenii din fața peretelui sălii, cu tot cu fotoliu, și îi duce acolo. **Sau fără fundal**: fotografia rămâne întreagă, cu căciulile sale, când
+  oamenii din fața peretelui sălii și îi duce acolo. **Sau fără fundal**: fotografia rămâne întreagă, cu tot cu scaunul rulant și căciuli, când
   sala este deja decorată. Poți alege atât înainte, cât și după fotografie.
 - **Poartă o căciulă, coarne de ren sau o coroniță** și invită spiriduși, reni sau o vulpe. Totul poate fi mutat cu
   degetul, micșorat și mărit. Un accesoriu poate fi aplicat tuturor sau unei singure persoane, iar o căciulă poate fi purtată cu un fular.

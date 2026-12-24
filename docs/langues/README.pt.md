@@ -214,7 +214,7 @@ Windows; no Linux, usa a tabela para os ícones e o projetor: o resto é igual.
 - **A contagem decrescente da meia-noite** no Ano Novo: o último minuto em grande, depois votos de bom ano e o ano que
   começa. Um botão nas definições mostra-a com antecedência.
 - **Mudar de lugar**: oficina dos duendes, aurora boreal, parede de presentes, trenó diante da lua… O telemóvel separa as
-  pessoas da parede da sala, incluindo a poltrona, e leva-as para lá. **Ou sem fundo**: a fotografia fica inteira, com os seus gorros, quando a
+  pessoas da parede da sala e leva-as para lá. **Ou sem fundo**: a fotografia fica inteira, incluindo a cadeira de rodas, com os seus gorros, quando a
   sala já está decorada. Pode escolher-se antes ou depois da fotografia.
 - **Usar um gorro, hastes de rena ou uma coroa** e convidar duendes, renas ou uma raposa. Tudo se move com um
   dedo, se reduz e se aumenta. Um acessório pode ser aplicado a todos ou a uma só pessoa, e um gorro pode usar-se com um cachecol.

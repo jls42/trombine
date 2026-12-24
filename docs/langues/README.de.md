@@ -214,7 +214,7 @@ Windows geschrieben; unter Linux hilft dir die Tabelle bei den Symbolen und beim
 - **Der Countdown um Mitternacht** zum Jahreswechsel: die letzte Minute in großen Ziffern, dann ein Neujahrsgruß und das
   neue Jahr. Ein Knopf in den Einstellungen zeigt ihn vorab.
 - **Den Ort wechseln**: Wichtelwerkstatt, Polarlichter, Geschenkwand, Schlitten vor dem Mond … Das Handy löst die
-  Leute von der Saalwand, mitsamt Sessel, und versetzt sie dorthin. **Oder ohne Hintergrund**: Das Foto bleibt vollständig, mit den Mützen, wenn der
+  Leute von der Saalwand und versetzt sie dorthin. **Oder ohne Hintergrund**: Das Foto bleibt vollständig, mitsamt Rollstuhl und Mützen, wenn der
   Saal bereits geschmückt ist. Das lässt sich sowohl vor als auch nach dem Fotografieren auswählen.
 - **Eine Mütze, ein Rentiergeweih oder einen Kranz tragen** und Wichtel, Rentiere oder einen Fuchs einladen. Alles lässt sich mit dem
   Finger verschieben, verkleinern und vergrößern. Ein Accessoire kann allen oder nur einer Person zugewiesen werden, und eine Mütze lässt sich mit einem Schal kombinieren.

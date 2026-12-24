@@ -214,7 +214,7 @@ Windows; på Linux använder du tabellen för ikonerna och projektorn: resten ä
 - **Nedräkningen till midnatt** på nyårsafton: den sista minuten i stora siffror, sedan en nyårshälsning och det nya
   året. En knapp i inställningarna visar den i förväg.
 - **Byt plats**: tomtarnas verkstad, norrsken, en vägg av julklappar, en släde framför månen… Telefonen skiljer
-  personerna från lokalens vägg, inklusive fåtöljen, och tar med dem dit. **Eller utan bakgrund**: hela fotot behålls, med mössorna, när
+  personerna från lokalens vägg och tar med dem dit. **Eller utan bakgrund**: hela fotot behålls, inklusive rullstolen och mössorna, när
   lokalen redan är dekorerad. Det kan väljas både före och efter fotograferingen.
 - **Bär en mössa, renhorn eller en krans**, och bjud in tomtenissar, renar eller en räv. Allt kan flyttas med
   fingret, förminskas och förstoras. Ett tillbehör kan användas av alla eller av en enda person, och en mössa kan bäras med en halsduk.
