@@ -52,11 +52,16 @@ export class Boucle {
 
   #image() {
     const { videoWidth, videoHeight } = this.#video;
-    const changee = this.#scene?.couchee !== videoWidth > videoHeight || this.#scene.images !== etat.images;
-    if (changee) this.#recommencer();
+    if (this.#scene?.couchee !== videoWidth > videoHeight || this.#autreDecor()) this.#recommencer();
     copierImage(this.#video, this.#scene.toile, { miroir: !this.#arriere });
     if (this.detecteur && performance.now() >= this.#prochaine) this.#suivre();
     dessinerScene(this.#scene, this.poses);
+  }
+
+  /** Un autre thème, ou une image du même, perdue en route, qui vient d'arriver. */
+  #autreDecor() {
+    const { images, combien } = this.#scene;
+    return images !== etat.images || combien !== etat.images.size;
   }
 
   #recommencer() {

@@ -72,6 +72,7 @@ async function retirerLaPhoto(page) {
   await page.waitForTimeout(900);
   await page.click('#retirer');
   await attendreResultat(page, 'Photo effacée.');
+  assert.equal(await page.isVisible('#vignette'), false, 'ni cadre vide, ni icône d’image cassée à sa place');
   assert.equal(await nombre(), 0);
 }
 

@@ -33,6 +33,7 @@ export function preparerScene({ videoWidth, videoHeight }) {
     petite,
     couchee: videoWidth > videoHeight,
     images: etat.images,
+    combien: etat.images.size,
     derriere: dessinerUneFois('derriere', toile),
     devant: dessinerUneFois('devant', toile),
   };

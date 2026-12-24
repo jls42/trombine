@@ -41,7 +41,7 @@ const ESSAIS = [
   ['essai-minuit', groupe, dans('minuit')],
   ['essai-rappel', dans('rappel')],
   ['essai-affiche', photos, dans('affiche')],
-  ['essai-appli', dans('appli')],
+  ['essai-appli', groupe, dans('appli')],
   ['essai-appli-minuit', dans('appli-minuit')],
   ['essai-memoire', photos, dans('memoire')],
   ['essai-accueil', dans('accueil')],

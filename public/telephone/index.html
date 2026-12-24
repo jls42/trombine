@@ -38,6 +38,13 @@
 
     <main id="accueil" class="vue accueil">
       <h1 id="titre-accueil">Photo de Noël</h1>
+      <aside id="rappel-fete" class="importante rappel" aria-label="Changer de fête" hidden>
+        <p id="question-fete"></p>
+        <div class="actions duo">
+          <button type="button" id="garder-la-fete" class="bouton secondaire">Non</button>
+          <button type="button" id="changer-de-fete" class="bouton principal">Oui</button>
+        </div>
+      </aside>
       <p class="aide" id="aide-accueil">Prends la photo, les accessoires se posent tout seuls.</p>
       <fieldset id="choix-du-fond" class="bascule" aria-label="Derrière les gens">
         <button type="button" id="avec-fond" aria-pressed="true">Avec un fond</button>

@@ -21,7 +21,7 @@ const INTERNET = { longue: 'Vérifie Internet, ici et sur le PC.', courte: 'Inte
 const PISTE = parInternet ? INTERNET : WIFI;
 
 /** L'appli Android est son propre PC, et se relance seule. Les autres téléphones, eux, la joignent par le Wi-Fi. */
-const porteLAppli = () => etat.pc.appli && location.hostname === 'localhost';
+export const porteLAppli = () => etat.pc.appli && location.hostname === 'localhost';
 
 export function direLaCoupure() {
   if (porteLAppli()) return `${MUET} Patiente un instant.`;

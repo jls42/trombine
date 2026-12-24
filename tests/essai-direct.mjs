@@ -27,6 +27,44 @@ const { soiree } = parcours;
 
 const securise = await ouvrirPageSecurisee(parcours);
 
+let perdues = true; // les images de ce thème, tant que le Wi-Fi les perd
+
+async function preparer(page) {
+  await preparerCamera(page, parcours);
+  await page.route('**/themes/vrai-sapin/*.webp', (route) => (perdues ? route.abort() : route.continue()));
+}
+
+/** Les deux coins du haut : la guirlande y passe, loin des visages et de leurs bonnets. */
+const coins = (page) =>
+  page.evaluate(() => {
+    const toile = document.querySelector('#toile-direct');
+    const { width, height } = toile;
+    const [large, haut] = [Math.round(width / 5), Math.round(height / 10)];
+    const morceau = Object.assign(document.createElement('canvas'), { width: large * 2, height: haut });
+    const ctx = morceau.getContext('2d');
+    ctx.drawImage(toile, 0, 0, large, haut, 0, 0, large, haut);
+    ctx.drawImage(toile, width - large, 0, large, haut, large, 0, large, haut);
+    return morceau.toDataURL();
+  });
+
+/** Le décor n'est dessiné qu'une fois : une image perdue en route doit quand même y prendre place à son retour. */
+async function retrouverLeDecor(page) {
+  await page.evaluate(async () => {
+    const { etat } = await import('/telephone/etat.mjs');
+    const { changerTheme } = await import('/telephone/themes.mjs');
+    await changerTheme(etat.themes.find(({ id }) => id === 'vrai-sapin'));
+  });
+  await page.waitForTimeout(1000);
+  const sans = await coins(page);
+  await page.waitForTimeout(1500);
+  assert.ok((await coins(page)) === sans, 'rien ne bouge dans les coins : la comparaison a un sens');
+  await parcours.capturer(page, 'direct-sans-decor');
+  perdues = false;
+  for (let i = 0; i < 50 && (await coins(page)) === sans; i++) await page.waitForTimeout(500);
+  await parcours.capturer(page, 'direct-decor-revenu');
+  assert.ok((await coins(page)) !== sans, 'la guirlande est revenue, mais pas dans le décor');
+}
+
 async function photographier(page) {
   await page.dblclick('#declencher'); // un doigt nerveux : la photo ne doit pas partir toute seule
   await page.waitForSelector('#retouche:not([hidden])');
@@ -102,11 +140,12 @@ async function bousculerLaCamera(page) {
 }
 
 try {
-  const page = await parcours.telephone({ avant: (nouvelle) => preparerCamera(nouvelle, parcours) });
+  const page = await parcours.telephone({ avant: preparer });
   await passerAvertissement(page);
   await page.waitForTimeout(5000);
   await parcours.capturer(page, 'direct');
   console.log('images par seconde :', await cadence(page));
+  await retrouverLeDecor(page);
   await photographier(page);
   await prendreUnSelfie(page);
   await compterJusquATrois(page);
@@ -121,5 +160,5 @@ try {
   await parcours.finir();
 }
 console.log(
-  'bon : double appui, selfie, minuteur, retournement, fermeture, « Retour » et reprise de la photo',
+  'bon : décor retrouvé, double appui, selfie, minuteur, retournement, fermeture, « Retour » et reprise de la photo',
 );

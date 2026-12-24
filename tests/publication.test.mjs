@@ -5,6 +5,7 @@ import { test } from 'node:test';
 
 import { attendreLaPublication } from '../lib/gardien/publication.mjs';
 import { pourquoi } from '../lib/voies/raisons.mjs';
+import { jusqua } from './aides.mjs';
 
 const adresse = 'a-b.trycloudflare.com';
 const OUVERTE = { etat: 'ouverte', adresse };
@@ -29,6 +30,7 @@ function guet(reponses, enMarche = () => true) {
 test('déjà publiée, l’adresse est annoncée sans un mot de plus', async () => {
   const { suivre, dites } = guet([true]);
   suivre(OUVERTE);
+  await jusqua(() => dites.length);
   await souffler();
   assert.deepEqual(dites, [OUVERTE]);
 });
@@ -36,7 +38,7 @@ test('déjà publiée, l’adresse est annoncée sans un mot de plus', async () 
 test('pas encore publiée : on le dit une seule fois, puis elle s’annonce toute seule', async () => {
   const { suivre, dites } = guet([false, false, false, true]);
   suivre(OUVERTE);
-  await souffler();
+  await jusqua(() => dites.length === 2);
   assert.deepEqual(dites, [ATTENTE, OUVERTE]);
   assert.match(pourquoi('internet', 'Publication', { encore: true }), /code s’affichera tout seul/);
 });
@@ -45,10 +47,10 @@ test('une coupure pendant l’attente passe devant, et le retour à la même adr
   const COUPEE = { etat: 'coupee', adresse };
   const { suivre, dites, questions } = guet([false, true]);
   suivre(OUVERTE);
-  await souffler();
+  await jusqua(() => dites.length === 2);
   suivre(COUPEE);
   suivre(OUVERTE);
-  await souffler();
+  await jusqua(() => dites.length === 4);
   assert.deepEqual(dites, [ATTENTE, OUVERTE, COUPEE, OUVERTE]);
   assert.equal(questions.length, 2);
 });

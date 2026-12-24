@@ -30,7 +30,7 @@ function ecrire({ avant, grand, final, annee }) {
   $('minuit-avant').textContent = avant;
   $('minuit-chiffre').textContent = grand;
   $('minuit-chiffre').classList.toggle('final', Boolean(final));
-  if (!immobile.matches)
+  if (!immobile.matches && !parImages)
     $('minuit-chiffre').animate({ opacity: [0.7, 1], transform: ['scale(1.04)', 'scale(1)'] }, BATTEMENT);
 }
 

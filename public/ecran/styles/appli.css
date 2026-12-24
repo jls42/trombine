@@ -12,6 +12,13 @@
   display: none;
 }
 
+/* La télé ne reçoit que des images, prises 1,6 s après chaque changement : une photo du mur ou du sapin encore en route y manquerait.
+   Tout y est donc en place tout de suite ; personne n'y verrait le mouvement. */
+.appli.en-images * {
+  animation: none;
+  transition: none;
+}
+
 .appli .barre button {
   padding: 0.7em 0.9em;
 }

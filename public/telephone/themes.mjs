@@ -33,6 +33,9 @@ async function chargerLaListe() {
   retirerLeReste();
 }
 
+/** Combien d'images a ce qui est porté : le thème, et les tenues prises dans d'autres. */
+const dejaLa = () => [etat, ...etat.ailleurs.values()].reduce((total, { images }) => total + images.size, 0);
+
 /** Charge les thèmes, et reprend où il en était chaque fois que le PC répond, si le Wi-Fi a coupé. */
 export function brancherThemes() {
   let enCours = false;
@@ -41,7 +44,9 @@ export function brancherThemes() {
     enCours = true;
     try {
       if (etat.themes.length === 0) await chargerLaListe();
+      const avant = dejaLa();
       await prendreDeLAvance();
+      if (dejaLa() !== avant) changer({}, 'scene'); // une image perdue en route est revenue : elle se voit aussitôt
     } catch (error) {
       signaler(`thèmes non chargés : ${error}`);
     } finally {

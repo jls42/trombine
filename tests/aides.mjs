@@ -30,6 +30,13 @@ export const nouvelleCle = () => crypto.randomBytes(12).toString('hex');
 /** Sous 32 000 : plus haut, Linux prête ces numéros aux connexions ordinaires, et l'un d'eux serait parfois pris. */
 export const portLibre = () => 20_000 + crypto.randomInt(12_000);
 
+/** Attend que ce soit vrai, trente secondes au plus, sans se plaindre : la vérification qui suit dira ce qui manque. */
+export async function jusqua(vrai) {
+  for (const fin = Date.now() + 30_000; !(await vrai()) && Date.now() < fin;) {
+    await new Promise((ok) => setTimeout(ok, 5));
+  }
+}
+
 /** Regarde dix fois par seconde, dix secondes au plus. */
 async function attendreQue(condition, sinon) {
   for (let essai = 0; essai < 100; essai++) {
