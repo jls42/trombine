@@ -2,6 +2,7 @@
 
 import { recolorer } from './teinte.mjs';
 
+const listes = new Map(); // identifiant de thème -> ses images déjà là, par leur nom
 const chargements = new Map(); // identifiant de thème -> promesse de ses images
 const complets = new Set(); // identifiants des thèmes dont toutes les images sont là
 
@@ -14,16 +15,20 @@ async function chargerImage(id, [cle, description]) {
   return [cle, { ...description, image: teinte ? recolorer(image, teinte) : image }];
 }
 
+/** Une image perdue en route ne prive pas des autres. Redemandée, elle rejoint la même liste : ce qui est porté la reçoit. */
 async function charger({ id, images }, signaler) {
-  const resultats = await Promise.allSettled(Object.entries(images).map((image) => chargerImage(id, image)));
+  const liste = listes.get(id) ?? new Map();
+  listes.set(id, liste);
+  const absentes = Object.entries(images).filter(([cle]) => !liste.has(cle));
+  const resultats = await Promise.allSettled(absentes.map((image) => chargerImage(id, image)));
+  for (const { value } of resultats) if (value) liste.set(...value);
   const manquantes = resultats.filter(({ status }) => status === 'rejected').length;
   if (manquantes === 0) complets.add(id);
   else {
-    // Elle ne prive pas des autres, et on réessaiera la prochaine fois que ce thème sera demandé.
     signaler(`thème « ${id} » : ${manquantes} image(s) non chargée(s)`);
-    chargements.delete(id);
+    chargements.delete(id); // on réessaiera la prochaine fois que ce thème sera demandé
   }
-  return new Map(resultats.filter(({ value }) => value).map(({ value }) => value));
+  return liste;
 }
 
 /** @returns {Promise<Map<string, object>>} chaque image du thème, par son nom */

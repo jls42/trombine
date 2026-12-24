@@ -35,6 +35,25 @@ async function rester(page) {
   await page.waitForSelector('#liaison.coupee');
 }
 
+/** Porte quelque chose de ce thème pendant que ses images se perdent. Le Wi-Fi revenu, la photo se complète sans qu'on y touche. */
+async function completerSeule(nom, porter) {
+  let perdues = true;
+  const avant = (page) =>
+    page.route('**/themes/vrai-bonhomme/*.webp', (route) => (perdues ? route.abort() : route.continue()));
+  const page = await parcours.telephone({ avant });
+  await parcours.photographier(page, photo);
+  await parcours.voyager(page);
+  await page.evaluate(porter, 'vrai-bonhomme');
+  await page.waitForTimeout(1000);
+  const dessin = () => page.evaluate(() => document.querySelector('#toile').toDataURL());
+  const incomplet = await dessin();
+  await parcours.capturer(page, `${nom}-sans`);
+  perdues = false;
+  for (let i = 0; i < 50 && (await dessin()) === incomplet; i++) await page.waitForTimeout(500);
+  await parcours.capturer(page, `${nom}-avec`);
+  assert.ok((await dessin()) !== incomplet, 'les images sont revenues, mais pas sur la photo');
+}
+
 const ESSAIS = {
   'retirée entre deux essais d’envoi, une photo ne revient pas, même si le PC redémarre': async () => {
     const page = await parcours.telephone();
@@ -281,6 +300,19 @@ const ESSAIS = {
     await page.goBack();
     assert.doesNotMatch(await page.textContent('#aide-accueil'), /incomplète/, 'un message lu ne reste pas');
   },
+
+  'les images du thème porté se perdent en route : elles reviennent sur la photo': () =>
+    completerSeule('theme', async (id) => {
+      const { etat } = await import('/telephone/etat.mjs');
+      const { changerTheme } = await import('/telephone/themes.mjs');
+      await changerTheme(etat.themes.find((theme) => theme.id === id));
+    }),
+
+  'les images d’une tenue prise dans un autre thème aussi': () =>
+    completerSeule('tenue', async (id) => {
+      const { porter } = await import('/telephone/habillage.mjs');
+      await porter(`${id}/haut-de-forme`);
+    }),
 };
 
 await jouer(ESSAIS, mot, async (essai) => {
