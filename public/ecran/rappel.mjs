@@ -15,10 +15,11 @@ const INTERVALLE = 10_000; // le programme est peut-être ouvert depuis la veill
 /** À l'accueil, sous le choix de la fête : ailleurs, il cacherait le QR code. */
 const ranger = (vue) => $(vue === 'relier' ? 'rapides' : 'messages').append($('rappel-fete'));
 
-async function passerA(fete) {
+/** « regler » ne lance jamais d'erreur : ce qui a coincé lui revient en texte, et se lit à l'écran. */
+const passerA = async (fete) => {
   const souci = await regler('fete', fete);
   if (souci) annoncer(souci);
-}
+};
 
 export function brancherRappel() {
   if (etat.tele || surUneTele()) return;
