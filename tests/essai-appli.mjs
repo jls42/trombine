@@ -1,13 +1,15 @@
 // Dans l'appli Android, une télé ne reçoit que des images. La page annonce donc chaque changement, même quand aucune photo ne
 // défile encore : sinon le code des invités n'arriverait jamais à la télé. Le compte à rebours : essai-appli-minuit.mjs.
 //
-//   node tests/essai-appli.mjs <dossier de sortie>
+//   node tests/essai-appli.mjs <photo.jpg> <dossier de sortie>
 
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
 
 import { Parcours } from './parcours.mjs';
 
-const [sortie] = process.argv.slice(2);
+const [photo, sortie] = process.argv.slice(2);
+const corps = await fs.readFile(photo);
 const parcours = await Parcours.ouvrir({ sortie });
 const { soiree } = parcours;
 
@@ -62,6 +64,23 @@ async function finirLaSoiree(page) {
   await parcours.capturer(page, '3-fin-de-soiree');
 }
 
+/** Retirée du mur, une photo quitte aussi la télé : sans annonce, l'ancienne image y resterait jusqu'à la scène suivante. */
+async function retirerDuMur(page) {
+  await page.keyboard.press('Escape');
+  for (let i = 0; i < 3; i++) await soiree.envoyer({ corps });
+  await parcours.attendre(page, async () => (await import('/ecran/etat.mjs')).etat.photos.size === 4);
+  await parcours.attendre(page, async () => !(await import('/ecran/regie.mjs')).regie.programme.nouvelles);
+  await page.keyboard.press('m');
+  await page.waitForSelector('#scene-mur.visible');
+  await page.waitForTimeout(1500);
+  const avant = (await annonces(page)).length;
+  const surLeMur = page.locator('#scene-mur.visible [data-photo]');
+  const nombre = await surLeMur.count();
+  await soiree.application.album.retirer(await surLeMur.first().getAttribute('data-photo'));
+  await page.waitForFunction((annoncees) => globalThis.annonces.length > annoncees, avant, { timeout: 5000 });
+  assert.equal(await surLeMur.count(), nombre - 1);
+}
+
 try {
   const page = await ouvrirDansLAppli();
   await basculer(page, true);
@@ -73,7 +92,10 @@ try {
   await basculer(page, false);
   await parcours.capturer(page, '2-sans-invites');
   await finirLaSoiree(page);
+  await retirerDuMur(page);
 } finally {
   await parcours.finir();
 }
-console.log('bon : le code des invités arrive à la télé, et s’en va, sans attendre une photo');
+console.log(
+  'bon : le code des invités arrive à la télé, et s’en va, sans attendre une photo ; une photo retirée aussi',
+);

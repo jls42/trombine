@@ -19,6 +19,6 @@ export function reconnaitreLAppli() {
   $('reserve-code').textContent = CODE;
   for (const remede of document.querySelectorAll('.relancer')) remede.textContent = RELANCER;
   demanderQR(false);
-  for (const evenement of ['plan', 'vue', 'invites', 'image']) ecouter(evenement, prevenirLAppli);
+  for (const evenement of ['plan', 'vue', 'invites', 'image', 'retiree']) ecouter(evenement, prevenirLAppli);
   prevenirLAppli();
 }
