@@ -15,6 +15,19 @@ let soiree;
 
 const nombre = async () => (await soiree.liste()).photos.length;
 
+/** La même page, telle que l'appli Android l'ouvre : ni clavier, ni bureau. */
+async function dansLAppli() {
+  const page = await parcours.ecran({ width: 839, height: 412 });
+  await page.goto('about:blank'); // sinon « #photos » ne rechargerait pas la page
+  await page.goto(`http://localhost:${soiree.port}/ecran#photos`);
+  await page.waitForSelector('#relier', { state: 'hidden' });
+  return page;
+}
+
+/** Les messages que l'on voit, sans leurs espaces insécables. */
+const messages = async (page) =>
+  (await page.locator('#messages > output:visible').allInnerTexts()).join().replaceAll('\u00a0', ' ');
+
 const ESSAIS = {
   'le diaporama reprend après une panne du programme': async () => {
     for (let i = 0; i < 4; i++) await soiree.envoyer({ corps: image });
@@ -32,6 +45,58 @@ const ESSAIS = {
     }
     vues.delete(null);
     assert.equal(vues.size, 4, 'les quatre photos défilent de nouveau');
+  },
+
+  'le disque de la soirée manque, puis le programme s’arrête : l’écran dit quoi faire, sur un PC et dans l’appli':
+    async () => {
+      await soiree.envoyer({ corps: image });
+      const pages = [await parcours.diaporama(), await dansLAppli()];
+      for (const page of pages) await page.waitForSelector('.plan.visible img');
+      const direQuoiFaire = async (panne, attendus, nom) => {
+        for (const [rang, page] of pages.entries()) {
+          await page.waitForSelector(panne, { timeout: 20_000 });
+          assert.match(await messages(page), attendus[rang]);
+          for (const [width, height] of [page.viewportSize(), { width: 412, height: 839 }].map(
+            Object.values,
+          )) {
+            await page.setViewportSize({ width, height });
+            await parcours.capturer(page, `${nom}-${rang}-${width}`);
+          }
+        }
+      };
+      await fs.rename(soiree.dossier, `${soiree.dossier}-absent`);
+      await direQuoiFaire(
+        '#illisible',
+        [
+          /^Le programme n'arrive plus à lire les photos\. Touche E, « Quitter », puis relance « Trombine »\.$/,
+          /^Le programme n'arrive plus à lire les photos\. Quitte Trombine, puis rouvre-le\.$/,
+        ],
+        'disque-absent',
+      );
+      await fs.rename(`${soiree.dossier}-absent`, soiree.dossier);
+      for (const page of pages) await page.waitForSelector('#illisible', { state: 'hidden' });
+      assert.equal(await nombre(), 1);
+      await soiree.arreter();
+      await direQuoiFaire(
+        '#panne',
+        [
+          /^Le programme s'est arrêté\. Double-clique sur « Trombine », sur le bureau, pour le relancer\.$/,
+          /^Le programme s'est arrêté\. Quitte Trombine, puis rouvre-le\.$/,
+        ],
+        'programme-arrete',
+      );
+      await soiree.demarrer();
+      for (const page of pages) await page.waitForSelector('#panne', { state: 'hidden' });
+    },
+
+  'écran ouvert alors que le disque manque déjà : il le dit aussi, et « Quitter » marche': async () => {
+    await fs.rename(soiree.dossier, `${soiree.dossier}-absent`);
+    const page = await parcours.ecran();
+    await page.waitForSelector('#illisible', { timeout: 30_000 });
+    await page.keyboard.press('e');
+    await page.click('#fin-quitter');
+    await page.waitForSelector('#adieu:not([hidden])');
+    await fs.rename(`${soiree.dossier}-absent`, soiree.dossier);
   },
 
   'la fin de soirée ne propose pas d’effacer les photos': async () => {
