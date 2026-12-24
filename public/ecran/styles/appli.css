@@ -12,6 +12,11 @@
   display: none;
 }
 
+/* La télé ne reçoit que des images : personne n'y voit un fondu, et un téléphone très occupé le photographierait au milieu. */
+.appli.en-images {
+  --fondu: 0s;
+}
+
 .appli .barre button {
   padding: 0.7em 0.9em;
 }

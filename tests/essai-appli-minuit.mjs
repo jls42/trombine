@@ -39,6 +39,12 @@ async function ouvrirDansLAppli(page) {
 
 const images = (page) => page.evaluate(() => globalThis.images.map(({ texte }) => texte));
 
+/** Ce qui se voit du compte à rebours et du souhait : 0 pour rien, 1 pour tout, entre les deux pendant un fondu. */
+const visibles = (page) =>
+  page.$$eval('#scene-minuit .decompte, #scene-minuit .souhait', (blocs) =>
+    blocs.map((bloc) => Number(getComputedStyle(bloc).opacity)),
+  );
+
 /** Chaque image reste vraie jusqu'à la suivante, et la bonne année arrive à minuit, pas avant. */
 async function leTrenteEtUn() {
   const page = await parcours.ecran(TELE, async (vierge) => {
@@ -70,6 +76,11 @@ async function lEssai() {
   await telephone.click('text=Voir l’essai');
   await telephone.waitForSelector('#scene-minuit.visible');
   await tele.waitForSelector('#scene-minuit.voeux', { timeout: 25_000 });
+  assert.deepEqual(
+    await visibles(tele),
+    [0, 1],
+    'sans fondu : un téléphone très occupé le photographierait au milieu',
+  );
   await tele.waitForTimeout(2000);
   await parcours.capturer(tele, '1-essai-sur-la-tele');
   const recues = await images(tele);
