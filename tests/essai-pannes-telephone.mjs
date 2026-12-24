@@ -92,6 +92,23 @@ const ESSAIS = {
     assert.deepEqual([await nombre(), await enReserve(page)], [0, 0]);
   },
 
+  'la liste se redessine entre les deux appuis sur « Retirer » : la photo s’efface quand même': async () => {
+    const page = await parcours.telephone();
+    await parcours.photographier(page, photo);
+    await page.click('#envoyer');
+    await attendreResultat(page);
+    await page.click('#retour');
+    const bouton = page.locator('#liste-envoyees button');
+    await bouton.click();
+    // Toutes les huit secondes, la réponse du PC redessine les listes.
+    await page.evaluate(async () => (await import('/telephone/etat.mjs')).prevenir('pc-revenu'));
+    await page.waitForTimeout(900);
+    assert.equal(await bouton.textContent(), 'Toucher encore pour effacer');
+    await bouton.click();
+    await page.waitForSelector('#envoyees', { state: 'hidden' });
+    assert.equal(await nombre(), 0);
+  },
+
   'invité exclu pendant une coupure, son retrait se fait quand même': async () => {
     await soiree.regler('invites', true);
     await soiree.regler('validation', false);

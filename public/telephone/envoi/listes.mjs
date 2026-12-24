@@ -26,7 +26,8 @@ export function afficherListes(retirer) {
     URL.revokeObjectURL(ancien.adresse);
     recus.delete(cle);
   }
-  const bouton = (envoi) => boutonRetirer(() => retirer(envoi));
+  // Le même d'un dessin à l'autre, jusqu'à celui des photos reçues : un neuf oublierait qu'on l'a déjà touché une fois.
+  const bouton = (envoi) => (envoi.bouton ??= boutonRetirer(() => retirer(envoi)));
   $('en-attente').hidden = enAttente.size === 0;
   $('liste-en-attente').replaceChildren(
     ...[...enAttente.values()].map((envoi) => ligne(envoi, lienGarder(envoi), bouton(envoi))),
