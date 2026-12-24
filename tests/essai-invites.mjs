@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
 import { jpeg } from './aides.mjs';
-import { Parcours } from './parcours.mjs';
+import { Parcours, attendreResultat } from './parcours.mjs';
 
 const [photo, sortie] = process.argv.slice(2);
 const parcours = await Parcours.ouvrir({ sortie });
@@ -31,6 +31,7 @@ try {
   const invite = await parcours.telephone({ invite: true });
   assert.equal(await invite.isHidden('#choisir'), true, 'pas de galerie pour un invité');
   await envoyer(invite);
+  await attendreResultat(invite, "C'est envoyé ! Ta photo s'affichera une fois validée.");
   await parcours.capturer(invite, 'invite-1-envoyee');
   assert.equal(await invite.isHidden('#garder'), true, 'pas de souvenir sans le réglage');
   assert.equal((await soiree.liste()).photos.length, 0);

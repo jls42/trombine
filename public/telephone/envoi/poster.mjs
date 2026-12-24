@@ -7,7 +7,7 @@ import { prevenir } from '../etat.mjs';
 import { transmettre } from './transmettre.mjs';
 
 const ESSAIS = [0, 1000, 2000, 4000]; // ms d'attente avant chaque essai
-const MUET = 'Pas de réponse pour l’instant. La photo partira toute seule dès que ça revient.';
+const MUET = 'Pas de réponse. Reste sur cette page\u00a0: la photo partira dès que ça revient.';
 
 /** Refus du PC : recommencer ne servirait à rien (code périmé, image illisible…). */
 export class Refus extends Error {}

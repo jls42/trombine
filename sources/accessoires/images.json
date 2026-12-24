@@ -359,5 +359,65 @@
   "pancarte-bisous": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
   "pancarte-chenille": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
   "pancarte-minuit": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
-  "pancarte-coupe": { "themes": ["minuit-en-fete"], "accroche": "aucune" }
+  "pancarte-coupe": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "ardoise-rire": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  },
+  "ardoise-calins": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  },
+  "ardoise-chocolat": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  },
+  "ardoise-formidable": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  },
+  "ardoise-star": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  },
+  "ardoise-panda": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  },
+  "ardoise-lune": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  },
+  "ardoise-aventure": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  },
+  "ardoise-monde": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  },
+  "ardoise-feve": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  },
+  "ardoise-soleil": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  },
+  "ardoise-etoiles": {
+    "themes": ["bonnes-resolutions"],
+    "accroche": "aucune",
+    "points": { "gauche": [266, 9], "droite": [634, 9] }
+  }
 }

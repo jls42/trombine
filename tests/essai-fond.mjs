@@ -3,11 +3,13 @@
 //   node tests/essai-fond.mjs <photo.jpg> <dossier de sortie> [mot du titre]
 
 import assert from 'node:assert/strict';
+import path from 'node:path';
 import { setTimeout as attendre } from 'node:timers/promises';
 
 import { Parcours, attendreResultat, jouer } from './parcours.mjs';
 
 const [photo, sortie, mot] = process.argv.slice(2);
+const PORTRAIT = path.join(import.meta.dirname, 'photos', 'portrait.jpg');
 let parcours;
 
 /** Ce que la page sait de la photo en cours. */
@@ -76,7 +78,7 @@ const ESSAIS = {
     const page = await parcours.telephone();
     await parcours.photographier(page, photo);
     await parcours.voyager(page);
-    assert.match(await page.textContent('#aide-retouche'), /Mal découpé/);
+    assert.match(await page.textContent('#aide-retouche'), /Quelque chose a disparu.*Touche «.Fond.»/);
     // Un lieu sombre : certains ressemblent trop à la salle pour les distinguer d'elle, pixel par pixel.
     await page.locator('#rangee-fonds .choix', { hasText: 'Aurore boréale' }).click();
     await page.waitForTimeout(1000);
@@ -94,8 +96,19 @@ const ESSAIS = {
     await page.locator('#rangee-fonds .choix', { hasText: 'Sans fond' }).click();
     await page.locator('#rangee-fonds .choix', { hasText: 'Surprise' }).click();
     await page.waitForTimeout(800);
-    assert.doesNotMatch(await page.textContent('#aide-retouche'), /Sans fond/);
+    assert.match(await page.textContent('#aide-retouche'), /^Choisis un lieu, ou «.Sans fond.»/);
     assert.notEqual((await photoEnCours(page)).fond, null, 'dans les lieux, « Surprise » en demande un');
+  },
+
+  'une seule personne, touchée : la phrase ne nomme plus « Fond », caché à ce moment-là': async () => {
+    const page = await parcours.telephone();
+    await parcours.photographier(page, PORTRAIT);
+    await parcours.voyager(page);
+    assert.match(await page.textContent('#aide-retouche'), /Touche «.Fond.»/);
+    const { x, y, width, height } = await page.locator('#toile').boundingBox();
+    await page.touchscreen.tap(x + width / 2, y + height * 0.4);
+    await page.waitForSelector('#fond', { state: 'hidden' });
+    assert.match(await page.textContent('#aide-retouche'), /^Glisse-le au doigt/);
   },
 
   'le lieu choisi disparaît du PC : la photo suivante en tire un autre': async () => {

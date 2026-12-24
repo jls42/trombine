@@ -11,6 +11,9 @@ import { verifierLaPlace } from './place.mjs';
 const parcours = await Parcours.ouvrir({ sortie: process.argv[2], gardien: { demander: () => {} } });
 const { reglages } = parcours.soiree.application;
 
+// Le jour d'une fête, l'écran resté sur une autre pose une question : l'essai fixe donc sa date, au lieu de suivre la vraie.
+const le = (jour) => (page) => page.clock.install({ time: new Date(2026, 11, jour, 19) });
+
 const options = async (page) => ({
   pereNoel: await page.isVisible('#sans-pere-noel'),
   alcool: await page.isVisible('#sans-alcool'),
@@ -66,12 +69,24 @@ async function regler(page) {
   console.log('bon : chaque case est retenue, et tout tient à toutes les tailles');
 }
 
+/** Le 31, l'écran resté sur Noël : la question prend la place du choix de la fête, et tout tient encore. */
+async function leSoirDuReveillon() {
+  const page = await parcours.ecran(undefined, le(31));
+  await page.waitForSelector('#relier #rappel-fete:not([hidden])');
+  assert.equal(await page.isVisible('#fete'), false);
+  await verifierLaPlace(parcours, page, 'noel-le-31');
+  await page.click('#garder-la-fete');
+  assert.equal(await page.isVisible('#fete'), true, 'le choix de la fête revient');
+  console.log('bon : le 31, la question tient à toutes les tailles, puis rend sa place');
+}
+
 try {
-  const page = await parcours.ecran();
-  const tele = await parcours.ecran();
+  const page = await parcours.ecran(undefined, le(16));
+  const tele = await parcours.ecran(undefined, le(16));
   await page.waitForSelector('#carte-page:not([hidden])');
   await choisirLaFete(page, tele);
   await regler(page);
+  await leSoirDuReveillon();
 } finally {
   await parcours.finir();
 }

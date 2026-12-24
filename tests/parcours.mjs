@@ -58,7 +58,8 @@ export class Parcours {
     const page = await this.#page(nom, { ...appareil });
     await avant(page);
     await page.goto(adresse);
-    await page.waitForFunction(() => document.querySelector('#liaison').textContent === 'Relié au PC');
+    const relie = () => ['Relié au PC', 'Prêt'].includes(document.querySelector('#liaison').textContent); // « Prêt » : l'appli Android
+    await page.waitForFunction(relie);
     if (attendreThemes) await page.waitForSelector('#rangee-themes .choix', { state: 'attached' });
     return page;
   }
@@ -79,13 +80,14 @@ export class Parcours {
     return page;
   }
 
-  /** Prend la photo et attend la fin de la recherche des visages. */
-  async photographier(page, photo) {
+  /** Prend la photo et attend la fin de la recherche des visages, au plus `patience` millisecondes. */
+  async photographier(page, photo, patience = 30_000) {
     await page.evaluate(() => {
       document.querySelector('#aide-retouche').textContent = ''; // celle de la photo précédente
     });
     await page.setInputFiles('#appareil', photo);
-    await page.waitForFunction(() => document.querySelector('#aide-retouche').textContent !== '');
+    const finie = () => document.querySelector('#aide-retouche').textContent !== '';
+    await page.waitForFunction(finie, null, { timeout: patience });
   }
 
   /**
@@ -153,7 +155,7 @@ export class Parcours {
   }
 }
 
-const ENVOYEE = "C'est à l'écran !";
+const ENVOYEE = "C'est envoyé ! Elle passera à l'écran.";
 
 export const attendreResultat = (page, texte = ENVOYEE) =>
   page.waitForSelector(`#resultat:text-is("${texte}")`, { timeout: 60_000 });

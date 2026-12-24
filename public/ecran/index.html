@@ -41,7 +41,7 @@
       </div>
       <div class="consignes">
         <h1 id="titre-relier">Photos de Noël</h1>
-        <div class="rapides">
+        <div id="rapides" class="rapides">
           <label class="fete"
             >La fête
             <select id="fete"></select
@@ -108,7 +108,7 @@
       <div id="scene-minuit" class="scene minuit">
         <div aria-hidden="true"><canvas id="paillettes"></canvas></div>
         <div class="decompte">
-          <p>Minuit dans</p>
+          <p id="minuit-avant">Minuit dans</p>
           <p id="minuit-chiffre" class="chiffre"></p>
         </div>
         <div class="souhait">
@@ -140,13 +140,31 @@
 
     <img id="logo" alt="" hidden />
 
-    <output id="panne" class="annonce" hidden>
-      Le programme s'est arrêté. Double-clique sur « Trombine », sur le bureau, pour le relancer.
-    </output>
-    <output id="reseau" class="annonce" hidden>
-      Le réseau a changé : appuie sur Q, puis scanne de nouveau le code avec le téléphone.
-    </output>
-    <output id="annonce" class="annonce" hidden></output>
+    <div id="messages" class="messages">
+      <output id="panne" class="annonce" hidden>
+        Le programme s'est arrêté.
+        <span class="relancer"
+          >Double-clique sur «&nbsp;Trombine&nbsp;», sur le bureau, pour le relancer.</span
+        >
+      </output>
+      <output id="illisible" class="annonce" hidden>
+        Le programme n'arrive plus à lire les photos.
+        <span class="relancer">Remets le dossier «&nbsp;Trombine&nbsp;» à sa place.</span>
+      </output>
+      <output id="dossier-refait" class="annonce" hidden>
+        Le dossier des photos avait disparu : en voilà un vide (touche&nbsp;E). Pour revoir les anciennes,
+        mets-y les photos, pas leur dossier.
+      </output>
+      <output id="reseau" class="annonce" hidden>
+        Le réseau a changé : appuie sur Q, puis scanne de nouveau le code avec le téléphone.
+      </output>
+      <output id="annonce" class="annonce" hidden></output>
+      <aside id="rappel-fete" class="rappel" aria-label="Changer de fête" hidden>
+        <p id="question-fete"></p>
+        <button type="button" id="changer-de-fete" class="plein">Oui</button>
+        <button type="button" id="garder-la-fete">Non</button>
+      </aside>
+    </div>
     <output id="pause" class="pause" hidden>En pause <kbd>Espace</kbd></output>
     <output id="minuit-bientot" class="bientot" hidden></output>
 

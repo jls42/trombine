@@ -42,16 +42,24 @@ async function envoyer(page, fichier, rang) {
   console.log(`${fichier} : ${aide.split('.')[0]}`);
 }
 
-/** Fermer le détecteur force MediaPipe à envoyer ses statistiques à Google : elles doivent être bloquées. */
-async function provoquerStatistiques(page) {
-  const bloquees = [];
-  page.on('console', (m) => m.text().includes('Content Security Policy') && bloquees.push(m.text()));
+/** Les envois que la page a refusés, depuis son ouverture. */
+function ecouterLesRefus(page) {
+  const refus = [];
+  page.on('console', (m) => m.text().includes('Content Security Policy') && refus.push(m.text()));
+  return refus;
+}
+
+/**
+ * MediaPipe envoie ses statistiques à Google de temps en temps, et quand on ferme le détecteur : elles doivent être bloquées.
+ * Un envoi qui passerait se verrait aussi à la fin, dans `parcours.finir()`.
+ */
+async function provoquerStatistiques(page, refus) {
   await page.evaluate(async () => {
     const { chargerDetecteur } = await import('/moteur/visages/detecteur.mjs');
     (await chargerDetecteur()).close();
   });
-  await page.waitForTimeout(800);
-  assert.ok(bloquees.length > 0, 'les statistiques de MediaPipe sont bloquées');
+  for (let essai = 0; essai < 50 && refus.length === 0; essai++) await page.waitForTimeout(200);
+  assert.ok(refus.length > 0, 'les statistiques de MediaPipe sont bloquées');
 }
 
 /** « Un souci ? » : la page que l'on ouvre quand quelque chose coince doit marcher, elle. */
@@ -71,6 +79,7 @@ try {
   await parcours.capturer(ecran, 'ecran-1-qr');
 
   const telephone = await parcours.telephone();
+  const refus = ecouterLesRefus(telephone);
   const securisee = await telephone.evaluate(() => isSecureContext);
   assert.equal(securisee, false, 'la page doit être non sécurisée, comme en vrai');
   await parcours.capturer(telephone, 'tel-1-accueil');
@@ -88,7 +97,7 @@ try {
     await ecran.waitForTimeout(1800);
     await parcours.capturer(ecran, 'ecran-3-photo');
   }
-  await provoquerStatistiques(telephone);
+  await provoquerStatistiques(telephone, refus);
   await ouvrirDiagnostic(telephone);
 } finally {
   await parcours.finir();

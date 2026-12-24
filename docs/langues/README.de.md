@@ -208,13 +208,13 @@ Windows geschrieben; unter Linux hilft dir die Tabelle bei den Symbolen und beim
 ## Was du machen kannst
 
 - **Das Fest auswählen**, direkt auf der Startseite mit einem Klick: Weihnachten oder **den Jahreswechsel**. Orte, Accessoires, Überschriften und der kurze Gruß
-  passen sich daran an. Für den Jahreswechsel gibt es acht Themenwelten und fast sechzig Orte: Paris, Rio, den Rücken eines Wals, eine Disco-Party, die goldenen
-  Zwanziger oder einen sonnigen Strand. Mit Ananasbrillen, Luftrüsseln, einem Panda-DJ, Champagner und einzelnen
+  passen sich daran an. Für den Jahreswechsel gibt es neun Themenwelten und fast sechzig Orte: Paris, Rio, den Rücken eines Wals, eine Disco-Party, die goldenen
+  Zwanziger oder einen sonnigen Strand. Mit Ananasbrillen, einer Schiefertafel mit guten Vorsätzen um den Hals, Luftrüsseln, einem Panda-DJ, Champagner und einzelnen
   Bieren. Ein Kontrollkästchen entfernt sämtlichen Alkohol.
 - **Der Countdown um Mitternacht** zum Jahreswechsel: die letzte Minute in großen Ziffern, dann ein Neujahrsgruß und das
-  neue Jahr. Ein Knopf in den Einstellungen zeigt ihn vorab.
+  neue Jahr. Ein Knopf in den Einstellungen zeigt ihn vorab. Und steht der Bildschirm am 31. noch auf Weihnachten, schlägt er den Wechsel vor.
 - **Den Ort wechseln**: Wichtelwerkstatt, Polarlichter, Geschenkwand, Schlitten vor dem Mond … Das Handy löst die
-  Leute von der Saalwand, mitsamt Sessel, und versetzt sie dorthin. **Oder ohne Hintergrund**: Das Foto bleibt vollständig, mit den Mützen, wenn der
+  Leute von der Saalwand und versetzt sie dorthin. **Oder ohne Hintergrund**: Das Foto bleibt vollständig, mitsamt Rollstuhl und Mützen, wenn der
   Saal bereits geschmückt ist. Das lässt sich sowohl vor als auch nach dem Fotografieren auswählen.
 - **Eine Mütze, ein Rentiergeweih oder einen Kranz tragen** und Wichtel, Rentiere oder einen Fuchs einladen. Alles lässt sich mit dem
   Finger verschieben, verkleinern und vergrößern. Ein Accessoire kann allen oder nur einer Person zugewiesen werden, und eine Mütze lässt sich mit einem Schal kombinieren.

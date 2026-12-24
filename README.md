@@ -207,13 +207,13 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
 ## Ce qu'on peut faire
 
 - **Choisir la fête** dès l'accueil, d'un clic : Noël, ou **le jour de l'an**. Les lieux, les accessoires, les titres et le petit mot la
-  suivent. Pour le Nouvel An, huit univers et près de soixante lieux : Paris, Rio, le dos d'une baleine, une soirée disco, les années
-  folles ou une plage au soleil. Avec des lunettes ananas, une langue de belle-mère, un panda DJ, du champagne et des bières à
+  suivent. Pour le Nouvel An, neuf univers et près de soixante lieux : Paris, Rio, le dos d'une baleine, une soirée disco, les années
+  folles ou une plage au soleil. Avec des lunettes ananas, une ardoise de bonnes résolutions autour du cou, une langue de belle-mère, un panda DJ, du champagne et des bières à
   l'unité. Une case enlève tout alcool.
 - **Le compte à rebours de minuit**, au jour de l'an : la dernière minute en grand, puis « Bonne année » et l'année qui
-  commence. Un bouton des réglages le montre d'avance.
+  commence. Un bouton des réglages le montre d'avance. Et si l'écran est resté sur Noël le 31, il propose de changer.
 - **Changer de lieu** : atelier des lutins, aurore boréale, mur de cadeaux, traîneau devant la lune… Le téléphone détache les
-  gens du mur de la salle, fauteuil compris, et les y emmène. **Ou sans fond** : la photo reste entière, avec ses bonnets, quand la
+  gens du mur de la salle et les y emmène. **Ou sans fond** : la photo reste entière, fauteuil roulant compris, avec ses bonnets, quand la
   salle est déjà décorée. Cela se choisit avant la photo comme après.
 - **Porter un bonnet, des bois de renne ou une couronne**, et inviter des lutins, des rennes ou un renard. Tout se déplace au
   doigt, se réduit et s'agrandit. Un accessoire peut aller à tout le monde, ou à une seule personne, et un bonnet se porte avec une écharpe.

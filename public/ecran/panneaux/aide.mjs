@@ -11,5 +11,10 @@ export function ouvrirAide() {
 }
 
 export function brancherAide() {
-  $('fermer-aide').addEventListener('click', () => $('aide').close());
+  const fermer = () => $('aide').close();
+  $('fermer-aide').addEventListener('click', fermer);
+  // Un appui dans la page, pour la faire défiler, y emmène le clavier : Échap n'arrivait plus jusqu'ici.
+  $('livre').addEventListener('load', () => {
+    $('livre').contentWindow.addEventListener('keydown', ({ key }) => key === 'Escape' && fermer());
+  });
 }

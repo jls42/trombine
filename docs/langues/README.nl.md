@@ -208,13 +208,13 @@ Windows; gebruik onder Linux de tabel voor de pictogrammen en de projector: de r
 ## Wat je kunt doen
 
 - **Het feest kiezen** op het startscherm, met één klik: Kerst of **nieuwjaar**. De locaties, accessoires, titels en korte tekst passen
-  zich eraan aan. Voor nieuwjaar zijn er acht werelden en bijna zestig locaties: Parijs, Rio, de rug van een walvis, een discofeest, de roerige
-  jaren twintig of een zonnig strand. Met ananasbrillen, een roltong, een panda-DJ, champagne en losse
+  zich eraan aan. Voor nieuwjaar zijn er negen werelden en bijna zestig locaties: Parijs, Rio, de rug van een walvis, een discofeest, de roerige
+  jaren twintig of een zonnig strand. Met ananasbrillen, een leitje met goede voornemens om de nek, een roltong, een panda-DJ, champagne en losse
   biertjes. Met één selectievakje verwijder je alle alcohol.
 - **Het aftellen naar middernacht** met oud en nieuw: de laatste minuut in grote cijfers, dan een nieuwjaarswens en het
-  nieuwe jaar. Een knop in de instellingen laat het vooraf zien.
+  nieuwe jaar. Een knop in de instellingen laat het vooraf zien. En staat het scherm op de 31e nog op Kerst, dan stelt het voor om te wisselen.
 - **Van locatie wisselen**: de werkplaats van de elfen, het noorderlicht, een cadeaumuur, een slee voor de maan… De telefoon maakt de
-  mensen los van de muur van de zaal, inclusief de stoel, en brengt ze erheen. **Of zonder achtergrond**: de foto blijft heel, met de mutsen erop, als de
+  mensen los van de muur van de zaal en brengt ze erheen. **Of zonder achtergrond**: de foto blijft heel, inclusief rolstoel, met de mutsen erop, als de
   zaal al versierd is. Dit kun je zowel vóór als na de foto kiezen.
 - **Een muts, rendiergewei of kroon dragen**, en elfen, rendieren of een vos uitnodigen. Alles is met een
   vinger te verplaatsen, te verkleinen en te vergroten. Een accessoire kan voor iedereen of voor één persoon gelden, en je kunt een muts samen met een sjaal dragen.

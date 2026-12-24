@@ -208,13 +208,13 @@ Windows; su Linux, usa la tabella per le icone e il proiettore: il resto è ugua
 ## Cosa si può fare
 
 - **Scegliere la festa** dalla schermata iniziale, con un clic: Natale o **Capodanno**. I luoghi, gli accessori, i titoli e il breve messaggio si
-  adattano alla scelta. Per Capodanno, otto mondi e quasi sessanta luoghi: Parigi, Rio, il dorso di una balena, una serata disco, i ruggenti
-  anni Venti o una spiaggia al sole. Con occhiali ad ananas, una lingua di Menelik, un panda DJ, champagne e birre
+  adattano alla scelta. Per Capodanno, nove mondi e quasi sessanta luoghi: Parigi, Rio, il dorso di una balena, una serata disco, i ruggenti
+  anni Venti o una spiaggia al sole. Con occhiali ad ananas, una lavagnetta dei buoni propositi al collo, una lingua di Menelik, un panda DJ, champagne e birre
   singole. Una casella elimina tutte le bevande alcoliche.
 - **Il conto alla rovescia di mezzanotte** a Capodanno: l'ultimo minuto a grandi cifre, poi gli auguri di buon anno e
-  l'anno che comincia. Un pulsante nelle impostazioni lo mostra in anticipo.
+  l'anno che comincia. Un pulsante nelle impostazioni lo mostra in anticipo. E se il 31 lo schermo è ancora su Natale, propone di cambiare festa.
 - **Cambiare luogo**: laboratorio degli elfi, aurora boreale, parete di regali, slitta davanti alla luna… Il telefono separa le
-  persone dalla parete della sala, poltrona compresa, e le porta lì. **Oppure senza sfondo**: la foto rimane intera, con i suoi berretti, quando la
+  persone dalla parete della sala e le porta lì. **Oppure senza sfondo**: la foto rimane intera, sedia a rotelle compresa, con i suoi berretti, quando la
   sala è già decorata. Si può scegliere sia prima sia dopo la foto.
 - **Indossare un berretto, corna di renna o una corona** e invitare elfi, renne o una volpe. Tutto si sposta con un
   dito, si rimpicciolisce e si ingrandisce. Un accessorio può essere applicato a tutti o a una sola persona, e un berretto si può indossare con una sciarpa.

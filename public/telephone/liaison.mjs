@@ -2,15 +2,12 @@
 
 import { $ } from '../commun/dom.mjs';
 
+import { direLaCoupure } from './coupure.mjs';
 import { changer, prevenir } from './etat.mjs';
-import { demander, parInternet } from './pc.mjs';
+import { demander } from './pc.mjs';
 
 const INTERVALLE = 8000;
 const PERIME = "Ce lien n'est plus bon : scanne de nouveau le QR code.";
-const COUPE = parInternet
-  ? 'Pas de réponse. Vérifie Internet, ici et sur le PC.'
-  : // Un téléphone ne revient pas de lui-même sur un Wi-Fi sans Internet, comme celui que crée le PC.
-    'Pas de réponse. Es-tu toujours sur le bon Wi-Fi ? Au besoin, rescanne le code.';
 
 function afficher(texte, coupee) {
   $('liaison').textContent = texte;
@@ -30,7 +27,7 @@ export async function verifierLiaison() {
     afficher(corps.perime ? PERIME : corps.erreur, true);
     prevenir(corps.perime ? 'lien-perime' : 'acces-ferme');
   } catch {
-    afficher(COUPE, true);
+    afficher(direLaCoupure(), true);
   }
 }
 

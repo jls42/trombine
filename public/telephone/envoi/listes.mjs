@@ -3,6 +3,7 @@
 import { $, creer } from '../../commun/dom.mjs';
 import { compter } from '../../commun/texte.mjs';
 
+import { etat } from '../etat.mjs';
 import { peutGarder } from '../permissions.mjs';
 import { boutonRetirer } from './bouton-retirer.mjs';
 import { ligne } from './ligne.mjs';
@@ -25,7 +26,8 @@ export function afficherListes(retirer) {
     URL.revokeObjectURL(ancien.adresse);
     recus.delete(cle);
   }
-  const bouton = (envoi) => boutonRetirer(() => retirer(envoi));
+  // Le même d'un dessin à l'autre, jusqu'à celui des photos reçues : un neuf oublierait qu'on l'a déjà touché une fois.
+  const bouton = (envoi) => (envoi.bouton ??= boutonRetirer(() => retirer(envoi)));
   $('en-attente').hidden = enAttente.size === 0;
   $('liste-en-attente').replaceChildren(
     ...[...enAttente.values()].map((envoi) => ligne(envoi, lienGarder(envoi), bouton(envoi))),
@@ -35,5 +37,8 @@ export function afficherListes(retirer) {
     ...[...recus.values()].reverse().map((envoi) => ligne(envoi, bouton(envoi))),
   );
   $('retraits').hidden = retraits.size === 0;
-  $('retraits').textContent = `${compter(retraits.size, 'photo')} à effacer dès que la liaison revient.`;
+  // Rescanner ouvre parfois une page qui n'en saura rien. Sans nommer de touche : elle effacerait la photo d'un autre.
+  const sinon = etat.pc.appli ? '' : ', ou sur le PC si ça dure';
+  $('retraits').textContent =
+    `${compter(retraits.size, 'photo')} à effacer dès que la liaison revient${sinon}.`;
 }

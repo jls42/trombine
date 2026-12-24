@@ -121,7 +121,8 @@ du fichier.
 - **Les accessoires** sont placés en « largeurs de visage », dans un repère attaché à chaque visage. Ils
   suivent donc la taille et l'inclinaison de la tête.
 - **Les lieux** (`moteur/fond/`) : un modèle de MediaPipe sépare les gens du mur, un filtre guidé affine le contour, et
-  leurs couleurs débordent un peu pour effacer le liseré. Le bas de la photo est découpé plus large : un fauteuil roulant ou
+  leurs couleurs débordent un peu pour effacer le liseré. Tout contre quelqu'un, les seuils sont plus doux
+  (`proximite.mjs`) : le modèle hésite sur les doigts et les cheveux. Le bas de la photo est découpé plus large : un fauteuil roulant ou
   une chaise ne sont pas des personnes pour le modèle. Environ deux secondes sur un téléphone, sans bloquer l'envoi.
 - **Le dossier `photos` fait foi** : une image copiée à la main passe aussi au diaporama. Le cadrage des
   visages est inscrit dans le nom du fichier, pour le sapin et la boule à neige.

@@ -16,9 +16,10 @@ réflexes quand on organise.
 | Quoi                                  | Où                                      | Jusqu'à quand                                                |
 | ------------------------------------- | --------------------------------------- | ------------------------------------------------------------ |
 | Les photos envoyées à l'écran         | sur le PC, dossier `Trombine/photos`    | « Retirer », ou le jour où tu vides ce dossier               |
-| Celles des invités, si tu les modères | sur le PC, dossier `Trombine/attente`   | ton accord, ton refus, ou la fin de soirée                   |
+| Celles des invités, si tu les modères | sur le PC, dossier `Trombine/attente`   | accord, refus, « Retirer », ou « Effacer », touche E         |
 | L'affiche de la soirée, si tu la fais | sur le PC, `Trombine/photos/Affiches`   | la moindre photo retirée, ou le jour où tu vides le dossier  |
 | Une photo qui n'a pas pu partir       | dans la page du téléphone qui l'a prise | son envoi, son retrait, ou la page rouverte après un jour    |
+| Une photo mise à l'abri, « Garder »   | dans ce téléphone, avec ses images      | le jour où tu l'effaces : « Retirer » n'y touche pas         |
 | Le petit mot, le logo, le Wi-Fi saisi | sur le PC, dossier `Trombine`           | la désinstallation, si tu demandes d'effacer les photos      |
 | Un journal de dépannage               | sur le PC, `Trombine/journal.log`       | pareil. Des heures, des tailles et des pannes ; aucune photo |
 
@@ -85,7 +86,8 @@ autant s'organiser un peu avant.
    sous-dossier « Affiches » : efface-la avec elles.
 5. **Pour les publier ensuite**, sur Facebook ou dans un journal, redemande : c'est un autre accord.
 
-**Quelqu'un change d'avis ?** « Retirer cette photo » sur le téléphone, ou la touche `Suppr` sur le PC.
+**Quelqu'un change d'avis ?** « Retirer », sur le téléphone qui a pris la photo : il garde la liste des vingt dernières, tant que sa
+page reste ouverte. Sinon, la touche `Suppr` sur le PC, quand la photo y est en grand.
 
 Deux réglages, touche R, méritent d'en parler d'abord avec ta structure : « Les invités prennent aussi des photos » et « Chacun peut
 garder sa photo sur son téléphone ». Si des invités prennent des photos, coche aussi « Valider les photos des invités avant de les

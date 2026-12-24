@@ -47,6 +47,13 @@ html.minuit-en-cours :is(#invites, #pause) {
 .minuit .chiffre.final {
   font-size: 54vh;
 }
+/* Des mots, et non un chiffre : voir decompte.mjs. */
+.minuit.par-images .decompte p:first-child {
+  font-size: 9vh;
+}
+.minuit.par-images .chiffre {
+  font-size: 21vh;
+}
 
 .souhait {
   opacity: 0;
@@ -83,4 +90,32 @@ html.minuit-en-cours :is(#invites, #pause) {
   color: var(--or);
   font: var(--titre);
   font-size: 3.4vh;
+}
+
+/* Le jour d'une fête, si l'écran est resté sur une autre : voir rappel.mjs. */
+.rappel {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.6em 0.9em;
+  border-radius: 0.6em;
+  background: var(--or);
+  color: #2b1a00;
+  font-weight: 700;
+}
+.rappel[hidden],
+html.minuit-en-cours .rappel {
+  display: none;
+}
+.rappel p {
+  margin: 0;
+  text-wrap: balance;
+}
+.rappel button:not(.plein) {
+  background: rgb(43 26 0 / 0.14);
+  color: inherit;
+}
+/* À l'accueil, elle prend la place du choix dont elle parle : il revient dès qu'on a répondu. */
+.rapides:has(> .rappel:not([hidden])) > :not(.rappel) {
+  display: none;
 }

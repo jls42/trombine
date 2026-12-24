@@ -208,13 +208,13 @@ Windows; on Linux, use the table for the icons and projector: everything else is
 ## What you can do
 
 - **Choose the celebration** from the welcome screen with one click: Christmas, or **New Year**. The locations, accessories, titles and short message
-  follow your choice. For New Year, eight worlds and nearly sixty locations: Paris, Rio, a whale's back, a disco party, the Roaring
-  Twenties or a sunny beach. With pineapple glasses, a party blower, a panda DJ, champagne and individual
+  follow your choice. For New Year, nine worlds and nearly sixty locations: Paris, Rio, a whale's back, a disco party, the Roaring
+  Twenties or a sunny beach. With pineapple glasses, a New Year's resolutions slate around your neck, a party blower, a panda DJ, champagne and individual
   beers. One checkbox removes all alcohol.
 - **The midnight countdown** for New Year: the last minute in big numbers, then a happy new year wish and the year that
-  begins. A button in the settings shows it ahead of time.
+  begins. A button in the settings shows it ahead of time. And if the screen is still on Christmas on the 31st, it offers to switch.
 - **Change the location**: an elf workshop, northern lights, a wall of presents, a sleigh in front of the moon… The phone separates
-  people from the room's wall, armchair included, and takes them there. **Or without a background**: the photo stays intact, hats and all, when the
+  people from the room's wall and takes them there. **Or without a background**: the photo stays intact, wheelchair included, hats and all, when the
   room is already decorated. You can choose this before or after taking the photo.
 - **Wear a hat, reindeer antlers or a wreath**, and invite elves, reindeer or a fox. Everything can be dragged with a
   finger, shrunk and enlarged. An accessory can go on everyone or just one person, and a hat can be worn with a scarf.

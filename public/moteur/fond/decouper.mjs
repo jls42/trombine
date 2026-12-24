@@ -8,6 +8,7 @@ import { chargerDecoupeur } from './decoupeur.mjs';
 import { assembler } from './detacher.mjs';
 import { eclaircir } from './exposition.mjs';
 import { centresDesVisages, remplirLesVisages, toutLeMonde } from './presence.mjs';
+import { porteeDe } from './proximite.mjs';
 import { garderLesPersonnes, trancher } from './silhouette.mjs';
 import { remplir } from './tableaux.mjs';
 import { deLoin, deplusPres, enEntier } from './zones.mjs';
@@ -67,7 +68,11 @@ export async function decouper(origine, poses, suivre) {
   const epaules = Math.max(0.3, ...visages.map(({ y, taille: visage }) => (y + visage * 1.6) / hauteur));
   return assembler(
     photo,
-    trancher(affiner(masque, clarteDe(photo, taille), taille), { ...taille, epaules }),
+    trancher(affiner(masque, clarteDe(photo, taille), taille), {
+      ...taille,
+      epaules,
+      portee: porteeDe(visages),
+    }),
     taille,
   );
 }

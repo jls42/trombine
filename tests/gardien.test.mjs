@@ -2,7 +2,6 @@
 
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
-import { randomInt } from 'node:crypto';
 import { once } from 'node:events';
 import fs from 'node:fs/promises';
 import net from 'node:net';
@@ -18,7 +17,7 @@ import { Services } from '../lib/gardien/services.mjs';
 import { lecteurDeTunnel, recetteDuTunnel } from '../lib/gardien/tunnel.mjs';
 import { Voie } from '../lib/gardien/voie.mjs';
 import { environnement } from '../lib/lancement.mjs';
-import { ECRAN } from './aides.mjs';
+import { ECRAN, attendreReponse, portLibre } from './aides.mjs';
 
 const lancer = promisify(execFile);
 const RACINE = path.join(import.meta.dirname, '..');
@@ -207,25 +206,12 @@ test('une demande hors de la liste, ou un nom de Wi-Fi suspect, ne lance rien', 
   );
 });
 
-/** Sous 32 000 : plus haut, Linux prête ces numéros aux connexions ordinaires, et l'un d'eux serait parfois pris. */
-const portLibre = () => 20_000 + randomInt(12_000);
-
 const lancerGardien = (ou, port, env = {}) =>
   spawn(process.execPath, ['gardien.mjs'], {
     cwd: RACINE,
     stdio: 'ignore',
     env: { ...environnement({ dossier: ou, port }), ...env },
   });
-
-/** Le programme ne dit rien dans sa fenêtre sous Windows : on lui demande directement s'il est là. */
-async function attendreReponse(adresse) {
-  for (let essai = 0; essai < 100; essai++) {
-    const reponse = await fetch(`${adresse}/sante`).catch(() => null);
-    if (reponse?.ok) return;
-    await new Promise((ok) => setTimeout(ok, 100));
-  }
-  throw new Error('le programme ne répond pas');
-}
 
 test('arrêté pendant qu’il allait relancer le programme, le gardien ne relance rien', async (essai) => {
   if (process.platform === 'win32') return essai.skip('les signaux n’y existent pas');

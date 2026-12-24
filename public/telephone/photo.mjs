@@ -12,7 +12,7 @@ import { surprendre } from './surprise.mjs';
 import { partir } from './voyage.mjs';
 import { accueillir, montrer } from './vues.mjs';
 
-const ATTENTE_MAX = 30_000; // sur un Wi-Fi chargé, le détecteur met du temps à arriver. La photo peut partir avant.
+const ATTENTE_MAX = 60_000; // sur un Wi-Fi chargé, le détecteur met du temps à arriver. La photo peut partir avant.
 
 const tropLong = async () => {
   await pause(ATTENTE_MAX);

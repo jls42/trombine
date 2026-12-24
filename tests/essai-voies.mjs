@@ -60,7 +60,13 @@ async function passerParLesTroisVoies(page) {
   assert.equal(await contenu(page, '#qr-borne'), `WIFI:T:WPA;S:${nom};P:${cle};;`);
   assert.match(await contenu(page, '#qr'), /^http:\/\/192\.168\.137\.1:/);
   await verifierLaPlace(parcours, page, 'borne');
-  console.log('bon : trois voies, à toutes les tailles');
+  const reveillon = await parcours.ecran(undefined, ({ clock }) =>
+    clock.install({ time: new Date(2026, 11, 31, 19) }),
+  );
+  await reveillon.waitForSelector('#relier.deux-codes #rappel-fete:not([hidden])'); // une question de plus
+  await verifierLaPlace(parcours, reveillon, 'borne-le-31');
+  await reveillon.close();
+  console.log('bon : trois voies, à toutes les tailles, question du réveillon comprise');
 }
 
 async function echouer(page) {
@@ -78,9 +84,14 @@ async function lireLeModeDEmploi(page) {
   const titre = page.frameLocator('#livre').locator('h1').first();
   assert.match(await titre.textContent(), /pas à pas/);
   await parcours.capturer(page, 'mode-d-emploi');
+  await titre.click(); // un appui dans la page, pour la faire défiler, y emmène aussi le clavier
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#aide', { state: 'hidden' });
+  await page.keyboard.press('a');
+  await page.waitForSelector('#aide[open]');
   await page.click('#fermer-aide');
   await page.waitForSelector('#aide', { state: 'hidden' });
-  console.log('bon : la touche A ouvre le mode d’emploi');
+  console.log('bon : la touche A ouvre le mode d’emploi, Échap et son bouton le ferment');
 }
 
 /** Chaque réglage à sa place : une ligne mal nommée est déjà partie se coller dans un coin de l'écran. */
@@ -97,6 +108,16 @@ async function regarderLesReglages(page) {
   assert.deepEqual(dehors, []);
   await parcours.capturer(page, 'reglages');
   await page.click('#fermer-reglages');
+  for (const [ecartes, dit] of [
+    [['fond/pole-nord'], '1 retiré : choisir'],
+    [['fond/pole-nord', 'fond/grand-sapin'], '2 retirés : choisir'],
+    [[], 'Tout est proposé : choisir'],
+  ]) {
+    await soiree.regler('ecartes', ecartes);
+    await page.keyboard.press('r');
+    await page.waitForSelector(`#reglages button:text-is("${dit}")`);
+    await page.click('#fermer-reglages');
+  }
   console.log('bon : chaque réglage est à sa place');
 }
 

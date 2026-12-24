@@ -75,6 +75,12 @@ final class SecondEcran implements DisplayManager.DisplayListener {
             Runnable suite = auChangement;
             if (suite != null) suite.run();
         }
+
+        /** Vrai si ce second écran n'existe que pour être pris en photo : la page n'y écrit rien qui bouge. */
+        @JavascriptInterface
+        public boolean enImages() {
+            return auChangement != null;
+        }
     }
 
     private static final class Fenetre extends Presentation {

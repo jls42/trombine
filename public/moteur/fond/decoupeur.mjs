@@ -39,11 +39,12 @@ export function fermerDecoupeur() {
   chargement = null;
 }
 
-/** Met le modèle en cache pendant que la personne cadre, sans occuper la mémoire. */
+/**
+ * Met le modèle en cache pendant que la personne cadre, sans occuper la mémoire. Une photo déjà prise l'a peut-être demandé : on
+ * l'attend alors, sinon les autres thèmes lui prendraient le Wi-Fi.
+ */
 export const prechaufferDecoupeur = () =>
-  chargement
-    ? undefined
-    : telecharger(MODELE).then(
-        () => null, // les octets sont en cache : inutile de les garder
-        () => null,
-      );
+  (chargement ?? telecharger(MODELE)).then(
+    () => null, // les octets sont en cache : inutile de les garder
+    () => null,
+  );
