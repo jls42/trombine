@@ -73,6 +73,17 @@ html:not([data-fete]) #titre-accueil {
   color: #2b1a00;
   font-weight: 700;
 }
+.rappel p {
+  margin: 0;
+  text-wrap: balance;
+}
+.rappel .secondaire {
+  color: inherit;
+  box-shadow: inset 0 0 0 2px;
+}
+.rappel .secondaire:active {
+  background: rgb(43 26 0 / 0.14);
+}
 .accueil .souci {
   margin-top: auto;
 }
