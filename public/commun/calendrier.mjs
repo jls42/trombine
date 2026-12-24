@@ -7,5 +7,6 @@ const deuxChiffres = (nombre) => String(nombre).padStart(2, '0');
 /** @returns {string | undefined} l'identifiant de la fête de ce jour, s'il y en a une */
 export function feteDuJour(date = new Date()) {
   const jour = `${deuxChiffres(date.getMonth() + 1)}-${deuxChiffres(date.getDate())}`;
-  return Object.keys(FETES).find((id) => FETES[id].jours.includes(jour));
+  const [id] = Object.entries(FETES).find(([, { jours }]) => jours.includes(jour)) ?? [];
+  return id;
 }

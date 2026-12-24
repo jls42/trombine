@@ -32,14 +32,12 @@ function actualiser() {
   if (fete) $('question-fete').textContent = insecable(feteDe(fete).rappel);
 }
 
-async function accepter() {
-  const souci = await regler('fete', feteDuJour());
-  if (souci) annoncer(souci);
-}
-
 export function brancherRappel() {
   if (etat.tele || surUneTele()) return;
-  $('changer-de-fete').addEventListener('click', accepter);
+  $('changer-de-fete').addEventListener('click', async () => {
+    const souci = await regler('fete', feteDuJour());
+    if (souci) annoncer(souci);
+  });
   $('garder-la-fete').addEventListener('click', () => {
     refusee = feteDuJour();
     actualiser();
