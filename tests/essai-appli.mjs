@@ -81,6 +81,22 @@ async function retirerDuMur(page) {
   assert.equal(await surLeMur.count(), nombre - 1);
 }
 
+/** Téléphone tenu droit : la page du QR code ne dépasse pas en largeur, et la barre ne cache pas son dernier bouton. */
+async function verifierDebout(page) {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.keyboard.press('q');
+  await page.waitForSelector('#relier:not([hidden]) #carte-page:not([hidden])');
+  await parcours.capturer(page, '4-code-debout');
+  const coupes = await page.evaluate(() =>
+    [...document.querySelectorAll('#relier *')]
+      .filter((element) => element.getBoundingClientRect().right > innerWidth)
+      .map(({ id, tagName }) => id || tagName),
+  );
+  assert.deepEqual(coupes, [], 'coupé à droite');
+  await page.click('#fermer-qr'); // refusé si la barre le couvre
+  await page.waitForSelector('#relier', { state: 'hidden' });
+}
+
 try {
   const page = await ouvrirDansLAppli();
   await basculer(page, true);
@@ -93,9 +109,10 @@ try {
   await parcours.capturer(page, '2-sans-invites');
   await finirLaSoiree(page);
   await retirerDuMur(page);
+  await verifierDebout(page);
 } finally {
   await parcours.finir();
 }
 console.log(
-  'bon : le code des invités arrive à la télé, et s’en va, sans attendre une photo ; une photo retirée aussi',
+  'bon : le code des invités arrive à la télé, et s’en va, sans attendre une photo ; une photo retirée aussi ; tenu droit, rien n’est coupé',
 );

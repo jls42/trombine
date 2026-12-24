@@ -322,3 +322,28 @@ html[data-fete='jour-de-l-an'] .attente img {
 html[data-fete]:not([data-fete='noel']) .relier h1 {
   font-size: min(4.6vw, 11vh);
 }
+
+/* Un téléphone tenu droit, dans l'appli Android : le code, et les consignes dessous. Ce qui ne tient pas se fait défiler. */
+@media (max-aspect-ratio: 3/4) {
+  .relier {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: safe center;
+    gap: 2vh;
+    padding-bottom: 9em; /* la barre, sur trois lignes */
+    overflow-y: auto;
+  }
+  .codes {
+    justify-content: center;
+  }
+  .carte canvas {
+    --cote: min(62vw, 25vh);
+  }
+  .relier h1,
+  html[data-fete]:not([data-fete='noel']) .relier h1 {
+    font-size: 8.6vw;
+  }
+  .relier ol {
+    margin-block: 1.4vh;
+    font-size: 1.05em;
+  }
+}
