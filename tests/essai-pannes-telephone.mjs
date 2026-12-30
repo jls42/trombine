@@ -282,6 +282,7 @@ const ESSAIS = {
       await parcours.capturer(principal, 'retrait-en-attente');
       await soiree.demarrer();
       await attendreReserveVide(principal);
+      await attendreReserveVide(invite); // chaque téléphone revoit le PC à son heure, jusqu'à huit secondes après l'autre
       assert.equal(await nombre(), 1, 'celle de l’invité ; l’autre est bien effacée');
     },
 
